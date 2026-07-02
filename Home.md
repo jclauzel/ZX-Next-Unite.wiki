@@ -61,16 +61,16 @@ In the picture (gallery) item viewer — opened by double-clicking an item in th
 
 Installation
 ------------
-There is no need for an executable as the main ZX-Next-Unite.py file mostly needs a recent Python interpreter to run. 
-Clone the repository, install a recent Python interpreter, install PySide6, pygame-ce Python library and you're good to go. 
+On Windows the easiest is to grab the latest ZX-Next-Unite-v8.x (and sync4 command if you want to use NextSync from your Next) executable from the Github release.
 
-For a full install overview feel free to follow this "Setup & How to" video: https://youtu.be/FJG-Z0DCIjQ
+Otherwise for Windows and all other platforms (Linux, MacOS) clone the repository, install a recent Python interpreter, install PySide6, pygame-ce,  itch-dl using pip Python libraries and you're good to go. Note: for CSpect you will also need to $sudo apt install mono-complete
+
 
 Requirements
 ------------
 - ZX-Next-Unite.py either download the latest release here or clone this repo, locate where this file is located that is main tool (there are no executable as it is a Python program).
 - Python 3.13+ or higher (the latest version is recommended)
-- PySide6, pygame-ce
+- PySide6, pygame-ce,  itch-dl
   
 Optional but recommended
 ------------------------
@@ -78,6 +78,10 @@ Optional but recommended
     feel free to support his development efforts & patreon https://www.patreon.com/mikedailly
     - Make sure Spectrum Next roms installed are installed in local directory (they should be provided in the CSpect zip package by default). 
         These two files namely: enNextZX.rom and enNxtMMC.rom -MUST- be placed in the root folder of your #CSpect.
+
+    -> If you have purchased CSpect from Itch.io then login in the app using your itch.io API keys, click on CSpect and hit install. Since CSpect comes with hdfmonkey for all platforms, it will be fully setup and ready after that (no manual hdfmonkey install required).
+
+    Note: for CSpect Linux and MacOS you will also need to: $sudo apt install mono-complete
       
 - Mame emulator can be installed following this documentation: [https://wiki.specnext.dev/MAME:Installing](https://wiki.specnext.dev/MAME:Installing)
 - You will need Spectrum Next images files that you can download from [https://zxspectrumnext.online/cspect/](https://zxnext.uk/hosted/)  such as https://zxnext.uk/hosted/index_files/hdfimages/cspect-next-2gb.zip 
