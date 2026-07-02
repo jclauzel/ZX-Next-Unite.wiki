@@ -15,13 +15,12 @@ ZX-Next-Unite is a Qt Application using pyside6 and pygame-ce in Python on top o
 ZX-Next-Unite also optionally uses [itch-dl](https://github.com/DragoonAethis/itch-dl) by Dragoon Aethis to power the itch.io tab (browsing and installing your itch.io collections). itch-dl is distributed under the MIT license (Copyright (c) 2022 Dragoon Aethis). Like pyside6 and pygame-ce it is not bundled in standard python install and must be installed separately (using pip -r REQUIREMENTS.txt); the itch.io tab is only shown when itch-dl is installed.
 
 Videos:
-* "Setup & How to": [https://youtu.be/-gUxV4fM1yo](https://youtu.be/-gUxV4fM1yo) (and the full python install is covered in the old py-hdfm-gooey since ZX-Next-Unite is an evolution of it : https://youtu.be/FJG-Z0DCIjQ )
+* "Setup & How to" (without CSpect itch.io end-to-end integration new video to come): [https://youtu.be/-gUxV4fM1yo](https://youtu.be/-gUxV4fM1yo) (and the full python install is covered in the old py-hdfm-gooey since ZX-Next-Unite is an evolution of it : https://youtu.be/FJG-Z0DCIjQ )
 * Demo / Show Time!: [https://youtu.be/0qsIU01zsoM](https://youtu.be/0qsIU01zsoM)
 * Emulators Integration: [https://youtube.com/shorts/hPmV5shvBfo](https://youtube.com/shorts/hPmV5shvBfo)
 Older Videos of the original Py Hdfm Gooey:
 * Py Hdfm Gooey NextSync Head Over Heels: https://www.youtube.com/watch?v=D3_WqTPvjOE
 * Py Hdfm Gooey - NextSync - Night Knight: https://www.youtube.com/watch?v=eN1eMIqMCm4&t=12s
-
 
 
 The first tab of ZX-Next-Unite is aimed at CSpect, Mame emulator users and developers. In that section you can mount an HDF image used by CSpect or Mame and upload download content using a built simple file explorer. Once the content is uploaded to the image you can then start CSpect or Mame directly from it and therefore exposes a simple to use frontend interface to the emulator. Key settings such as screen size can be directly adjusted, it avoids the need to know command line options to start using your emulated Spectrum Next.
@@ -93,13 +92,17 @@ Optional but recommended
 * Additional help pages:
     - https://wiki.specnext.dev/Development_Tools:Linux_setup
 
+
+Steps for a manual python installation
+--------------------------------------
+
 * Install Python from: https://www.python.org/downloads/ (the latest version is recommended)
 
-* Install pyside6, pygame-ce this is required for the UI to render the different controls being used. To install pyside6 and pygame-ce open an elevated command shell and run:
+* Install pyside6, pygame-ce, itch-dl this is required for the UI to render the different controls being used. To install pyside6 and pygame-ce open an elevated command shell and run:
 
-    python -m pip install pyside6 pygame-ce
+    python -m pip install pyside6 pygame-ce itch-dl
 
-    Note: On a regular basis you may want to update the pyside6 library running:  pip install --upgrade PySide6 pygame-ce
+    Note: On a regular basis you may want to update the pyside6 library running:  pip install --upgrade PySide6 pygame-ce itch-dl
 
 * If you didn't purchase CSpect from Itch.io then copy Cspect (with the Spectrum Next roms) and hdfmonkey in the same directory (see above). 
 
@@ -111,7 +114,7 @@ start using it by running:
 Linux (Debian) / MacOS Install
 ------------------------------
 
-Install hdfmonkey from: https://github.com/gasman/hdfmonkey
+Install hdfmonkey (if you are not installing CSpect using itch.io) from: https://github.com/gasman/hdfmonkey
 
 Install ZX-Next-Unite using Git:
 
@@ -130,16 +133,9 @@ cd ZX-Next-Unite
 python3 zx-next-unite.py
 
 
-If you want to start CSpect automaticaly then:
-
-Install mono-complete (see bellow).
-
-Install CSpect (see bellow).
-
-
 CSpect 
 ----------
-For ZX-Next-Unite to detected it you should add a PATH environement variable to it.
+For ZX-Next-Unite to detect CSpect automatically (including hdfmonkey) install it via the Itch.io tab using your API keys, otherwise you should add it to your OS PATH environment variable.
 
 CSpect emulator by Mike Dailly installed in local directory please download from http://www.cspect.org
 feel free to support his development efforts & patreon https://www.patreon.com/mikedailly
@@ -363,7 +359,7 @@ NextSync
 ZX Next Unite implements the <Server> side code and protocol of NextSync by Jari Komppa.
 It does not require any dot .sync modification and it uses the same very close python logic as nextsync.py.
              
-Initial realease on specnext: https://www.specnext.com/forum/viewtopic.php?f=17&t=1715&fbclid=IwAR1njrmr-wEU0DndAxBjO64K_NwY0E2zbqJVaVfiytHE2-A0eL8HWYeDKf8 
+Initial release on specnext: https://www.specnext.com/forum/viewtopic.php?f=17&t=1715&fbclid=IwAR1njrmr-wEU0DndAxBjO64K_NwY0E2zbqJVaVfiytHE2-A0eL8HWYeDKf8 
 As a result you will need to run the dot same .sync command on your Next as with the console version and the same network protocol. 
              
 The latest release v1.2 of the .sync command can be found here https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2 . 
@@ -390,7 +386,7 @@ If you run in any type of issue using the NextSync integration please run first 
 
 Mono (on Linux & MacOS Only)             
 -----------------------------
-Since CSpect is written in .NET you will also need to install manualy mono-complete package for example using: sudo apt-get install mono-complete 
+Since CSpect is written in .NET you will also need to install manually mono-complete package for example using: sudo apt-get install mono-complete 
 
 Settings
 -----------
