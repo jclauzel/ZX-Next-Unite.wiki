@@ -5,7 +5,12 @@ ZX-Next-Unite by Julien Clauzel based on:
 &
 * NextSync by Jari Komppa and Julien Clauzel
 
+ZX-Next-Unite provides a cross platform (Windows, Linux, MacOS) Graphical Interface that unites two great tools in a single utility: Hdfm-Gooey & Next Sync. 
+* The former is mostly targeted at CSpect, Mame emulators users, and it provides a simple to use frontend interface to transfer content to an image and start the Spectrum Next emulator. 
+* The latter allows hardware owners such as Kickstarter & Clones that has a Wifi/ESP module to synchronize content directly from a machine over the network to their Next machines.
+
 This project is licensed under the terms of the MIT license.
+
 ZX-Next-Unite is a Qt Application using pyside6 and pygame-ce in Python on top of Qt6, which retains the GPLv2 Licensing (see the LICENSE file).
 ZX-Next-Unite also optionally uses [itch-dl](https://github.com/DragoonAethis/itch-dl) by Dragoon Aethis to power the itch.io tab (browsing and installing your itch.io collections). itch-dl is distributed under the MIT license (Copyright (c) 2022 Dragoon Aethis). Like pyside6 and pygame-ce it is not bundled in standard python install and must be installed separately (using pip -r REQUIREMENTS.txt); the itch.io tab is only shown when itch-dl is installed.
 
@@ -17,9 +22,7 @@ Older Videos of the original Py Hdfm Gooey:
 * Py Hdfm Gooey NextSync Head Over Heels: https://www.youtube.com/watch?v=D3_WqTPvjOE
 * Py Hdfm Gooey - NextSync - Night Knight: https://www.youtube.com/watch?v=eN1eMIqMCm4&t=12s
 
-ZX-Next-Unite provides a cross platform (Windows, Linux, MacOS) Graphical Interface that unites two great tools in a single utility: Hdfm-Gooey & Next Sync. 
-* The former is mostly targeted at CSpect, Mame emulators users, and it provides a simple to use frontend interface to transfer content to an image and start the Spectrum Next emulator. 
-* The latter allows hardware owners such as Kickstarter & Clones that has a Wifi/ESP module to synchronize content directly from a machine over the network to their Next machines.
+
 
 The first tab of ZX-Next-Unite is aimed at CSpect, Mame emulator users and developers. In that section you can mount an HDF image used by CSpect or Mame and upload download content using a built simple file explorer. Once the content is uploaded to the image you can then start CSpect or Mame directly from it and therefore exposes a simple to use frontend interface to the emulator. Key settings such as screen size can be directly adjusted, it avoids the need to know command line options to start using your emulated Spectrum Next.
 
@@ -65,13 +68,9 @@ On Windows the easiest is to grab the latest ZX-Next-Unite-v8.x (and sync4 comma
 
 Otherwise for Windows and all other platforms (Linux, MacOS) clone the repository, install a recent Python interpreter, install PySide6, pygame-ce,  itch-dl using pip Python libraries and you're good to go. Note: for CSpect you will also need to $sudo apt install mono-complete
 
+You will find bellow additional detailed setup information for manual installs.
 
-Requirements
-------------
-- ZX-Next-Unite.py either download the latest release here or clone this repo, locate where this file is located that is main tool (there are no executable as it is a Python program).
-- Python 3.13+ or higher (the latest version is recommended)
-- PySide6, pygame-ce,  itch-dl
-  
+ 
 Optional but recommended
 ------------------------
 - CSpect emulator by Mike Dailly installed in local directory please download from https://mdf200.itch.io/cspect , http://www.cspect.org
@@ -80,6 +79,8 @@ Optional but recommended
         These two files namely: enNextZX.rom and enNxtMMC.rom -MUST- be placed in the root folder of your #CSpect.
 
     -> If you have purchased CSpect from Itch.io then login in the app using your itch.io API keys, click on CSpect and hit install. Since CSpect comes with hdfmonkey for all platforms, it will be fully setup and ready after that (no manual hdfmonkey install required).
+
+    For sound and music playback on Windows install: CSpect: https://openal.org/
 
     Note: for CSpect Linux and MacOS you will also need to: $sudo apt install mono-complete
       
@@ -100,7 +101,7 @@ Optional but recommended
 
     Note: On a regular basis you may want to update the pyside6 library running:  pip install --upgrade PySide6 pygame-ce
 
-* Copy Cspect (with the Spectrum Next roms) and hdfmonkey in the same directory (see above). 
+* If you didn't purchase CSpect from Itch.io then copy Cspect (with the Spectrum Next roms) and hdfmonkey in the same directory (see above). 
 
 start using it by running: 
     python ZX-Next-Unite.py
