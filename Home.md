@@ -46,21 +46,6 @@ There are many other option & features in the tool for example once the first fu
 
 For more information, please check the "Help" tab in the tool or below.
 
-Keyboard shortcuts
-------------------
-The three built-in file explorers (the SD Card local explorer, the SD Card disk-image explorer and the NextSync local explorer) share the usual editing shortcuts. Copy / Cut / Paste work *across* all three explorers and also exchange with the operating-system clipboard (e.g. copy in Windows Explorer then paste into the disk image, and vice-versa):
-
-- Ctrl+C — Copy the selected file(s)/folder(s) to the shared clipboard.
-- Ctrl+X — Cut the selection (it is moved to the destination on the next paste).
-- Ctrl+V — Paste into the selected folder (or the folder currently shown).
-- F2 — Rename the selected file or folder.
-- Delete — Delete the selected file or folder (disk-image and NextSync explorers).
-
-In the picture (gallery) item viewer — opened by double-clicking an item in the GetIt, ZXDB, zxArt or itch.io tabs:
-
-- Esc — Close the viewer and return to the gallery.
-- Left / Right arrows — Show the previous / next screenshot.
-
 Installation
 ------------
 On Windows the easiest is to grab the latest ZX-Next-Unite-v8.x executable (and sync4 command if you want to use NextSync from your Next) executable from the Github release.
@@ -228,6 +213,23 @@ The **zxArt** tab connects to the zxArt gallery and archive, which is dedicated 
 - API base URL consumed by ZX-Next-Unite: `https://zxart.ee/api/`
 
 You can search productions and pictures, preview artwork and screenshots, and download productions directly. All requests are made with the `ZX-Next-Unite` User-Agent identifier as required by the service.
+
+
+Keyboard shortcuts
+------------------
+The three built-in file explorers (the SD Card local explorer, the SD Card disk-image explorer and the NextSync local explorer) share the usual editing shortcuts. Copy / Cut / Paste work *across* all three explorers and also exchange with the operating-system clipboard (e.g. copy in Windows Explorer then paste into the disk image, and vice-versa):
+
+- Ctrl+C — Copy the selected file(s)/folder(s) to the shared clipboard.
+- Ctrl+X — Cut the selection (it is moved to the destination on the next paste).
+- Ctrl+V — Paste into the selected folder (or the folder currently shown).
+- F2 — Rename the selected file or folder.
+- Delete — Delete the selected file or folder (disk-image and NextSync explorers).
+
+In the picture (gallery) item viewer — opened by double-clicking an item in the GetIt, ZXDB, zxArt or itch.io tabs:
+
+- Esc — Close the viewer and return to the gallery.
+- Left / Right arrows — Show the previous / next screenshot.
+
 
 Legal Disclaimer — Third-Party Content
 ---------------------------------------
