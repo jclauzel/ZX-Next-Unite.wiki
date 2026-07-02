@@ -63,7 +63,7 @@ In the picture (gallery) item viewer — opened by double-clicking an item in th
 
 Installation
 ------------
-On Windows the easiest is to grab the latest ZX-Next-Unite-v8.x (and sync4 command if you want to use NextSync from your Next) executable from the Github release.
+On Windows the easiest is to grab the latest ZX-Next-Unite-v8.x executable (and sync4 command if you want to use NextSync from your Next) executable from the Github release.
 
 Otherwise for Windows and all other platforms (Linux, MacOS) clone the repository, install a recent Python interpreter, install PySide6, pygame-ce,  itch-dl using pip Python libraries and you're good to go. Note: for CSpect you will also need to $sudo apt install mono-complete
 
