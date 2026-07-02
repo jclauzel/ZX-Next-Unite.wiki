@@ -116,7 +116,9 @@ python3 -m venv ./ZX-Next-Unite
 
 source ZX-Next-Unite/bin/activate
 
-pip install PySide6 pygame-ce
+pip install -r REQUIREMENTS.txt
+or
+pip install PySide6 pygame-ce itch-dl
 
 cd ZX-Next-Unite
 
