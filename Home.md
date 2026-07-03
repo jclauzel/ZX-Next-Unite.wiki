@@ -1,309 +1,246 @@
-Welcome to the ZX-Next-Unite wiki!
+# ZX-Next-Unite
 
-ZX-Next-Unite by Julien Clauzel based on:
-* HDFM-GOOEY by em00k
-&
-* NextSync by Jari Komppa and Julien Clauzel
+**ZX-Next-Unite** by Julien Clauzel, based on:
 
-ZX-Next-Unite provides a cross platform (Windows, Linux, MacOS) Graphical Interface that unites two great tools in a single utility: Hdfm-Gooey & Next Sync. 
-* The former is mostly targeted at CSpect, Mame emulators users, and it provides a simple to use frontend interface to transfer content to an image and start the Spectrum Next emulator. 
-* The latter allows hardware owners such as Kickstarter & Clones that has a Wifi/ESP module to synchronize content directly from a machine over the network to their Next machines.
+- **HDFM-GOOEY** by em00k, and
+- **NextSync** by Jari Komppa (with the Sync4 extensions by Julien Clauzel).
 
-This project is licensed under the terms of the MIT license.
+A cross-platform (Windows, Linux, macOS) graphical front-end that unites two great
+ZX Spectrum Next tools in a single utility — **Hdfm-Gooey** and **NextSync** — and
+adds a built-in browser for discovering ZX Spectrum / Spectrum Next software across
+several online archives (GetIt, ZXDB/ZXInfo, zxArt and itch.io).
 
-ZX-Next-Unite is a Qt Application using pyside6 and pygame-ce in Python on top of Qt6, which retains the GPLv2 Licensing (see the LICENSE file).
-ZX-Next-Unite also optionally uses [itch-dl](https://github.com/DragoonAethis/itch-dl) by Dragoon Aethis to power the itch.io tab (browsing and installing your itch.io collections). itch-dl is distributed under the MIT license (Copyright (c) 2022 Dragoon Aethis). Like pyside6 and pygame-ce it is not bundled in standard python install and must be installed separately (using pip -r REQUIREMENTS.txt); the itch.io tab is only shown when itch-dl is installed.
+- The **SD Card** tab targets **CSpect** and **MAME** users: mount an HDF image,
+  copy content in and out with a simple file explorer, then launch the emulator —
+  no command-line options to memorise.
+- The **NextSync** tab is for **real hardware** owners (KS1, KS2 or clones with an
+  ESP Wi-Fi module): push content from your PC to the Next over the network.
 
-Videos:
-* "Setup & How to" (without CSpect itch.io end-to-end integration new video to come): [https://youtu.be/-gUxV4fM1yo](https://youtu.be/-gUxV4fM1yo) (and the full python install is covered in the old py-hdfm-gooey since ZX-Next-Unite is an evolution of it : https://youtu.be/FJG-Z0DCIjQ )
-* Demo / Show Time!: [https://youtu.be/0qsIU01zsoM](https://youtu.be/0qsIU01zsoM)
-* Emulators Integration: [https://youtube.com/shorts/hPmV5shvBfo](https://youtube.com/shorts/hPmV5shvBfo)
+> **Just want to install it?** See the **[Installation](Installation)** page.
 
-Older videos of the original Py Hdfm Gooey:
-* Py Hdfm Gooey NextSync Head Over Heels: https://www.youtube.com/watch?v=D3_WqTPvjOE
-* Py Hdfm Gooey - NextSync - Night Knight: https://www.youtube.com/watch?v=eN1eMIqMCm4&t=12s
+## Contents
 
+- [Licensing](#licensing)
+- [Videos](#videos)
+- [The SD Card / emulator tab](#the-sd-card--emulator-tab)
+- [The NextSync tab](#the-nextsync-tab)
+- [Online libraries: GetIt, ZXDB, zxArt](#online-libraries-getit-zxdb-zxart)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Installation](#installation)
+- [Settings](#settings)
+- [Startup parameters](#startup-parameters)
+- [Known issues](#known-issues)
+- [Source & architecture](#source--architecture)
+- [Legal disclaimer — third-party content](#legal-disclaimer--third-party-content)
 
-The first tab of ZX-Next-Unite is aimed at CSpect, Mame emulator users and developers. In that section you can mount an HDF image (you can view an HDF image file as an ISO file that contains everything for the machine to start) used by CSpect or Mame and upload download content using a built simple file explorer. Once the content is uploaded to the HDF image you can then start CSpect or Mame directly from it and therefore exposes a simple to use frontend interface to the emulator. Key settings such as screen size can be directly adjusted, it avoids the need to know command line options to start using your emulated Spectrum Next.
+---
 
-The second tab is designed for real hardware owners such as KS1, KS2 or other clones that also has an ESP (WIFI module). Jari designed a while back a custom protocol called NextSync that allows to synchronize an entire folder from a machine (PC/MAC/Linux) that resides on a remote machine back to the Spectrum Next over the network (it is one way only). 
-This utility implements the "server" side the program that will 'listen' and waits for incoming connections from your Next. On your Next machine you will run the new custom dot ".sync4" (available in the Release binaries) command that connects to the server here ZX-Next-Unite. 
+## Licensing
 
-The latest release v4 of the dot .sync (now .sync4) command now supports a new protocol that allows to transfer files in a more efficient way and especially supports bidirectional transfers. The new protocol is backward compatible with the previous one, so you can still use the old .sync command if you want to.
+ZX-Next-Unite is licensed under the **MIT** license.
 
-Download the latest release from the Release on https://github.com/jclauzel/ZX-Next-Unite/  folder you will find a file called ".SYNC4" (that allows faster transfer rates built in using -fast additional parameter). 
-Copy that file in the /dot folder located on the root of your Spectrum Next SD card and boot it up as usual. Make sure WIFI is fully setup normally, that you can access the internet and your machine that will be running ZX Next Unite are on the same IP network and that no firewall blocks incoming communication on your "receiving" machine. By default, the custom protocol works on TCP port 2048.
-Start, python ZX-Next-Unite.py and navigate to NextSync tab. On the built in Explorer select the root folder you'd like to sync and hit the "Start NextSync server" button. At this point the server is ready to go but not running yet, this allows you to review the above log. The first time I recommend that you select the "Sync once" option so the server will stop after the first .sync run (once .sync is working use .syncfast instead if possible). 
-Since this is the first time you will run the .sync command on your Spectrum Next, the command will ask you to input what IP address it needs to connect to. In the log Window you should the machine Primary IP address (on non Windows system you may need to run ipconfig/ifconfig to see all available IPs). Your machine DHCP address usually starting by 10.0.x.y or 192.168.x.y, select the 4x digit IP address digit you are going to use for the upcoming step below.
+It is a Qt application built with **PySide6** and **pygame-ce** on top of Qt 6,
+which retains its **GPLv2/LGPL** licensing (see the `LICENSE` file). It optionally
+uses [itch-dl](https://github.com/DragoonAethis/itch-dl) by Dragoon Aethis (MIT,
+© 2022) to power the itch.io tab. Like PySide6 and pygame-ce, itch-dl is **not**
+bundled with a standard Python install and must be installed separately
+(`pip install -r REQUIREMENTS.txt`); the itch.io tab only appears when it is
+installed.
 
-On your Spectrum Next, select "Command Line" option and then simply type .sync and press enter. At this point as mentioned above it will request what IP address to connect to, so input the ip address selected above and press enter. 
-On the next this configuration will be retained into C:/sys/config/nextsync.cfg if you need to change it later either edit the config file or type: .sync followed by the new IP address you wish to use to connect to for example: .sync 10.0.0.15 (it is the Next that will issue a connection to the PC/MAC/Linux).
+## Videos
 
-That's it you should now be all go to go.
+- **Setup & How-to:** <https://youtu.be/-gUxV4fM1yo> (the full Python install is
+  also covered in the older Py-Hdfm-Gooey video, since ZX-Next-Unite evolved from
+  it: <https://youtu.be/FJG-Z0DCIjQ>)
+- **Demo / Show time!:** <https://youtu.be/0qsIU01zsoM>
+- **Emulator integration:** <https://youtube.com/shorts/hPmV5shvBfo>
 
-When ready hit the "Yes, start NextSync server" button and on your next type ".sync" again. If everything is set up properly you should now see your next downloading all the files and once done the .sync command will exit. From now on you may use .syncfast instead for faster transfer rates if your network allows it.
+Older Py-Hdfm-Gooey videos:
 
-There are many other option & features in the tool for example once the first full sync has been done it will create a SyncPoint file so it knows only what needs to be done and synced the next time you run the .sync command. If such a file exists, a button will appear that allows you to delete it in order that you can perform a full new sync if need be. A create SyncIgnore button will appear if such a file is not present. These file types allow you to control what file extensions will not be synced and send to the remote machine.
+- NextSync — Head Over Heels: <https://www.youtube.com/watch?v=D3_WqTPvjOE>
+- NextSync — Night Knight: <https://www.youtube.com/watch?v=eN1eMIqMCm4>
 
-For more information, please check the "Help" tab in the tool or below.
+---
 
-Installation
-------------
-On Windows the easiest is to grab the latest ZX-Next-Unite-v8.x executable (and sync4 command if you want to use NextSync from your Next) executable from the Github release.
+## The SD Card / emulator tab
 
-Otherwise for Windows and all other platforms (Linux, MacOS) clone the repository, install a recent Python interpreter, install PySide6, pygame-ce,  itch-dl using pip Python libraries and you're good to go. Note: for CSpect you will also need to $sudo apt install mono-complete
+The first tab is aimed at CSpect and MAME users and developers. You mount an HDF
+image (think of it as an ISO that contains everything the machine needs to boot)
+and upload/download content using a built-in file explorer. Once your content is
+on the image, launch **CSpect** or **MAME** directly from the app. Key settings
+such as screen size are adjustable in the UI, so you never need to remember
+emulator command-line options.
 
-You will find bellow additional detailed setup information for manual installs.
+See [Installation → Optional components](Installation#optional-components) for how
+to set up CSpect, MAME, hdfmonkey and the system images.
 
- 
-Optional but recommended
-------------------------
-- CSpect emulator by Mike Dailly installed from within the application using your Itch.io API keys. Or an extraction in the local directory or that can be found using your Operating system PATH variable. Please download from https://mdf200.itch.io/cspect , http://www.cspect.org, let's support Mike's effort by contributing on his itch.io page.
-    feel free to support his development efforts & patreon https://www.patreon.com/mikedailly
-    - Make sure Spectrum Next roms installed are installed in local directory (they should be provided in the CSpect zip package by default). 
-        These two files namely: enNextZX.rom and enNxtMMC.rom -MUST- be placed in the root folder of your #CSpect.
+## The NextSync tab
 
-    -> If you have purchased CSpect from Itch.io then login in the app using your itch.io API keys, click on CSpect and hit install. Since CSpect comes with hdfmonkey for all platforms, it will be fully setup and ready after that (no manual hdfmonkey install required).
+The second tab is for real-hardware owners whose Next has an ESP (Wi-Fi) module.
+Jari Komppa's **NextSync** protocol synchronises a folder from your PC/Mac/Linux
+machine to the Next over the network. ZX-Next-Unite implements the **server**
+side that listens for the Next; your Next runs a **dot command** that connects to
+it (by default over **TCP port 2048**).
 
-    For sound and music playback on Windows install: CSpect: https://openal.org/
+- **Current command: `.sync4`** — the Sync4 protocol: faster transfers *and*
+  bidirectional sync (`.sync4 -send <file|dir>` pushes files back from the Next to
+  the PC). Speed hints `-slow`, `-default`, `-fast` replace the old
+  `syncfast`/`syncslow` commands.
+- **Legacy command: `.sync`** — the older PC → Next-only command still works.
 
-    Note: for CSpect Linux and MacOS you will also need to: $sudo apt install mono-complete
-      
-- Mame emulator can be installed following this documentation: [https://wiki.specnext.dev/MAME:Installing](https://wiki.specnext.dev/MAME:Installing)
+**Typical usage:** open the **NextSync** tab, select the folder to sync, and click
+**Start NextSync server**. The first run, enable **Sync once** so the server stops
+after a single sync while you verify things. Then run `.sync4` on the Next. Once
+the first full sync completes, a **SyncPoint** file records what has been sent so
+subsequent runs only transfer what changed. `syncignore.txt` lets you exclude
+file types from syncing (see Jari's documentation).
 
-- You will need Spectrum Next images files that you can download from [https://zxspectrumnext.online/cspect/](https://zxnext.uk/hosted/)  such as https://zxnext.uk/hosted/index_files/hdfimages/cspect-next-2gb.zip 
+📖 **Full step-by-step setup, IP configuration and building the dot from source:
+[Installation → NextSync](Installation#nextsync--the-sync4-dot-command).**
 
-- hdfmonkey (if you have not installed CSpect using your itch.io API/Keys as CSpect comes with precompiled binaries for all key platforms) install hdfmonkey by Matt Westcott https://github.com/gasman/hdfmonkey , on Windows either compile the source manually or download a pre-compiled version at: 
-    https://uto.speccy.org/downloads/hdfmonkey_windows.zip
+---
 
-- On Mac/Linux you will need to install mono-complete using: $sudo apt install mono-complete
+## Online libraries: GetIt, ZXDB, zxArt
 
-* Additional help pages:
-    - https://wiki.specnext.dev/Development_Tools:Linux_setup
+Three tabs let you search and download ZX Spectrum / Spectrum Next software
+directly from public community archives. ZX-Next-Unite is only a front-end client:
+it queries each service's public API and downloads from the URLs those APIs return
+(see the [legal disclaimer](#legal-disclaimer--third-party-content)).
 
+| Tab | What it is | API base used |
+|---|---|---|
+| **🌍 GetIt** | Browse and download software published for the Spectrum Next. | `https://zxnext.uk` |
+| **🌍 ZXDB / ZXInfo.dk** | The largest open database of ZX Spectrum software (search titles, view screenshots and inlays). Data via the ZXInfo API; project at [github.com/zxdb/ZXDB](https://github.com/zxdb/ZXDB). | `https://api.zxinfo.dk/v3` |
+| **🌍 ZXArt.ee** | The [zxart.ee](https://zxart.ee) gallery/archive of ZX Spectrum art, music and productions (demos, games, graphics). | `https://zxart.ee/api` |
 
-Steps for a manual python installation
---------------------------------------
+An optional **itch.io** tab also appears when `itch-dl` is installed and you have
+entered your itch.io API key — it browses your collections/owned games and installs
+selected items. Anything you download can then be copied to your HDF image or
+synced to your Next.
 
-* Install Python from: https://www.python.org/downloads/ (the latest version is recommended)
+## Keyboard shortcuts
 
-* Install pyside6, pygame-ce, itch-dl this is required for the UI to render the different controls being used. To install pyside6 and pygame-ce open an elevated command shell and run:
+The three built-in file explorers (the SD Card local explorer, the SD Card
+disk-image explorer and the NextSync local explorer) share the usual editing
+shortcuts. Copy / Cut / Paste work *across* all three explorers and also exchange
+with the operating-system clipboard (e.g. copy in Windows Explorer, then paste into
+the disk image, and vice-versa):
 
-    python -m pip install pyside6 pygame-ce itch-dl
+- **Ctrl+C** — Copy the selected file(s)/folder(s) to the shared clipboard.
+- **Ctrl+X** — Cut the selection (moved to the destination on the next paste).
+- **Ctrl+V** — Paste into the selected folder (or the folder currently shown).
+- **F2** — Rename the selected file or folder.
+- **Delete** — Delete the selected file or folder (disk-image and NextSync
+  explorers).
 
-    Note: On a regular basis you may want to update the pyside6 library running:  pip install --upgrade PySide6 pygame-ce itch-dl
+In the picture (gallery) item viewer — opened by double-clicking an item in the
+GetIt, ZXDB, zxArt or itch.io tabs:
 
-* If you didn't purchase CSpect from Itch.io then copy Cspect (with the Spectrum Next roms) and hdfmonkey in the same directory (see above). 
+- **Esc** — Close the viewer and return to the gallery.
+- **Left / Right arrows** — Show the previous / next screenshot.
 
-start using it by running: 
-    python ZX-Next-Unite.py
+---
 
-* On Windows download and install OpenAL sound library for CSpect: https://openal.org/
+## Installation
 
-Linux (Debian) / MacOS Install
-------------------------------
+On **Windows**, the easiest route is to download the latest `ZX-Next-Unite-v8.x`
+executable from the [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases)
+(plus the `.sync4` dot command if you want NextSync) — no Python required.
 
-Install hdfmonkey (if you are not installing CSpect using itch.io) from: https://github.com/gasman/hdfmonkey
+On **any platform** you can run from source: install a recent Python (3.13
+recommended), clone the repo, install the dependencies, and run:
 
-Install ZX-Next-Unite using Git:
-
+```bash
 git clone https://github.com/jclauzel/ZX-Next-Unite
-
-python3 -m venv ./ZX-Next-Unite
-
-source ZX-Next-Unite/bin/activate
-
-pip install -r REQUIREMENTS.txt
-
-or
-
-pip install PySide6 pygame-ce itch-dl
-
 cd ZX-Next-Unite
-
-python3 zx-next-unite.py
-
-
-CSpect 
-----------
-For ZX-Next-Unite to detect CSpect automatically (including hdfmonkey) install it via the Itch.io tab using your API keys, otherwise you should add it to your OS PATH environment variable.
-
-CSpect emulator by Mike Dailly installed in local directory please download from http://www.cspect.org
-feel free to support his development efforts & patreon https://www.patreon.com/mikedailly
-
-Other Mike CSpect sites and links:
-https://mdf200.itch.io/cspect
-https://dailly.blogspot.com/
-
-OpenAL sound library for CSpect: https://openal.org/
-
-MAME 
-----------
-For ZX-Next-Unite to detected it you should add a PATH environement variable to it.
-
-Documentation on how to install and configure can be found here: [https://wiki.specnext.dev/MAME:Installing](https://wiki.specnext.dev/MAME:Installing)
-
-HDF Monkey 
-----------
-
-If you are running the app on Windows and hdfmonkey in not present in the same directory, you will see an error message in the main log Windows as it is missing.
-If that is the case you will see a 'Download and Install button' bottom right, once clicked it will try to fetch from
-https://uto.speccy.org/downloads/hdfmonkey_windows.zip and unzip hdfmonkey executable in the same directory. 
-If the above automated install is successful, you should then be able to select an image and navigate it.
-
-On Mac/Linux you will need to install hdfmonkey manually based on the instructions for your platform that can be found at: https://github.com/gasman/hdfmonkey
-
-NextSync 
---------
-
-ZX Next Unite implements the <Server> side code and protocol of NextSync by Jari Komppa.
-
-NextSync V4 (new Sync4 protocol) now supports from Next to pc using .sync4 -send FileOrDirectory
-NextSync ZX-Next-Unite/nextsync4.py Sync3 protocol backward compatibility (so older version of .sync command will work but without sending indeed)
-NextSync unique dot command .sync4 -send FileOrDirector supports speed arguments -slow -default -fast (no need for syncfast or syncslow commands)
-	Example: .sync4 -send myFile.nex -fast
-nextsync4.py command line utility under \nextsync\sync\server updated to support -send and CRTL-C
-
-Grab .sync4 dot command from Release from https://github.com/jclauzel/ZX-Next-Unite/releases
-
-
-Initial release on specnext: https://www.specnext.com/forum/viewtopic.php?f=17&t=1715&fbclid=IwAR1njrmr-wEU0DndAxBjO64K_NwY0E2zbqJVaVfiytHE2-A0eL8HWYeDKf8 
-
-As a result you will need to run the dot same .sync4 command on your Next as with the console version and the same network protocol. 
-
-This version comes with a new version 4.1 of the .command that you grab from the Github release. The initial v1.2 .sync command can be found here https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2 .
-
-You may follow the same instructions as the provided in the readme.txt of that release.
-On your Spectrum Next, clone or image copy the SYNC command that is located in the above release zip file into your next dot folder.
-Navigate to NextSync tab, select the root folder to sync on the left.
-Once you have selected the folder hit the 'prepare sync' button, check the Next Sync log Window on the right.
-First time you will run .sync on your will be prompter to select the <server> IP address, this machine running NextSync.
-From the log window pick the IP address from this machine you want to use and type it on your next.
-Then start the sync server on this maching using the Yes, start sync button and then run the .sync command on your Next.
-At this point your Spectrum Next will connect to your machine using a network socket and the files will be sent to your next.
-As it is your Next that will connect to this machine check your firewall alows inbound calls to this machine on port: 2048 by default." ),
-
-The same syncignore.txt and syncpoint.dat file logic applies and alows you to control the sync (please check Jari documentation).
-
-The new .sync4 command source code can be found under nextsync\sync in the repository and requires SDCC 4.5.0 and the original NextSync source code can be found here: https://github.com/jarikomppa/specnext/tree/master/sync.
-
-To compile use the build.ps1 script on Windows.
-
-If you run in any type of issue using the NextSync integration please run first the Jari command line version to see if it works as expected.
-
-* On Mac/Linux: you will also need to install manually mono-complete package for example using: $sudo apt-get install mono-complete
-
-* Start ZX-Next-Unite.py
-
-Mono (on Linux & MacOS Only)             
------------------------------
-Since CSpect is written in .NET you will also need to install manually mono-complete package for example using: $sudo apt-get install mono-complete 
-
-GetIt
------
-
-The **GetIt** tab lets you browse and download software published for the ZX Spectrum Next directly from the official community archive.
-
-- Website: https://www.specnext.com/getit/
-- API base URL consumed by ZX-Next-Unite: `https://www.specnext.com/getit/`
-
-You can search for files, page through the latest releases, and download titles directly to a folder of your choice. Once a file is downloaded you can transfer it to your HDF image or sync it to your Next using NextSync.
-
-ZXDB
-----
-
-The **ZXDB** tab gives you access to the largest open-source database of ZX Spectrum and related software, maintained by the community.
-
-- GitHub: https://github.com/zxdb/ZXDB
-- API base URL consumed by ZX-Next-Unite: `https://api.zxdb.net/v1/`
-
-You can search by title, browse entries, view screenshots and inlay scans, and download releases. The application queries the ZXDB REST API and downloads files directly from the URLs it returns — no files are hosted by this project.
-
-zxArt
------
-
-The **zxArt** tab connects to the zxArt gallery and archive, which is dedicated to ZX Spectrum visual art, music, and productions (demos, games, graphics).
-
-- Website: https://zxart.ee
-- API base URL consumed by ZX-Next-Unite: `https://zxart.ee/api/`
-
-You can search productions and pictures, preview artwork and screenshots, and download productions directly. All requests are made with the `ZX-Next-Unite` User-Agent identifier as required by the service.
-
-
-Keyboard shortcuts
-------------------
-The three built-in file explorers (the SD Card local explorer, the SD Card disk-image explorer and the NextSync local explorer) share the usual editing shortcuts. Copy / Cut / Paste work *across* all three explorers and also exchange with the operating-system clipboard (e.g. copy in Windows Explorer then paste into the disk image, and vice-versa):
-
-- Ctrl+C — Copy the selected file(s)/folder(s) to the shared clipboard.
-- Ctrl+X — Cut the selection (it is moved to the destination on the next paste).
-- Ctrl+V — Paste into the selected folder (or the folder currently shown).
-- F2 — Rename the selected file or folder.
-- Delete — Delete the selected file or folder (disk-image and NextSync explorers).
-
-In the picture (gallery) item viewer — opened by double-clicking an item in the GetIt, ZXDB, zxArt or itch.io tabs:
-
-- Esc — Close the viewer and return to the gallery.
-- Left / Right arrows — Show the previous / next screenshot.
-
-
-Legal Disclaimer — Third-Party Content
----------------------------------------
-
-> **The author of ZX-Next-Unite does NOT distribute any files, ROMs, games, demos, graphics, music, or any other content obtained through the GetIt, ZXDB, or zxArt integrations.**
-
-All content is served exclusively by the respective third-party services listed above. ZX-Next-Unite acts solely as a frontend client that queries their public APIs and downloads files directly from the URLs those APIs return.
-
-**It is the sole responsibility of the end user to ensure that any content they download or use through this application complies with the applicable copyright, licensing, and legal requirements in their jurisdiction.**
-
-If in doubt, consult the terms of service of the relevant platform and seek appropriate legal advice before downloading or using any content.
-
-The first time you open the GetIt, ZXDB, or zxArt pane, the application will display this disclaimer and ask you to acknowledge it. You can dismiss the dialog to continue using the pane; the dialog will reappear on the next visit until you check *"I agree and understand. Do not show this message again"*, at which point your acknowledgement is saved to `hdfg.cfg` and the dialog will not be shown again.
-
-Settings
------------
-All the settings are retained in a signle file called: hdfg.cfg that will be automatically created in the same directory as the tool.
-The file format is compatible with emOOK original tool but contains more options as this utility also provides NextSync support. In the case you'd like to reset all options simply backup and delete the existing hdfg.cfg file.
-
-Known issues
-----------------
-* hdfmonkey external tool is required, when ZX-Next-Unite starts it will check for its presence in your system path. If not present on Windows it will try to automatically download it from the internet on Windows (MAC/Linux requires a manual installation). If for whatever reason hdfmonkey can't be downloaded (no internet access or python executable outbound internet calls are blocked by your machine firewall) you will need to download, extract & install manually CSpect in the same folder yourself. First time you start the tool if HdfmMonkey is not present, the log Windows will throw an error message reporting it is missing (as expected). Either download, extract & install manual hdfmonkey or use the Download and install button that will try to automate this for you. If ZX-Next-Unite fails to download HdfmMonkey and your internet connectivity works fine on Windows it is likely because the Windows firewall (or in your own antivirus firewall settings) prevents outbound call from you Python executable. To solve this on Windows you may for example download & extract it (a pre-compiled/ready to use version is available here: https://uto.speccy.org/downloads/hdfmonkey_windows.zip) from a seperate machine and then copy/transfer HdfmMonkey [dot] exe to the machine that will run ZX-Next-Unite (the safer option) or provide temporary access to the python [dot] exe file to the internet using the Windows Defender firewall control panel built in (with the security considerations that this implies).
-* Pyside6, pygame-ce and recent version of Python are required to be installed first you may refer to the requirements section above.
-* On other operating systems than Windows: you need to install, configure/compile manually hdfmonkey as well as mono (to be able to run Microsoft .NET on these platforms as Cspect is based on it).
-* Some files on the Spectrum Next image that contain special characters such as single quotes may not be downloaded / retrieved correctly. 
-* ESP/Wifi module errors may occur if connectivity is instable, if speed is too high you try reducing the flow by hitting the "Slow transfer" checkbox.
-* Jari provided a great "setup & how" to guide in the nextsync.txt file located in the https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2  nextsync12.zip file. If you hit any setup issue with NextSync you may want to start by using his command line version of it (nextsync.py). Once nextsync12 is able to run and sync it should be the case as well of Next Sync in ZX Next Unite since it based on the same code base as Jari python.
-
-* When using NextSync the console may show some "Timer" messages, these may be safely ignored.
-
-Startup parameters (optional)
------------------------------
-
-To force a specific animation on startup (requires pygame-ce)
-zx-next-unite.py --anim <walk|c5|ufo|aliens>
-
-
-Source code architecture
--------------------------
-
-File	Lines	Contents
-
-zxnu_config.py	~400	Constants, settings keys, service URLs, legal-status & UI-translation tables, color/gallery constants, INIT_LOG/INIT_HELP, plus the zxArt language state (_zxart_current_language, _zxart_lang, _zxart_set_language) and pure helpers (resource_path, qcolor_to_hex, etc.)
-
-zxnu_workers.py	~180	DotDotFirstProxyModel, WorkerSignals, NextSyncSignals, HdfTaskSignals, HdfTaskWorker, HdfProgressDialog
-
-zxnu_media.py	~610	Format/tag helpers (zxfmt_*, _gallery_extract_tags), the ZxSpectrumScreen SCREEN$ decoder, zxscr_* helpers, placeholder-pixmap rendering, and the shared _ZXSCR_PIXMAP_CACHE/_ZXART_RELEASE_FORMAT_TAGS caches
-
-Legal Disclaimer — Third-Party Content
----------------------------------------
-
-> **The author of ZX-Next-Unite does NOT distribute any files, ROMs, games, demos, graphics, music, or any other content obtained through the GetIt, ZXDB, or zxArt integrations.**
-
-All content is served exclusively by the respective third-party services listed above. ZX-Next-Unite acts solely as a frontend client that queries their public APIs and downloads files directly from the URLs those APIs return.
-
-**It is the sole responsibility of the end user to ensure that any content they download or use through this application complies with the applicable copyright, licensing, and legal requirements in their jurisdiction.**
-
-If in doubt, consult the terms of service of the relevant platform and seek appropriate legal advice before downloading or using any content.
-
-The first time you open the GetIt, ZXDB, or zxArt pane, the application will display this disclaimer and ask you to acknowledge it. You can dismiss the dialog to continue using the pane; the dialog will reappear on the next visit until you check *"I agree and understand. Do not show this message again"*, at which point your acknowledgement is saved to `hdfg.cfg` and the dialog will not be shown again.
-
-
+python -m pip install -r REQUIREMENTS.txt
+python zx-next-unite.py
+```
+
+(On Linux/macOS use `python3`. Only **PySide6** is required; `pygame-ce` and
+`itch-dl` are optional.)
+
+👉 **Full instructions — virtual environments, CSpect/MAME/hdfmonkey/Mono setup and
+troubleshooting — are on the [Installation](Installation) page.**
+
+## Settings
+
+All options are stored in a single **`hdfg.cfg`** file, created automatically in
+the same directory as the tool. The format is compatible with em00k's original
+tool but adds more options (including NextSync support). To reset everything, back
+up and delete `hdfg.cfg`.
+
+## Startup parameters
+
+To force a specific retro animation on startup (requires `pygame-ce`):
+
+```bash
+python zx-next-unite.py --anim <walk|c5|ufo|aliens>
+```
+
+`aliens` spawns Sir Clive's saucer plus the attacking green alien squadron.
+
+## Known issues
+
+- **hdfmonkey is required.** On startup the app checks your PATH for it. On Windows
+  it can auto-download it; on macOS/Linux you install it manually. If the Windows
+  auto-download fails while your internet works, it is almost always a firewall
+  blocking outbound calls from `python.exe` (or the app exe) — see
+  [Installation → Troubleshooting](Installation#troubleshooting).
+- **PySide6 and a recent Python are required** — install these first (see
+  [Installation](Installation)).
+- **Non-Windows platforms** require you to install/compile hdfmonkey manually and
+  install **Mono** (to run CSpect, which is .NET-based).
+- **Special characters** (e.g. single quotes) in filenames on the Next image may
+  not download correctly.
+- **ESP / Wi-Fi errors** can occur on an unstable connection; reduce the rate with
+  the **Slow transfer** option (or `-slow`).
+- **`Timer` messages** in the console during NextSync can be safely ignored.
+- If NextSync misbehaves, try Jari Komppa's original command-line `nextsync.py`
+  first (bundled in the
+  [nextsync v1.2 release](https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2));
+  ZX-Next-Unite shares the same code base, so if that syncs, this should too.
+
+## Source & architecture
+
+ZX-Next-Unite is written in Python (PySide6/Qt 6). The entry point is
+`zx-next-unite.py`, which holds the single `MainWindow` class and all tab/pane UI.
+The rest is split into focused modules:
+
+| File | Role |
+|---|---|
+| `zx-next-unite.py` | Entry point; `MainWindow` and all tab/pane UI logic |
+| `zxnu_config.py` | Constants, `SETTING_*` keys, API base URLs, UI strings, colour defaults and pure helpers |
+| `zxnu_workers.py` | Background threading primitives (signals, HDF task worker, progress dialog) |
+| `zxnu_media.py` | ZX Spectrum `SCREEN$` decoder, placeholder rendering, format tags, shared pixmap cache |
+| `zxnu_gallery.py` | Reusable gallery widgets (cells, grid view, animated background) |
+| `zxnu_itchio.py` | Optional itch.io integration (detection, API access, install via `itch-dl`) |
+| `rc_backgrounds.py` | Auto-generated Qt resource module (do not edit by hand) |
+
+The `.sync4` dot-command source lives under `nextsync/sync` (build with SDCC 4.5.0;
+see [Installation → building the dot from source](Installation#building-the-dot-from-source)).
+
+---
+
+## Legal disclaimer — third-party content
+
+> **The author of ZX-Next-Unite does NOT distribute any files, ROMs, games, demos,
+> graphics, music, or any other content obtained through the GetIt, ZXDB, or zxArt
+> integrations.**
+
+All content is served exclusively by the respective third-party services listed
+above. ZX-Next-Unite acts solely as a front-end client that queries their public
+APIs and downloads files directly from the URLs those APIs return.
+
+**It is the sole responsibility of the end user to ensure that any content they
+download or use through this application complies with the applicable copyright,
+licensing, and legal requirements in their jurisdiction.**
+
+If in doubt, consult the terms of service of the relevant platform and seek
+appropriate legal advice before downloading or using any content.
+
+The first time you open the GetIt, ZXDB, or zxArt pane, the application displays
+this disclaimer and asks you to acknowledge it. You can dismiss the dialog to
+continue using the pane; it reappears on the next visit until you tick *"I agree
+and understand. Do not show this message again"*, at which point your
+acknowledgement is saved to `hdfg.cfg` and the dialog is no longer shown.
