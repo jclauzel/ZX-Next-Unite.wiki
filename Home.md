@@ -58,7 +58,7 @@ You will find bellow additional detailed setup information for manual installs.
  
 Optional but recommended
 ------------------------
-- CSpect emulator by Mike Dailly installed in local directory please download from https://mdf200.itch.io/cspect , http://www.cspect.org
+- CSpect emulator by Mike Dailly installed from within the application using your Itch.io API keys. Or an extraction in the local directory or that can be found using your Operating system PATH variable. Please download from https://mdf200.itch.io/cspect , http://www.cspect.org, let's support Mike's effort by contributing on his itch.io page.
     feel free to support his development efforts & patreon https://www.patreon.com/mikedailly
     - Make sure Spectrum Next roms installed are installed in local directory (they should be provided in the CSpect zip package by default). 
         These two files namely: enNextZX.rom and enNxtMMC.rom -MUST- be placed in the root folder of your #CSpect.
@@ -70,10 +70,13 @@ Optional but recommended
     Note: for CSpect Linux and MacOS you will also need to: $sudo apt install mono-complete
       
 - Mame emulator can be installed following this documentation: [https://wiki.specnext.dev/MAME:Installing](https://wiki.specnext.dev/MAME:Installing)
+
 - You will need Spectrum Next images files that you can download from [https://zxspectrumnext.online/cspect/](https://zxnext.uk/hosted/)  such as https://zxnext.uk/hosted/index_files/hdfimages/cspect-next-2gb.zip 
-- Download & install hdfmonkey by Matt Westcott https://github.com/gasman/hdfmonkey , on Windows either compile the source manually or download a pre-compiled version at: 
+
+- hdfmonkey (if you have not installed CSpect using your itch.io API/Keys as CSpect comes with precompiled binaries for all key platforms) install hdfmonkey by Matt Westcott https://github.com/gasman/hdfmonkey , on Windows either compile the source manually or download a pre-compiled version at: 
     https://uto.speccy.org/downloads/hdfmonkey_windows.zip
-- On Mac/Linux you will need to install mono-complete
+
+- On Mac/Linux you will need to install mono-complete using: $sudo apt install mono-complete
 
 * Additional help pages:
     - https://wiki.specnext.dev/Development_Tools:Linux_setup
@@ -188,13 +191,13 @@ To compile use the build.ps1 script on Windows.
 
 If you run in any type of issue using the NextSync integration please run first the Jari command line version to see if it works as expected.
 
-* On Mac/Linux: you will also need to install manually mono-complete package for example using: sudo apt-get install mono-complete
+* On Mac/Linux: you will also need to install manually mono-complete package for example using: $sudo apt-get install mono-complete
 
 * Start ZX-Next-Unite.py
 
 Mono (on Linux & MacOS Only)             
 -----------------------------
-Since CSpect is written in .NET you will also need to install manually mono-complete package for example using: sudo apt-get install mono-complete 
+Since CSpect is written in .NET you will also need to install manually mono-complete package for example using: $sudo apt-get install mono-complete 
 
 GetIt
 -----
