@@ -272,6 +272,12 @@ Known issues
 
 * When using NextSync the console may show some "Timer" messages, these may be safely ignored.
 
+Startup parameters (optional)
+-----------------------------
+
+To force a specific animation on startup (requires pygame-ce)
+zx-next-unite.py --anim <walk|c5|ufo|aliens>
+
 
 Source code architecture
 -------------------------
