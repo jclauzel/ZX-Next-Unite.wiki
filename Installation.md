@@ -1,149 +1,313 @@
-On Windows the easiest is to grab the latest ZX-Next-Unite-v8.x executable (and sync4 command if you want to use NextSync from your Next) executable from the Github release.
+# Installation
 
-Otherwise for Windows and all other platforms (Linux, MacOS) clone the repository, install a recent Python interpreter, install PySide6, pygame-ce,  itch-dl using pip Python libraries and you're good to go. Note: for CSpect you will also need to $sudo apt install mono-complete
+ZX-Next-Unite is a cross-platform (Windows, Linux, macOS) desktop app written in
+Python on top of Qt 6 (PySide6). This page covers everything you need to get it
+running, plus the optional emulators and tools it works with.
 
-You will find bellow additional detailed setup information for manual installs.
+> **In a hurry?** On **Windows**, download the latest
+> `ZX-Next-Unite-v8.x` executable from the
+> [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases) and run it —
+> no Python needed. Everything below is for running from source or on Linux/macOS.
 
- 
-Optional but recommended
-------------------------
-- CSpect emulator by Mike Dailly installed from within the application using your Itch.io API keys. Or an extraction in the local directory or that can be found using your Operating system PATH variable. Please download from https://mdf200.itch.io/cspect , http://www.cspect.org, let's support Mike's effort by contributing on his itch.io page.
-    feel free to support his development efforts & patreon https://www.patreon.com/mikedailly
-    - Make sure Spectrum Next roms installed are installed in local directory (they should be provided in the CSpect zip package by default). 
-        These two files namely: enNextZX.rom and enNxtMMC.rom -MUST- be placed in the root folder of your #CSpect.
+## Contents
 
-    -> If you have purchased CSpect from Itch.io then login in the app using your itch.io API keys, click on CSpect and hit install. Since CSpect comes with hdfmonkey for all platforms, it will be fully setup and ready after that (no manual hdfmonkey install required).
+- [Choosing an install method](#choosing-an-install-method)
+- [Option A — Windows executable](#option-a--windows-executable-easiest)
+- [Option B — Install from source (Windows, Linux, macOS)](#option-b--install-from-source-windows-linux-macos)
+- [Dependencies explained](#dependencies-explained)
+- [Optional components](#optional-components)
+  - [CSpect emulator](#cspect-emulator)
+  - [hdfmonkey](#hdfmonkey)
+  - [MAME emulator](#mame-emulator)
+  - [Spectrum Next system images (HDF)](#spectrum-next-system-images-hdf)
+  - [OpenAL (sound, Windows)](#openal-sound-windows)
+  - [Mono (.NET runtime — Linux/macOS only)](#mono-net-runtime--linuxmacos-only)
+- [NextSync — the `.sync4` dot command](#nextsync--the-sync4-dot-command)
+- [Troubleshooting](#troubleshooting)
+- [Supporting the tools this builds on](#supporting-the-tools-this-builds-on)
 
-    For sound and music playback on Windows install: CSpect: https://openal.org/
+---
 
-    Note: for CSpect Linux and MacOS you will also need to: $sudo apt install mono-complete
-      
-- Mame emulator can be installed following this documentation: [https://wiki.specnext.dev/MAME:Installing](https://wiki.specnext.dev/MAME:Installing)
+## Choosing an install method
 
-- You will need Spectrum Next images files that you can download from [https://zxspectrumnext.online/cspect/](https://zxnext.uk/hosted/)  such as https://zxnext.uk/hosted/index_files/hdfimages/cspect-next-2gb.zip 
+| You are on… | Recommended method |
+|---|---|
+| **Windows**, just want to run it | [Option A — download the executable](#option-a--windows-executable-easiest) |
+| **Windows** and want the latest/dev version, or to tinker | [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
+| **Linux / macOS** | [Option B — from source](#option-b--install-from-source-windows-linux-macos) (there is no pre-built binary) |
 
-- hdfmonkey (if you have not installed CSpect using your itch.io API/Keys as CSpect comes with precompiled binaries for all key platforms) install hdfmonkey by Matt Westcott https://github.com/gasman/hdfmonkey , on Windows either compile the source manually or download a pre-compiled version at: 
-    https://uto.speccy.org/downloads/hdfmonkey_windows.zip
+---
 
-- On Mac/Linux you will need to install mono-complete using: $sudo apt install mono-complete
+## Option A — Windows executable (easiest)
 
-* Additional help pages:
-    - https://wiki.specnext.dev/Development_Tools:Linux_setup
+1. Go to the [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases).
+2. Download the latest `ZX-Next-Unite-v8.x` executable.
+3. (Optional) Also download the **`.sync4`** dot command if you want to use
+   [NextSync](#nextsync--the-sync4-dot-command) with a real Spectrum Next.
+4. Run the executable. No Python or extra libraries required.
 
+You can still add the optional emulators/tools described in
+[Optional components](#optional-components) later.
 
-Steps for a manual python installation
---------------------------------------
+---
 
-* Install Python from: https://www.python.org/downloads/ (the latest version is recommended)
+## Option B — Install from source (Windows, Linux, macOS)
 
-* Install pyside6, pygame-ce, itch-dl this is required for the UI to render the different controls being used. To install pyside6 and pygame-ce open an elevated command shell and run:
+### 1. Prerequisites
 
-    python -m pip install pyside6 pygame-ce itch-dl
+- **Python 3.9 or newer** — Python **3.13 is recommended** (it is what the app is
+  developed and tested against). Download from
+  [python.org/downloads](https://www.python.org/downloads/). On Windows, tick
+  **"Add python.exe to PATH"** in the installer.
+- **git** (or download the source as a ZIP from GitHub).
 
-    Note: On a regular basis you may want to update the pyside6 library running:  pip install --upgrade PySide6 pygame-ce itch-dl
+### 2. Get the code
 
-* If you didn't purchase CSpect from Itch.io then copy Cspect (with the Spectrum Next roms) and hdfmonkey in the same directory (see above). 
-
-start using it by running: 
-    python ZX-Next-Unite.py
-
-* On Windows download and install OpenAL sound library for CSpect: https://openal.org/
-
-Linux (Debian) / MacOS Install
-------------------------------
-
-Install hdfmonkey (if you are not installing CSpect using itch.io) from: https://github.com/gasman/hdfmonkey
-
-Install ZX-Next-Unite using Git:
-
+```bash
 git clone https://github.com/jclauzel/ZX-Next-Unite
-
-python3 -m venv ./ZX-Next-Unite
-
-source ZX-Next-Unite/bin/activate
-
-pip install -r REQUIREMENTS.txt
-
-or
-
-pip install PySide6 pygame-ce itch-dl
-
 cd ZX-Next-Unite
+```
 
-python3 zx-next-unite.py
+### 3. Create a virtual environment (recommended)
 
+A virtual environment keeps these dependencies out of your system Python. It is
+optional but recommended — and much safer than installing into system Python.
 
-CSpect 
-----------
-For ZX-Next-Unite to detect CSpect automatically (including hdfmonkey) install it via the Itch.io tab using your API keys, otherwise you should add it to your OS PATH environment variable.
+**Windows (PowerShell):**
 
-CSpect emulator by Mike Dailly installed in local directory please download from http://www.cspect.org
-feel free to support his development efforts & patreon https://www.patreon.com/mikedailly
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-Other Mike CSpect sites and links:
-https://mdf200.itch.io/cspect
-https://dailly.blogspot.com/
+**Linux / macOS:**
 
-OpenAL sound library for CSpect: https://openal.org/
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-MAME 
-----------
-For ZX-Next-Unite to detected it you should add a PATH environement variable to it.
+### 4. Install the dependencies
 
-Documentation on how to install and configure can be found here: [https://wiki.specnext.dev/MAME:Installing](https://wiki.specnext.dev/MAME:Installing)
+Using the requirements file (installs PySide6 plus the optional extras):
 
-HDF Monkey 
-----------
+```bash
+python -m pip install -r REQUIREMENTS.txt
+```
 
-If you are running the app on Windows and hdfmonkey in not present in the same directory, you will see an error message in the main log Windows as it is missing.
-If that is the case you will see a 'Download and Install button' bottom right, once clicked it will try to fetch from
-https://uto.speccy.org/downloads/hdfmonkey_windows.zip and unzip hdfmonkey executable in the same directory. 
-If the above automated install is successful, you should then be able to select an image and navigate it.
+…or install them explicitly:
 
-On Mac/Linux you will need to install hdfmonkey manually based on the instructions for your platform that can be found at: https://github.com/gasman/hdfmonkey
+```bash
+python -m pip install PySide6 pygame-ce itch-dl
+```
 
-NextSync 
---------
+> Only **PySide6** is strictly required; `pygame-ce` and `itch-dl` are optional
+> (see [Dependencies explained](#dependencies-explained)).
 
-ZX Next Unite implements the <Server> side code and protocol of NextSync by Jari Komppa.
+To update later:
 
-NextSync V4 (new Sync4 protocol) now supports from Next to pc using .sync4 -send FileOrDirectory
-NextSync ZX-Next-Unite/nextsync4.py Sync3 protocol backward compatibility (so older version of .sync command will work but without sending indeed)
-NextSync unique dot command .sync4 -send FileOrDirector supports speed arguments -slow -default -fast (no need for syncfast or syncslow commands)
-	Example: .sync4 -send myFile.nex -fast
-nextsync4.py command line utility under \nextsync\sync\server updated to support -send and CRTL-C
+```bash
+python -m pip install --upgrade PySide6 pygame-ce itch-dl
+```
 
-Grab .sync4 dot command from Release from https://github.com/jclauzel/ZX-Next-Unite/releases
+### 5. Run it
 
+```bash
+python zx-next-unite.py
+```
 
-Initial release on specnext: https://www.specnext.com/forum/viewtopic.php?f=17&t=1715&fbclid=IwAR1njrmr-wEU0DndAxBjO64K_NwY0E2zbqJVaVfiytHE2-A0eL8HWYeDKf8 
+On Linux/macOS use `python3 zx-next-unite.py`.
 
-As a result you will need to run the dot same .sync4 command on your Next as with the console version and the same network protocol. 
+> **Note:** the script name is lower-case `zx-next-unite.py`. This matters on
+> Linux and macOS, where filenames are case-sensitive.
 
-This version comes with a new version 4.1 of the .command that you grab from the Github release. The initial v1.2 .sync command can be found here https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2 .
+### Linux / macOS extra step
 
-You may follow the same instructions as the provided in the readme.txt of that release.
-On your Spectrum Next, clone or image copy the SYNC command that is located in the above release zip file into your next dot folder.
-Navigate to NextSync tab, select the root folder to sync on the left.
-Once you have selected the folder hit the 'prepare sync' button, check the Next Sync log Window on the right.
-First time you will run .sync on your will be prompter to select the <server> IP address, this machine running NextSync.
-From the log window pick the IP address from this machine you want to use and type it on your next.
-Then start the sync server on this maching using the Yes, start sync button and then run the .sync command on your Next.
-At this point your Spectrum Next will connect to your machine using a network socket and the files will be sent to your next.
-As it is your Next that will connect to this machine check your firewall alows inbound calls to this machine on port: 2048 by default." ),
+CSpect is a .NET application, so to launch it you also need **Mono** — see
+[Mono](#mono-net-runtime--linuxmacos-only) below. You do not need Mono if you
+only use MAME or don't use an emulator at all.
 
-The same syncignore.txt and syncpoint.dat file logic applies and alows you to control the sync (please check Jari documentation).
+---
 
-The new .sync4 command source code can be found under nextsync\sync in the repository and requires SDCC 4.5.0 and the original NextSync source code can be found here: https://github.com/jarikomppa/specnext/tree/master/sync.
+## Dependencies explained
 
-To compile use the build.ps1 script on Windows.
+| Package | Required? | What it enables |
+|---|---|---|
+| **PySide6** | **Required** | The Qt 6 GUI toolkit the whole app is built on. |
+| **pygame-ce** | Optional | The retro 8-bit log windows and the "Alien Floyd's" animated background/tab. The app runs fine without it. |
+| **itch-dl** | Optional | The itch.io tab (browse/install your itch.io collections). The tab only appears when this package is installed. Provided by [itch-dl](https://github.com/DragoonAethis/itch-dl) (MIT). |
 
-If you run in any type of issue using the NextSync integration please run first the Jari command line version to see if it works as expected.
+All three are installed by `pip install -r REQUIREMENTS.txt`.
 
-* On Mac/Linux: you will also need to install manually mono-complete package for example using: $sudo apt-get install mono-complete
+---
 
-* Start ZX-Next-Unite.py
+## Optional components
 
-Mono (on Linux & MacOS Only)             
------------------------------
-Since CSpect is written in .NET you will also need to install manually mono-complete package for example using: $sudo apt-get install mono-complete 
+None of these are needed to start the app, but they unlock the emulator and
+disk-image features.
+
+### CSpect emulator
+
+CSpect by Mike Dailly is the recommended emulator. There are two ways to set it up:
+
+- **Automatic (recommended):** if you own CSpect on itch.io, enter your itch.io
+  **API key** in the app, open the itch.io tab, select **CSpect** and click
+  **Install**. Because CSpect ships with `hdfmonkey` for every platform, this
+  leaves you fully set up — **no separate hdfmonkey install needed**.
+- **Manual:** download CSpect and either extract it into the app's folder or make
+  sure it is reachable via your OS `PATH`. Download from
+  [mdf200.itch.io/cspect](https://mdf200.itch.io/cspect) or
+  [cspect.org](http://www.cspect.org).
+
+**Required ROMs:** the two Spectrum Next ROM files **`enNextZX.rom`** and
+**`enNxtMMC.rom`** must be placed in the **root folder of CSpect**. They are
+normally included in the CSpect download.
+
+For sound/music playback on Windows you also need
+[OpenAL](#openal-sound-windows).
+
+On **Linux/macOS** you additionally need [Mono](#mono-net-runtime--linuxmacos-only).
+
+### hdfmonkey
+
+`hdfmonkey` (by Matt Westcott) is the external tool used for all HDF disk-image
+operations. **You only need to install it separately if you did *not* install
+CSpect via itch.io** (that package already bundles it).
+
+- **Windows:** if `hdfmonkey` is missing, the app shows an error in the log and a
+  **Download and install** button (bottom-right). Clicking it fetches and unzips
+  [hdfmonkey_windows.zip](https://uto.speccy.org/downloads/hdfmonkey_windows.zip)
+  into the app's folder automatically. If that download is blocked (firewall /
+  no internet), download it on another machine and copy `hdfmonkey.exe` next to
+  the app.
+- **Linux / macOS:** install it manually following the instructions at
+  [github.com/gasman/hdfmonkey](https://github.com/gasman/hdfmonkey).
+
+### MAME emulator
+
+For the app to detect MAME, add it to your OS `PATH`. Installation and
+configuration are documented at
+[wiki.specnext.dev/MAME:Installing](https://wiki.specnext.dev/MAME:Installing).
+
+### Spectrum Next system images (HDF)
+
+You need a Spectrum Next system image (an `.hdf` file — think of it as an ISO that
+contains everything the machine needs to boot). Download one from
+[zxnext.uk/hosted](https://zxnext.uk/hosted/), for example
+[cspect-next-2gb.zip](https://zxnext.uk/hosted/index_files/hdfimages/cspect-next-2gb.zip).
+
+### OpenAL (sound, Windows)
+
+For CSpect audio on Windows, install the OpenAL runtime from
+[openal.org](https://openal.org/).
+
+### Mono (.NET runtime — Linux/macOS only)
+
+CSpect is written for .NET, so on Linux/macOS you need Mono to run it:
+
+- **Debian / Ubuntu:** `sudo apt install mono-complete`
+- **macOS:** install the Mono package from
+  [mono-project.com](https://www.mono-project.com/download/stable/) (or
+  `brew install mono`).
+
+See also the Spectrum Next Linux setup guide:
+[wiki.specnext.dev/Development_Tools:Linux_setup](https://wiki.specnext.dev/Development_Tools:Linux_setup).
+
+---
+
+## NextSync — the `.sync4` dot command
+
+NextSync lets you push files over Wi-Fi from your PC to a **real** Spectrum Next
+(a Kickstarter machine or clone with an ESP Wi-Fi module). ZX-Next-Unite
+implements the **server** side; your Next runs a **dot command** that connects to
+it over TCP port **2048**.
+
+- **Current command: `.sync4`** — grab it from the
+  [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases). It adds the
+  Sync4 protocol: faster transfers *and* the ability to send files **back** from
+  the Next to the PC:
+
+  ```
+  .sync4 -send <file|directory>        # push from Next → PC
+  .sync4 -send myFile.nex -fast        # with a speed hint
+  ```
+
+  Speed hints: `-slow`, `-default`, `-fast` (no separate `syncfast` / `syncslow`
+  commands needed).
+- **Legacy command: `.sync`** — the older PC → Next-only dot command still works,
+  so nothing breaks if you keep using it. Backward compatibility is provided by
+  the Sync3 protocol.
+
+### Setting it up
+
+1. Copy the **`.sync4`** dot file into the **`/dot`** folder on the root of your
+   Spectrum Next SD card and reboot the Next.
+2. Make sure Wi-Fi is fully set up and that your Next and the PC running
+   ZX-Next-Unite are on the **same network**, with no firewall blocking
+   **inbound TCP 2048** on the PC.
+3. In ZX-Next-Unite, open the **NextSync** tab, select the root folder you want to
+   sync, and click **Start NextSync server**. Tip: for the first run, enable
+   **Sync once** so the server stops after a single sync while you verify things.
+4. The log window shows this machine's IP address(es). The first time you run the
+   command on the Next it will ask which IP to connect to — enter that address.
+   (On Linux/macOS run `ifconfig` / `ip addr` if you need to list all IPs.) The
+   Next stores this in `C:/sys/config/nextsync.cfg`; change it later by editing
+   that file or running `.sync4 <new-ip>`.
+5. Click **Yes, start NextSync server** on the PC, then run `.sync4` on the Next.
+   Your Next connects and the files transfer.
+
+The usual `syncignore.txt` / `syncpoint.dat` logic applies for controlling what
+gets synced — see [Jari Komppa's original documentation](https://github.com/jarikomppa/specnext/tree/master/sync).
+
+### Building the dot from source
+
+The `.sync4` source lives under `nextsync/sync` in this repo and requires
+**SDCC 4.5.0**. On Windows, build it with `nextsync/sync/build.ps1`. A command-line
+server (`nextsync4.py`, under `nextsync/sync/server`) is also available and
+supports `-send` and Ctrl-C.
+
+- Original NextSync source: <https://github.com/jarikomppa/specnext/tree/master/sync>
+- Original `.sync` v1.2 release: <https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2>
+- Announcement thread: <https://www.specnext.com/forum/viewtopic.php?f=17&t=1715>
+
+---
+
+## Troubleshooting
+
+- **`hdfmonkey` missing on Windows and auto-download fails.** This is almost
+  always a firewall blocking outbound calls from `python.exe` (or the app exe).
+  Either allow it temporarily in Windows Defender Firewall, or download
+  [hdfmonkey_windows.zip](https://uto.speccy.org/downloads/hdfmonkey_windows.zip)
+  on another machine and copy `hdfmonkey.exe` next to the app (the safer option).
+- **`hdfmonkey` on Linux/macOS.** There is no auto-download; install it manually
+  from [github.com/gasman/hdfmonkey](https://github.com/gasman/hdfmonkey).
+- **App won't start / import errors.** Confirm PySide6 installed into the *same*
+  Python you're launching with (activate your venv first). A recent Python 3 is
+  required — see [Prerequisites](#1-prerequisites).
+- **CSpect won't launch on Linux/macOS.** You need Mono — see
+  [Mono](#mono-net-runtime--linuxmacos-only).
+- **Filenames with special characters** (e.g. single quotes) on the Next image may
+  not download correctly.
+- **ESP / Wi-Fi transfer errors during NextSync.** If your connection is unstable,
+  reduce the transfer speed (the **Slow transfer** option, or `-slow`).
+- **`Timer` messages in the console during NextSync** can be safely ignored.
+- **Still stuck with NextSync?** Try Jari Komppa's original command-line
+  `nextsync.py` first — if that syncs, ZX-Next-Unite should too, since it shares
+  the same code base. His setup guide is in `nextsync.txt` inside the
+  [nextsync v1.2 release](https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2).
+
+> **Resetting settings:** all options are stored in a single `hdfg.cfg` file
+> created next to the app. To reset everything, back up and delete that file.
+
+---
+
+## Supporting the tools this builds on
+
+ZX-Next-Unite stands on the shoulders of others' work — please consider
+supporting them:
+
+- **CSpect** by Mike Dailly — [itch.io](https://mdf200.itch.io/cspect) ·
+  [Patreon](https://www.patreon.com/mikedailly) · [blog](https://dailly.blogspot.com/)
+- **hdfmonkey** by Matt Westcott — [github.com/gasman/hdfmonkey](https://github.com/gasman/hdfmonkey)
+- **NextSync** by Jari Komppa — [github.com/jarikomppa/specnext](https://github.com/jarikomppa/specnext)
+- **itch-dl** by Dragoon Aethis — [github.com/DragoonAethis/itch-dl](https://github.com/DragoonAethis/itch-dl)
