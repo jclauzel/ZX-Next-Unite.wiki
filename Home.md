@@ -52,6 +52,7 @@ installed.
 - **Setup & How-to:** <https://youtu.be/-gUxV4fM1yo> (the full Python install is
   also covered in the older Py-Hdfm-Gooey video, since ZX-Next-Unite evolved from
   it: <https://youtu.be/FJG-Z0DCIjQ>)
+- **NextSync v4 the new .sync4 command explained** <https://youtu.be/pKchUZhNHKE>
 - **Demo / Show time!:** <https://youtu.be/0qsIU01zsoM>
 - **Emulator integration:** <https://youtube.com/shorts/hPmV5shvBfo>
 
