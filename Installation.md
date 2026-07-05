@@ -176,7 +176,7 @@ CSpect via itch.io** (that package already bundles it).
 
 - **Windows:** if `hdfmonkey` is missing, the app shows an error in the log and a
   **Download and install** button (bottom-right). Clicking it fetches and unzips
-  [hdfmonkey_windows.zip](https://uto.speccy.org/downloads/hdfmonkey_windows.zip)
+  [hdfmonkey_windows.zip](https://www.specnext.com/forum/download/file.php?id=1159&sid=aaf15c1beefc737176099c97720d9e77)
   into the app's folder automatically. If that download is blocked (firewall /
   no internet), download it on another machine and copy `hdfmonkey.exe` next to
   the app.
