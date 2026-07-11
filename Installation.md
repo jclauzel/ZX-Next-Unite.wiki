@@ -19,6 +19,12 @@ running, plus the optional emulators and tools it works with.
   - [CSpect emulator](#cspect-emulator)
   - [hdfmonkey](#hdfmonkey)
   - [MAME emulator](#mame-emulator)
+    - [How the app finds MAME](#how-the-app-finds-mame)
+    - [Windows — automatic install](#windows--automatic-install)
+    - [Linux / macOS — install it yourself](#linux--macos--install-it-yourself)
+    - [The Spectrum Next boot ROM (required)](#the-spectrum-next-boot-rom-required)
+    - [Choosing the system and launch options](#choosing-the-system-and-launch-options)
+    - [Launching MAME via Flatpak (Linux)](#launching-mame-via-flatpak-linux)
   - [Spectrum Next system images (HDF)](#spectrum-next-system-images-hdf)
   - [OpenAL (sound, Windows)](#openal-sound-windows)
   - [Mono (.NET runtime — Linux/macOS only)](#mono-net-runtime--linuxmacos-only)
@@ -185,9 +191,126 @@ CSpect via itch.io** (that package already bundles it).
 
 ### MAME emulator
 
-For the app to detect MAME, add it to your OS `PATH`. Installation and
-configuration are documented at
+[MAME](https://www.mamedev.org/) is the alternative emulator. Mainline MAME
+includes ZX Spectrum Next support (the `tbblue` machine and the various
+`specnext_ks*` kickstart variants), so a current MAME build can boot your Next
+image directly. The Spectrum Next side of MAME is documented on the official
+Spectrum Next wiki:
 [wiki.specnext.dev/MAME:Installing](https://wiki.specnext.dev/MAME:Installing).
+
+#### How the app finds MAME
+
+At startup ZX-Next-Unite looks for a MAME executable in two places and uses the
+first hit:
+
+- a build inside the app's own **`downloads/mame`** folder, and
+- whatever **`mame`** is on your OS **`PATH`**.
+
+On **Linux/macOS** `downloads/mame` is checked **first** (so a build you drop
+there is preferred over an older `mame` from your distro/`PATH`). On **Windows**
+the order is reversed — `PATH` first, then `downloads/mame`.
+
+When MAME is found, the **SD Card** tab shows a **🕹 Launch Mame** button and the
+MAME options group. When it isn't found, Windows shows an **⬇ Install MAME**
+button in its place (see below); Linux/macOS simply hide the group until a MAME
+is available.
+
+#### Windows — automatic install
+
+If MAME isn't found on a 64-bit Windows PC, click **⬇ Install MAME** on the SD
+Card tab. The app fetches the latest **official** MAME release for your CPU
+(x64 / arm64) from the [mamedev/mame](https://github.com/mamedev/mame/releases)
+GitHub releases and unpacks it into `downloads/mame` — no 7-Zip or other tools
+required. Progress is shown in the SD Card log window, and the Launch button
+appears as soon as it finishes (no restart needed).
+
+A startup update check — **Settings → "Check for a newer MAME version at
+startup"** (on by default) — offers to update your app-installed MAME when a
+newer release is published.
+
+#### Linux / macOS — install it yourself
+
+MAME publishes **no official pre-built binary** for Linux or macOS (the GitHub
+release only carries Windows binaries), so the app **does not auto-install** MAME
+there — it only detects one you provide. Install MAME with:
+
+- **Linux:** your distribution's package manager (e.g. `sudo apt install mame`),
+  or **Flatpak** from Flathub — see
+  [Launching MAME via Flatpak](#launching-mame-via-flatpak-linux) below.
+- **macOS:** `brew install mame` (Homebrew), the SDLMAME builds at
+  [sdlmame.lngn.net](https://sdlmame.lngn.net/), or build from source.
+
+> **Tip:** you can also drop a self-built or downloaded MAME into the app's
+> `downloads/mame` folder — on Linux/macOS it is preferred over an older `mame`
+> on your `PATH`.
+
+#### The Spectrum Next boot ROM (required)
+
+MAME needs the Spectrum Next **boot ROM** to start the machine — without it MAME
+aborts with a "required files are missing" error. Download **`tbblue.zip`** from
+the [NexCreator bootroms folder](https://github.com/Threetwosevensixseven/NexCreator/raw/master/bootroms/tbblue.zip)
+and place it in MAME's **`roms`** folder:
+
+- an app-installed Windows build: `downloads/mame/roms/`
+- a Flatpak launch: the **Flatpak rom path** you set (see below)
+- any other build: its own `roms` directory (or a folder you pass with
+  `-rompath`)
+
+> **Do not extract `tbblue.zip`.** MAME looks for the **zip file itself** when the
+> `tbblue` machine is selected. Use only a legally obtained ROM.
+
+#### Choosing the system and launch options
+
+- **Settings → MAME** lets you pick the **ROM / system** (`tbblue`,
+  `specnext_ks1`, `specnext_ks2`, `specnext_ks3`) and edit the default MAME
+  **launch parameters**.
+- The **MAME group** on the SD Card tab has per-launch options — aspect ratio,
+  sound, mouse, joystick, and an ESC-key toggle (passes `-confirm_quit`). At
+  launch the app runs MAME as `mame <system> <your parameters + these options>
+  -hard1 <your image>`, so the loaded disk image is always the last argument.
+
+#### Launching MAME via Flatpak (Linux)
+
+On Linux the easiest way to get a current MAME is
+[Flathub](https://flathub.org/apps/org.mamedev.MAME). ZX-Next-Unite can launch
+that sandboxed build directly.
+
+1. **Install MAME from Flathub:**
+
+   ```bash
+   flatpak install flathub org.mamedev.MAME
+   ```
+
+2. **Put the boot ROM where MAME can read it.** Create a roms folder in your home
+   directory and drop `tbblue.zip` (unextracted) into it:
+
+   ```bash
+   mkdir -p ~/roms   # then copy tbblue.zip into ~/roms
+   ```
+
+3. **Enable it in the app.** Open **Settings → MAME**, tick **Launch Mame with
+   Flatpak**, and set **Flatpak rom path** to the folder from step 2 (it defaults
+   to `~/roms`). All settings are saved to `hdfg.cfg`.
+
+4. Every **Launch Mame** button — on the SD Card tab and in the online-library
+   item viewers (GetIt, ZXDB, zxArt, Unite!, itch.io) — now reads **Launch Mame
+   (flatpak)** and starts MAME as:
+
+   ```
+   flatpak run org.mamedev.MAME <system> <your parameters + options> -rompath <your rom path> -hard1 <your image>
+   ```
+
+   No locally installed MAME binary is needed in this mode.
+
+> **Flatpak sandboxing.** The Flatpak MAME runs sandboxed, so it can only read
+> files in the directories it has been granted. Your **rom path** and the
+> **disk image** must be readable inside the sandbox. Paths under your home
+> directory usually work out of the box; for anything elsewhere, grant access
+> with [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal) or, e.g.:
+>
+> ```bash
+> flatpak override --user --filesystem=/path/to/your/images org.mamedev.MAME
+> ```
 
 ### Spectrum Next system images (HDF)
 
