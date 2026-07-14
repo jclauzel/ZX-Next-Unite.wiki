@@ -218,8 +218,11 @@ The rest is split into focused modules:
 | `zxnu_itchio.py` | Optional itch.io integration (detection, API access, install via `itch-dl`) |
 | `rc_backgrounds.py` | Auto-generated Qt resource module (do not edit by hand) |
 
-The `.sync4` dot-command source lives under `nextsync/sync` (build with SDCC 4.5.0;
-see [Installation → building the dot from source](Installation#building-the-dot-from-source)).
+The `.sync4` dot-command source lives under `nextsync/sync`. It can be built two
+ways: the classic **SDCC 4.5.0** build (`build.ps1`, limited to the 8 KB dot
+size), or the newer **z88dk "dotN"** build (`z88dk/build_dotn.ps1`) which lifts
+that 8 KB limit by paging overflow into extra banks. See
+[Installation → building the dot from source](Installation#building-the-dot-from-source).
 
 ---
 

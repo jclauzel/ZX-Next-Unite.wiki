@@ -384,14 +384,32 @@ gets synced — see [Jari Komppa's original documentation](https://github.com/ja
 
 ### Building the dot from source
 
-The `.sync4` source lives under `nextsync/sync` in this repo and requires
-**SDCC 4.5.0**. On Windows, build it with `nextsync/sync/build.ps1`. A command-line
-server (`nextsync4.py`, under `nextsync/sync/server`) is also available and
-supports `-send` and Ctrl-C.
+The `.sync4` source lives under `nextsync/sync` in this repo. There are **two**
+ways to build it, from the same `nextsync.c` / `gfx.c` protocol code:
+
+**1. Classic build (SDCC).** The original build. Requires **SDCC 4.5.0**; on
+Windows run `nextsync/sync/build.ps1`. This produces a standard esxDOS/NextZXOS
+dot command, which loads at `$2000` and must fit the **8 KB** limit
+(`$2000–$3FFF`). The command has grown to sit right against that ceiling.
+
+**2. dotN build (z88dk) — removes the 8 KB limit.** Under
+[`nextsync/sync/z88dk/`](https://github.com/jclauzel/ZX-Next-Unite/tree/main/nextsync/sync/z88dk)
+is a parallel build of the same command as a **"dotN"** command, which is **not**
+bound by the 8 KB limit: [appmake](https://z88dk.org) splits it into the 8 KB
+page at `$2000` **plus** overflow pages that the dotN loader allocates from
+NextZXOS and maps into extra banks at run time. Requires [z88dk](https://z88dk.org)
+(e.g. installed at `C:\z88dk`); on Windows run `nextsync/sync/z88dk/build_dotn.ps1`.
+The SDCC build is kept as the known-good fallback. See
+[`nextsync/sync/z88dk/README.md`](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/z88dk/README.md)
+for the memory model and build details.
+
+A command-line server (`nextsync4.py`, under `nextsync/sync/server`) is also
+available and supports `-send` and Ctrl-C.
 
 - Original NextSync source: <https://github.com/jarikomppa/specnext/tree/master/sync>
 - Original `.sync` v1.2 release: <https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2>
 - Announcement thread: <https://www.specnext.com/forum/viewtopic.php?f=17&t=1715>
+- z88dk dotN command reference: <https://www.cs.hmc.edu/~oneill/specnext/dot-cmds.html>
 
 ---
 
