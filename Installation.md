@@ -403,6 +403,10 @@ The SDCC build is kept as the known-good fallback. See
 [`nextsync/sync/z88dk/README.md`](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/z88dk/README.md)
 for the memory model and build details.
 
+The **`.sync4 -listen` remote file explorer** (Home → *Remote file explorer*) is
+provided by this z88dk dotN build — it needs the extra room the dotN gives, so it
+is not available in the classic SDCC build.
+
 A command-line server (`nextsync4.py`, under `nextsync/sync/server`) is also
 available and supports `-send` and Ctrl-C.
 

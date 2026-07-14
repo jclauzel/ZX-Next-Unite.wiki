@@ -87,6 +87,9 @@ it (by default over **TCP port 2048**).
   bidirectional sync (`.sync4 -send <file|dir>` pushes files back from the Next to
   the PC). Speed hints `-slow`, `-default`, `-fast` replace the old
   `syncfast`/`syncslow` commands.
+- **Remote file explorer: `.sync4 -listen`** — turns the Next into a small remote
+  file server so you can browse and transfer its filesystem from the app (see
+  [Remote file explorer](#remote-file-explorer) below).
 - **Legacy command: `.sync`** — the older PC → Next-only command still works.
 
 **Typical usage:** open the **NextSync** tab, select the folder to sync, and click
@@ -98,6 +101,39 @@ file types from syncing (see Jari's documentation).
 
 📖 **Full step-by-step setup, IP configuration and building the dot from source:
 [Installation → NextSync](Installation#nextsync--the-sync4-dot-command).**
+
+### Remote file explorer
+
+Beyond folder syncing, the NextSync tab can turn into a **two-pane file manager**
+— just like the SD Card tab, but the right-hand pane is your **Next's real
+filesystem** (reached over Wi-Fi) instead of a disk image:
+
+```
+[ your PC files ]   ->:  :<-   [ your Next's files ]
+```
+
+**How to use it:**
+
+1. Click **🗂 Remote Explorer** in the NextSync tab. The log window flips into the
+   two-pane view, and the normal sync controls are replaced by a single
+   **▶ Start NextSync server** button.
+2. Click **Start NextSync server**. A toast reminds you to *run `.sync4 -listen`
+   on your Next*; a pulsing green indicator shows the server is live.
+3. On the Next, run **`.sync4 -listen`**. It connects and the right pane fills
+   with the current Next directory.
+
+Then you can:
+
+- **Transfer** — select item(s) and use **`->:`** (upload PC → Next) or **`:<-`**
+  (download Next → PC), or just **drag & drop** between the panes (and from your
+  OS file manager onto the Next pane).
+- **Navigate** — double-click folders, or use **Up** / **Refresh** on either pane.
+- **Manage** — **New Folder** and **Delete** (right-click menu or the buttons)
+  create and remove folders/files on the Next.
+
+Click **⏹ Stop NextSync server** (or toggle **🗂 Show Log** off) to end the session
+and return to the normal sync view. This uses the same `.sync4` command and Wi-Fi
+connection as a normal sync — nothing else to install.
 
 ---
 
