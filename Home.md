@@ -87,9 +87,11 @@ it (by default over **TCP port 2048**).
   bidirectional sync (`.sync4 -send <file|dir>` pushes files back from the Next to
   the PC). Speed hints `-slow`, `-default`, `-fast` replace the old
   `syncfast`/`syncslow` commands.
-- **Remote file explorer: `.sync4 -listen`** — turns the Next into a small remote
-  file server so you can browse and transfer its filesystem from the app (see
-  [Remote file explorer](#remote-file-explorer) below).
+- **Remote file explorer: `.sync4 -listen`** (short alias: **`.sync4 -l`**) — turns
+  the Next into a small remote file server so you can browse and transfer its
+  filesystem from the app (see [Remote file explorer](#remote-file-explorer) below).
+  Press **BREAK** (Caps Shift + Space) on the Next to stop it — the Next-side
+  equivalent of Ctrl-C.
 - **Legacy command: `.sync`** — the older PC → Next-only command still works.
 
 **Typical usage:** open the **NextSync** tab, select the folder to sync, and click
@@ -119,8 +121,8 @@ filesystem** (reached over Wi-Fi) instead of a disk image:
    **▶ Start NextSync server** button.
 2. Click **Start NextSync server**. A toast reminds you to *run `.sync4 -listen`
    on your Next*; a pulsing green indicator shows the server is live.
-3. On the Next, run **`.sync4 -listen`**. It connects and the right pane fills
-   with the current Next directory.
+3. On the Next, run **`.sync4 -listen`** (or the short alias **`.sync4 -l`**). It
+   connects and the right pane fills with the current Next directory.
 
 Then you can:
 
@@ -131,9 +133,12 @@ Then you can:
 - **Manage** — **New Folder** and **Delete** (right-click menu or the buttons)
   create and remove folders/files on the Next.
 
-Click **⏹ Stop NextSync server** (or toggle **🗂 Show Log** off) to end the session
-and return to the normal sync view. This uses the same `.sync4` command and Wi-Fi
-connection as a normal sync — nothing else to install.
+End the session any of three ways: click **⏹ Stop NextSync server**, toggle
+**🗂 Return to classic sync** off, or press **BREAK** (Caps Shift + Space) *on the
+Next itself* — the Next-side equivalent of Ctrl-C. BREAK always lets any
+in-progress transfer finish first, so no file or directory is left half-written.
+This uses the same `.sync4` command and Wi-Fi connection as a normal sync —
+nothing else to install.
 
 ---
 

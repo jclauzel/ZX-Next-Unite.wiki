@@ -353,6 +353,7 @@ it over TCP port **2048**.
   ```
   .sync4 -send <file|directory>        # push from Next → PC
   .sync4 -send myFile.nex -fast        # with a speed hint
+  .sync4 -listen                       # remote file server (short alias: -l)
   ```
 
   Speed hints: `-slow`, `-default`, `-fast` (no separate `syncfast` / `syncslow`
@@ -403,9 +404,12 @@ The SDCC build is kept as the known-good fallback. See
 [`nextsync/sync/z88dk/README.md`](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/z88dk/README.md)
 for the memory model and build details.
 
-The **`.sync4 -listen` remote file explorer** (Home → *Remote file explorer*) is
-provided by this z88dk dotN build — it needs the extra room the dotN gives, so it
-is not available in the classic SDCC build.
+The **`.sync4 -listen` remote file explorer** (Home → *Remote file explorer*; the
+short alias **`.sync4 -l`** does exactly the same thing) is provided by this z88dk
+dotN build — it needs the extra room the dotN gives, so it is not available in the
+classic SDCC build. Press **BREAK** (Caps Shift + Space) on the Next to end a
+`-listen` session cleanly; it always waits for any in-progress transfer to finish
+first, so no file or directory is corrupted.
 
 A command-line server (`nextsync4.py`, under `nextsync/sync/server`) is also
 available and supports `-send` and Ctrl-C.
