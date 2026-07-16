@@ -185,7 +185,7 @@ GetIt, ZXDB, zxArt or itch.io tabs:
 
 ## Installation
 
-On **Windows**, the easiest route is to download the latest `ZX-Next-Unite-v8.x`
+On **Windows**, the easiest route is to download the latest `ZX-Next-Unite-v9.x`
 executable from the [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases)
 (plus the `.sync4` dot command if you want NextSync) — no Python required.
 

@@ -5,7 +5,7 @@ Python on top of Qt 6 (PySide6). This page covers everything you need to get it
 running, plus the optional emulators and tools it works with.
 
 > **In a hurry?** On **Windows**, download the latest
-> `ZX-Next-Unite-v8.x` executable from the
+> `ZX-Next-Unite-v9.x` executable from the
 > [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases) and run it —
 > no Python needed. Everything below is for running from source or on Linux/macOS.
 
@@ -47,7 +47,7 @@ running, plus the optional emulators and tools it works with.
 ## Option A — Windows executable (easiest)
 
 1. Go to the [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases).
-2. Download the latest `ZX-Next-Unite-v8.x` executable.
+2. Download the latest `ZX-Next-Unite-v9.x` executable.
 3. (Optional) Also download the **`.sync4`** dot command if you want to use
    [NextSync](#nextsync--the-sync4-dot-command) with a real Spectrum Next.
 4. Run the executable. No Python or extra libraries required.
