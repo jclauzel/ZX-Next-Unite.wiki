@@ -83,11 +83,11 @@ machine to the Next over the network. ZX-Next-Unite implements the **server**
 side that listens for the Next; your Next runs a **dot command** that connects to
 it (by default over **TCP port 2048**).
 
-- **Current command: `.sync4`** — the Sync4 protocol: faster transfers *and*
-  bidirectional sync (`.sync4 -send <file|dir>` pushes files back from the Next to
+- **Current command: `.sync5`** — the Sync4 protocol: faster transfers *and*
+  bidirectional sync (`.sync5 -send <file|dir>` pushes files back from the Next to
   the PC). Speed hints `-slow`, `-default`, `-fast` replace the old
   `syncfast`/`syncslow` commands.
-- **Remote file explorer: `.sync4 -listen`** (short alias: **`.sync4 -l`**) — turns
+- **Remote file explorer: `.sync5 -listen`** (short alias: **`.sync5 -l`**) — turns
   the Next into a small remote file server so you can browse and transfer its
   filesystem from the app (see [Remote file explorer](#remote-file-explorer) below).
   Press **BREAK** (Caps Shift + Space) on the Next to stop it — the Next-side
@@ -96,13 +96,13 @@ it (by default over **TCP port 2048**).
 
 **Typical usage:** open the **NextSync** tab, select the folder to sync, and click
 **Start NextSync server**. The first run, enable **Sync once** so the server stops
-after a single sync while you verify things. Then run `.sync4` on the Next. Once
+after a single sync while you verify things. Then run `.sync5` on the Next. Once
 the first full sync completes, a **SyncPoint** file records what has been sent so
 subsequent runs only transfer what changed. `syncignore.txt` lets you exclude
 file types from syncing (see Jari's documentation).
 
 📖 **Full step-by-step setup, IP configuration and building the dot from source:
-[Installation → NextSync](Installation#nextsync--the-sync4-dot-command).**
+[Installation → NextSync](Installation#nextsync--the-sync5-dot-command).**
 
 ### Remote file explorer
 
@@ -119,9 +119,9 @@ filesystem** (reached over Wi-Fi) instead of a disk image:
 1. Click **🗂 Remote Explorer** in the NextSync tab. The log window flips into the
    two-pane view, and the normal sync controls are replaced by a single
    **▶ Start NextSync server** button.
-2. Click **Start NextSync server**. A toast reminds you to *run `.sync4 -listen`
+2. Click **Start NextSync server**. A toast reminds you to *run `.sync5 -listen`
    on your Next*; a pulsing green indicator shows the server is live.
-3. On the Next, run **`.sync4 -listen`** (or the short alias **`.sync4 -l`**). It
+3. On the Next, run **`.sync5 -listen`** (or the short alias **`.sync5 -l`**). It
    connects and the right pane fills with the current Next directory.
 
 Then you can:
@@ -137,7 +137,7 @@ End the session any of three ways: click **⏹ Stop NextSync server**, toggle
 **🗂 Return to classic sync** off, or press **BREAK** (Caps Shift + Space) *on the
 Next itself* — the Next-side equivalent of Ctrl-C. BREAK always lets any
 in-progress transfer finish first, so no file or directory is left half-written.
-This uses the same `.sync4` command and Wi-Fi connection as a normal sync —
+This uses the same `.sync5` command and Wi-Fi connection as a normal sync —
 nothing else to install.
 
 ---
@@ -187,7 +187,7 @@ GetIt, ZXDB, zxArt or itch.io tabs:
 
 On **Windows**, the easiest route is to download the latest `ZX-Next-Unite-v9.x`
 executable from the [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases)
-(plus the `.sync4` dot command if you want NextSync) — no Python required.
+(plus the `.sync5` dot command if you want NextSync) — no Python required.
 
 On **any platform** you can run from source: install a recent Python (3.13
 recommended), clone the repo, install the dependencies, and run:
@@ -259,7 +259,7 @@ The rest is split into focused modules:
 | `zxnu_itchio.py` | Optional itch.io integration (detection, API access, install via `itch-dl`) |
 | `rc_backgrounds.py` | Auto-generated Qt resource module (do not edit by hand) |
 
-The `.sync4` dot-command source lives under `nextsync/sync`. It can be built two
+The `.sync5` dot-command source lives under `nextsync/sync`. It can be built two
 ways: the classic **SDCC 4.5.0** build (`build.ps1`, limited to the 8 KB dot
 size), or the newer **z88dk "dotN"** build (`z88dk/build_dotn.ps1`) which lifts
 that 8 KB limit by paging overflow into extra banks. See

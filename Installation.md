@@ -28,7 +28,7 @@ running, plus the optional emulators and tools it works with.
   - [Spectrum Next system images (HDF)](#spectrum-next-system-images-hdf)
   - [OpenAL (sound, Windows)](#openal-sound-windows)
   - [Mono (.NET runtime — Linux/macOS only)](#mono-net-runtime--linuxmacos-only)
-- [NextSync — the `.sync4` dot command](#nextsync--the-sync4-dot-command)
+- [NextSync — the `.sync5` dot command](#nextsync--the-sync5-dot-command)
 - [Troubleshooting](#troubleshooting)
 - [Supporting the tools this builds on](#supporting-the-tools-this-builds-on)
 
@@ -48,8 +48,8 @@ running, plus the optional emulators and tools it works with.
 
 1. Go to the [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases).
 2. Download the latest `ZX-Next-Unite-v9.x` executable.
-3. (Optional) Also download the **`.sync4`** dot command if you want to use
-   [NextSync](#nextsync--the-sync4-dot-command) with a real Spectrum Next.
+3. (Optional) Also download the **`.sync5`** dot command if you want to use
+   [NextSync](#nextsync--the-sync5-dot-command) with a real Spectrum Next.
 4. Run the executable. No Python or extra libraries required.
 
 You can still add the optional emulators/tools described in
@@ -338,22 +338,22 @@ See also the Spectrum Next Linux setup guide:
 
 ---
 
-## NextSync — the `.sync4` dot command
+## NextSync — the `.sync5` dot command
 
 NextSync lets you push files over Wi-Fi from your PC to a **real** Spectrum Next
 (a Kickstarter machine or clone with an ESP Wi-Fi module). ZX-Next-Unite
 implements the **server** side; your Next runs a **dot command** that connects to
 it over TCP port **2048**.
 
-- **Current command: `.sync4`** — grab it from the
+- **Current command: `.sync5`** — grab it from the
   [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases). It adds the
   Sync4 protocol: faster transfers *and* the ability to send files **back** from
   the Next to the PC:
 
   ```
-  .sync4 -send <file|directory>        # push from Next → PC
-  .sync4 -send myFile.nex -fast        # with a speed hint
-  .sync4 -listen                       # remote file server (short alias: -l)
+  .sync5 -send <file|directory>        # push from Next → PC
+  .sync5 -send myFile.nex -fast        # with a speed hint
+  .sync5 -listen                       # remote file server (short alias: -l)
   ```
 
   Speed hints: `-slow`, `-default`, `-fast` (no separate `syncfast` / `syncslow`
@@ -364,7 +364,7 @@ it over TCP port **2048**.
 
 ### Setting it up
 
-1. Copy the **`.sync4`** dot file into the **`/dot`** folder on the root of your
+1. Copy the **`.sync5`** dot file into the **`/dot`** folder on the root of your
    Spectrum Next SD card and reboot the Next.
 2. Make sure Wi-Fi is fully set up and that your Next and the PC running
    ZX-Next-Unite are on the **same network**, with no firewall blocking
@@ -376,8 +376,8 @@ it over TCP port **2048**.
    command on the Next it will ask which IP to connect to — enter that address.
    (On Linux/macOS run `ifconfig` / `ip addr` if you need to list all IPs.) The
    Next stores this in `C:/sys/config/nextsync.cfg`; change it later by editing
-   that file or running `.sync4 <new-ip>`.
-5. Click **Yes, start NextSync server** on the PC, then run `.sync4` on the Next.
+   that file or running `.sync5 <new-ip>`.
+5. Click **Yes, start NextSync server** on the PC, then run `.sync5` on the Next.
    Your Next connects and the files transfer.
 
 The usual `syncignore.txt` / `syncpoint.dat` logic applies for controlling what
@@ -385,7 +385,7 @@ gets synced — see [Jari Komppa's original documentation](https://github.com/ja
 
 ### Building the dot from source
 
-The `.sync4` source lives under `nextsync/sync` in this repo. There are **two**
+The `.sync5` source lives under `nextsync/sync` in this repo. There are **two**
 ways to build it, from the same `nextsync.c` / `gfx.c` protocol code:
 
 **1. Classic build (SDCC).** The original build. Requires **SDCC 4.5.0**; on
@@ -404,8 +404,8 @@ The SDCC build is kept as the known-good fallback. See
 [`nextsync/sync/z88dk/README.md`](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/z88dk/README.md)
 for the memory model and build details.
 
-The **`.sync4 -listen` remote file explorer** (Home → *Remote file explorer*; the
-short alias **`.sync4 -l`** does exactly the same thing) is provided by this z88dk
+The **`.sync5 -listen` remote file explorer** (Home → *Remote file explorer*; the
+short alias **`.sync5 -l`** does exactly the same thing) is provided by this z88dk
 dotN build — it needs the extra room the dotN gives, so it is not available in the
 classic SDCC build. Press **BREAK** (Caps Shift + Space) on the Next to end a
 `-listen` session cleanly; it always waits for any in-progress transfer to finish
