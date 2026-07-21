@@ -225,7 +225,10 @@ optional `flask` package): a small web server that republishes the Remote
 Explorer's `.sync5 -listen` session as HTTP routes, so a browser, `curl` or
 another Next (via the built-in `.http` dot command) can drive the connected
 Next's SD card. Its port — **80** by default — is set in the input box next to
-the toggle and persisted to `hdfg.cfg`. Full route reference and call samples:
+the toggle and persisted to `hdfg.cfg`, as is the **maximum number of
+concurrent connections** (default **1**, the recommended value to avoid
+concurrent access — extra requests wait their turn rather than being
+rejected). Full route reference and call samples:
 [HTTP bridge documentation](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/server/HTTP_BRIDGE.md).
 
 ## Startup parameters
