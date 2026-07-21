@@ -143,6 +143,11 @@ in-progress transfer finish first, so no file or directory is left half-written.
 This uses the same `.sync5` command and Wi-Fi connection as a normal sync —
 nothing else to install.
 
+**Tip:** launch the app with `python zx-next-unite.py
+-start-remote-explorer-listener` to skip steps 1–2 — the Remote Explorer view
+opens and its listen server starts automatically at startup (using the saved
+sync root), so the Next only has to run `.sync5 -listen`.
+
 ---
 
 ## Online libraries: GetIt, ZXDB, zxArt
@@ -215,6 +220,14 @@ the same directory as the tool. The format is compatible with em00k's original
 tool but adds more options (including NextSync support). To reset everything, back
 up and delete `hdfg.cfg`.
 
+The Settings tab also hosts the **NextSync HTTP bridge** toggle (requires the
+optional `flask` package): a small web server that republishes the Remote
+Explorer's `.sync5 -listen` session as HTTP routes, so a browser, `curl` or
+another Next (via the built-in `.http` dot command) can drive the connected
+Next's SD card. Its port — **80** by default — is set in the input box next to
+the toggle and persisted to `hdfg.cfg`. Full route reference and call samples:
+[HTTP bridge documentation](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/server/HTTP_BRIDGE.md).
+
 ## Startup parameters
 
 To force a specific retro animation on startup (requires `pygame-ce`):
@@ -224,6 +237,18 @@ python zx-next-unite.py --anim <walk|c5|ufo|aliens>
 ```
 
 `aliens` spawns Sir Clive's saucer plus the attacking green alien squadron.
+
+To have the [Remote file explorer](#remote-file-explorer)'s listen server
+running right from startup (using the saved sync root — no clicks needed
+before running `.sync5 -listen` on the Next):
+
+```bash
+python zx-next-unite.py -start-remote-explorer-listener
+```
+
+This forces the Remote Explorer view open for this run only (the saved
+Settings are not modified). Pairs nicely with the NextSync HTTP bridge for a
+fully hands-off remote setup.
 
 ## Known issues
 
