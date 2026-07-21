@@ -42,10 +42,13 @@ ZX-Next-Unite is licensed under the **MIT** license.
 It is a Qt application built with **PySide6** and **pygame-ce** on top of Qt 6,
 which retains its **GPLv2/LGPL** licensing (see the `LICENSE` file). It optionally
 uses [itch-dl](https://github.com/DragoonAethis/itch-dl) by Dragoon Aethis (MIT,
-© 2022) to power the itch.io tab. Like PySide6 and pygame-ce, itch-dl is **not**
-bundled with a standard Python install and must be installed separately
-(`pip install -r REQUIREMENTS.txt`); the itch.io tab only appears when it is
-installed.
+© 2022) to power the itch.io tab, and [Flask](https://flask.palletsprojects.com/)
+by the Pallets team (BSD-3-Clause) to power the NextSync HTTP bridge — the web
+server behind the Next's `.http` dot command. Like PySide6 and pygame-ce, itch-dl
+and Flask are **not** bundled with a standard Python install and must be installed
+separately (`pip install -r REQUIREMENTS.txt`); the itch.io tab only appears when
+itch-dl is installed, and the HTTP bridge toggle in Settings is greyed out until
+Flask is installed.
 
 ## Videos
 
@@ -199,8 +202,8 @@ python -m pip install -r REQUIREMENTS.txt
 python zx-next-unite.py
 ```
 
-(On Linux/macOS use `python3`. Only **PySide6** is required; `pygame-ce` and
-`itch-dl` are optional.)
+(On Linux/macOS use `python3`. Only **PySide6** is required; `pygame-ce`,
+`itch-dl` and `flask` are optional.)
 
 👉 **Full instructions — virtual environments, CSpect/MAME/hdfmonkey/Mono setup and
 troubleshooting — are on the [Installation](Installation) page.**

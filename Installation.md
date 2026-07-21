@@ -104,16 +104,16 @@ python -m pip install -r REQUIREMENTS.txt
 …or install them explicitly:
 
 ```bash
-python -m pip install PySide6 pygame-ce itch-dl
+python -m pip install PySide6 pygame-ce itch-dl flask
 ```
 
-> Only **PySide6** is strictly required; `pygame-ce` and `itch-dl` are optional
-> (see [Dependencies explained](#dependencies-explained)).
+> Only **PySide6** is strictly required; `pygame-ce`, `itch-dl` and `flask` are
+> optional (see [Dependencies explained](#dependencies-explained)).
 
 To update later:
 
 ```bash
-python -m pip install --upgrade PySide6 pygame-ce itch-dl
+python -m pip install --upgrade PySide6 pygame-ce itch-dl flask
 ```
 
 ### 5. Run it
@@ -142,8 +142,9 @@ only use MAME or don't use an emulator at all.
 | **PySide6** | **Required** | The Qt 6 GUI toolkit the whole app is built on. |
 | **pygame-ce** | Optional | The retro 8-bit log windows and the "Alien Floyd's" animated background/tab. The app runs fine without it. |
 | **itch-dl** | Optional | The itch.io tab (browse/install your itch.io collections). The tab only appears when this package is installed. Provided by [itch-dl](https://github.com/DragoonAethis/itch-dl) (MIT). |
+| **flask** | Optional | The NextSync HTTP bridge — the web server that lets a Next drive another Next's SD card via the `.http` dot command. Its Settings toggle is greyed out until this package is installed. Provided by [Flask](https://flask.palletsprojects.com/) by the Pallets team (BSD-3-Clause). |
 
-All three are installed by `pip install -r REQUIREMENTS.txt`.
+All four are installed by `pip install -r REQUIREMENTS.txt`.
 
 ---
 
@@ -460,3 +461,4 @@ supporting them:
 - **hdfmonkey** by Matt Westcott — [github.com/gasman/hdfmonkey](https://github.com/gasman/hdfmonkey)
 - **NextSync** by Jari Komppa — [github.com/jarikomppa/specnext](https://github.com/jarikomppa/specnext)
 - **itch-dl** by Dragoon Aethis — [github.com/DragoonAethis/itch-dl](https://github.com/DragoonAethis/itch-dl)
+- **Flask** by the Pallets team — [flask.palletsprojects.com](https://flask.palletsprojects.com/) · [github.com/pallets/flask](https://github.com/pallets/flask)
