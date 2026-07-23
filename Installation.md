@@ -29,6 +29,7 @@ running, plus the optional emulators and tools it works with.
   - [OpenAL (sound, Windows)](#openal-sound-windows)
   - [Mono (.NET runtime — Linux/macOS only)](#mono-net-runtime--linuxmacos-only)
 - [NextSync — the `.sync5` dot command](#nextsync--the-sync5-dot-command)
+- [Building the standalone executable](#building-the-standalone-executable)
 - [Troubleshooting](#troubleshooting)
 - [Supporting the tools this builds on](#supporting-the-tools-this-builds-on)
 
@@ -422,7 +423,42 @@ available and supports `-send` and Ctrl-C.
 
 ---
 
-## Troubleshooting
+## Building the standalone executable
+
+The pre-built Windows binary offered in **Option A** is produced with
+[PyInstaller](https://pyinstaller.org) — you only need this if you want to build
+the `.exe` yourself; running from source (**Option B**) never requires it.
+
+Install PyInstaller into the same environment as the app:
+
+```
+python -m pip install pyinstaller
+```
+
+The executable is additionally compressed with **UPX**
+(<https://upx.github.io/>) to keep the download small. UPX is optional: download
+it from <https://upx.github.io/>, unzip it somewhere (e.g. `C:\upx`), and point
+PyInstaller at that folder with `--upx-dir`. Then build:
+
+```
+pyinstaller --onefile --windowed --upx-dir C:\upx --collect-all itch_dl --collect-all bs4 zx-next-unite.py
+```
+
+- `--onefile` — a single self-contained `.exe`.
+- `--windowed` — no console window (GUI app).
+- `--upx-dir C:\upx` — compress with UPX from that folder. Drop this flag to
+  build without UPX (a larger `.exe`).
+- `--collect-all itch_dl --collect-all bs4` — fully bundle `itch-dl` and its
+  dependency Beautiful Soup so the optional itch.io feature works in the frozen
+  build (a bare `import itch_dl` does not pull in its submodules).
+
+The result is `dist/zx-next-unite.exe`.
+
+> **Tip — always add `--clean` when rebuilding after updating the code.**
+> PyInstaller's incremental build cache can otherwise mix a freshly analysed
+> module with a stale cached copy of another, producing a confusing
+> `ImportError: cannot import name … from …` at startup even though the source
+> is correct. `pyinstaller --clean …` wipes the cache first and avoids it.
 
 - **`hdfmonkey` missing on Windows and auto-download fails.** This is almost
   always a firewall blocking outbound calls from `python.exe` (or the app exe).
