@@ -462,3 +462,13 @@ supporting them:
 - **NextSync** by Jari Komppa — [github.com/jarikomppa/specnext](https://github.com/jarikomppa/specnext)
 - **itch-dl** by Dragoon Aethis — [github.com/DragoonAethis/itch-dl](https://github.com/DragoonAethis/itch-dl)
 - **Flask** by the Pallets team — [flask.palletsprojects.com](https://flask.palletsprojects.com/) · [github.com/pallets/flask](https://github.com/pallets/flask)
+
+The pre-built Windows binary is produced with these build-time tools (needed
+only to package the standalone `.exe`, not to run ZX-Next-Unite from source):
+
+- **PyInstaller** by the PyInstaller Development Team — bundles the app and all
+  of its dependencies into a single standalone executable —
+  [pyinstaller.org](https://pyinstaller.org) · [github.com/pyinstaller/pyinstaller](https://github.com/pyinstaller/pyinstaller)
+- **UPX** (the Ultimate Packer for eXecutables) by Markus Oberhumer, László
+  Molnár and John Reiser — compresses that executable —
+  [upx.github.io](https://upx.github.io) · [github.com/upx/upx](https://github.com/upx/upx)
