@@ -42,13 +42,18 @@ ZX-Next-Unite is licensed under the **MIT** license.
 It is a Qt application built with **PySide6** and **pygame-ce** on top of Qt 6,
 which retains its **GPLv2/LGPL** licensing (see the `LICENSE` file). It optionally
 uses [itch-dl](https://github.com/DragoonAethis/itch-dl) by Dragoon Aethis (MIT,
-© 2022) to power the itch.io tab, and [Flask](https://flask.palletsprojects.com/)
+© 2022) to power the itch.io tab, [Flask](https://flask.palletsprojects.com/)
 by the Pallets team (BSD-3-Clause) to power the NextSync HTTP bridge — the web
-server behind the Next's `.http` dot command. Like PySide6 and pygame-ce, itch-dl
-and Flask are **not** bundled with a standard Python install and must be installed
-separately (`pip install -r REQUIREMENTS.txt`); the itch.io tab only appears when
-itch-dl is installed, and the HTTP bridge toggle in Settings is greyed out until
-Flask is installed.
+server behind the Next's `.http` dot command — and
+[Send2Trash](https://github.com/arsenetar/send2trash) by Andrew Senetar and
+contributors (originally Virgil Dupras, BSD) to send files deleted in the local
+file explorers to the system Recycle Bin / Trash instead of removing them
+permanently. Like PySide6 and pygame-ce, itch-dl, Flask and Send2Trash are
+**not** bundled with a standard Python install and must be installed separately
+(`pip install -r REQUIREMENTS.txt`); the itch.io tab only appears when itch-dl
+is installed, the HTTP bridge toggle in Settings is greyed out until Flask is
+installed, and the "Send deleted files to the Recycle Bin" toggle is greyed out
+until Send2Trash is installed.
 
 ## Videos
 
