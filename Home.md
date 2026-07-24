@@ -236,6 +236,23 @@ concurrent access — extra requests wait their turn rather than being
 rejected). Full route reference and call samples:
 [HTTP bridge documentation](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/server/HTTP_BRIDGE.md).
 
+> ⚠️ **Security — this is a LAN-only file server.** Both NextSync's `-listen`
+> protocol and the HTTP bridge on top of it are **plain, unencrypted, and
+> unauthenticated by default**. The Next's `.http` dot command has **no TLS**,
+> so everything (paths, files, commands) crosses the network in clear text, and
+> out of the box *anyone* who can reach the port can list, download, upload,
+> rename and delete files on the connected Next. **Run it only on a network you
+> trust and never expose the port to the internet.** For a basic gate against
+> casual access on a shared LAN, tick **"Require bearer token"** (the row under
+> the bridge toggle): the bridge then mints a random 64-character
+> **`ZXNEXTUNITE-BRIDGE-TOKEN`** (editable, with a *Generate* button; persisted
+> to `hdfg.cfg` and reloaded at startup) and answers **only** requests that send
+> that value in the `ZXNEXTUNITE-BRIDGE-TOKEN` header — everything else gets
+> HTTP 401. The token is a shared secret, not encryption (it too travels in
+> clear text); for real protection over an untrusted link, tunnel the bridge
+> through a VPN or an SSH port-forward. Details:
+> [HTTP bridge → Security](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/server/HTTP_BRIDGE.md#security--treat-it-as-a-lan-only-file-server).
+
 ## Startup parameters
 
 To force a specific retro animation on startup (requires `pygame-ce`):
