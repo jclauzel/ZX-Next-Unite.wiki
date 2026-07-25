@@ -17,11 +17,15 @@ several online archives (GetIt, ZXDB/ZXInfo, zxArt and itch.io).
   ESP Wi-Fi module): push content from your PC to the Next over the network.
 
 > **Just want to install it?** See the **[Installation](Installation)** page.
+>
+> **Just want to know what a tab does?** See the **[User Manual](User-Manual)** —
+> a page per tab, written for first-time users.
 
 ## Contents
 
 - [Licensing](#licensing)
 - [Videos](#videos)
+- [User manual — every tab explained](#user-manual--every-tab-explained)
 - [The SD Card / emulator tab](#the-sd-card--emulator-tab)
 - [The NextSync tab](#the-nextsync-tab)
 - [Online libraries: GetIt, ZXDB, zxArt](#online-libraries-getit-zxdb-zxart)
@@ -71,6 +75,31 @@ Older Py-Hdfm-Gooey videos:
 
 ---
 
+## User manual — every tab explained
+
+Each tab has its own page, aimed at someone using it for the first time: what it
+is for, a quick start, then a reference for every control.
+
+| Tab | Page |
+|---|---|
+| **TOOL: SD Card Utility** | [SD Card Utility tab](SD-Card-Utility-tab) — mount an image, move files, launch an emulator |
+| **TOOL: NextSync** | [NextSync tab](NextSync-tab) — sync to real hardware, and the Remote Explorer |
+| **🌍 Unite!** | [Unite! tab](Unite-tab) — one search across all the archives |
+| **🌍 GetIt** | [GetIt tab](GetIt-tab) — software written for the Spectrum Next |
+| **🌍 ZXArt.ee** | [zxArt tab](zxArt-tab) — demos, music and pixel art |
+| **🌍 ZXDB/ZXinfo.dk** | [ZXDB tab](ZXDB-tab) — the historical ZX Spectrum archive |
+| **🌍 itch.io** | [itch.io tab](itch-io-tab) — your own itch.io library *(optional)* |
+| **🌍 ♥ Favorites** | [Favorites tab](Favorites-tab) — everything you hearted |
+| **🌈 Alien Floyd's** | [Alien Floyd's tab](Alien-Floyds-tab) — the easter egg *(optional)* |
+| **Settings 🔩** | [Settings tab](Settings-tab) — every option, explained |
+| **?** | [Help tab](Help-tab) — the built-in offline manual |
+
+Start with the **[User Manual overview](User-Manual)** for the tab strip, the
+keyboard shortcuts, and the handful of conventions (the log window, 🎮 Retro,
+Table vs Gallery, the ♥ button) that work the same on every tab.
+
+---
+
 ## The SD Card / emulator tab
 
 The first tab is aimed at CSpect and MAME users and developers. You mount an HDF
@@ -79,6 +108,9 @@ and upload/download content using a built-in file explorer. Once your content is
 on the image, launch **CSpect** or **MAME** directly from the app. Key settings
 such as screen size are adjustable in the UI, so you never need to remember
 emulator command-line options.
+
+📖 **Full walkthrough of every control: [SD Card Utility
+tab](SD-Card-Utility-tab).**
 
 See [Installation → Optional components](Installation#optional-components) for how
 to set up CSpect, MAME, hdfmonkey and the system images.
@@ -109,7 +141,10 @@ the first full sync completes, a **SyncPoint** file records what has been sent s
 subsequent runs only transfer what changed. `syncignore.txt` lets you exclude
 file types from syncing (see Jari's documentation).
 
-📖 **Full step-by-step setup, IP configuration and building the dot from source:
+📖 **Full walkthrough of both modes and every control: [NextSync
+tab](NextSync-tab).**
+
+📖 **Step-by-step setup, IP configuration and building the dot from source:
 [Installation → NextSync](Installation#nextsync--the-sync5-dot-command).**
 
 ### Remote file explorer
@@ -164,14 +199,18 @@ it queries each service's public API and downloads from the URLs those APIs retu
 
 | Tab | What it is | API base used |
 |---|---|---|
-| **🌍 GetIt** | Browse and download software published for the Spectrum Next. | `https://zxnext.uk` |
-| **🌍 ZXDB / ZXInfo.dk** | The largest open database of ZX Spectrum software (search titles, view screenshots and inlays). Data via the ZXInfo API; project at [github.com/zxdb/ZXDB](https://github.com/zxdb/ZXDB). | `https://api.zxinfo.dk/v3` |
-| **🌍 ZXArt.ee** | The [zxart.ee](https://zxart.ee) gallery/archive of ZX Spectrum art, music and productions (demos, games, graphics). | `https://zxart.ee/api` |
+| **[🌍 GetIt](GetIt-tab)** | Browse and download software published for the Spectrum Next. | `https://zxnext.uk` |
+| **[🌍 ZXDB / ZXInfo.dk](ZXDB-tab)** | The largest open database of ZX Spectrum software (search titles, view screenshots and inlays). Data via the ZXInfo API; project at [github.com/zxdb/ZXDB](https://github.com/zxdb/ZXDB). | `https://api.zxinfo.dk/v3` |
+| **[🌍 ZXArt.ee](zxArt-tab)** | The [zxart.ee](https://zxart.ee) gallery/archive of ZX Spectrum art, music and productions (demos, games, graphics). | `https://zxart.ee/api` |
 
-An optional **itch.io** tab also appears when `itch-dl` is installed and you have
-entered your itch.io API key — it browses your collections/owned games and installs
-selected items. Anything you download can then be copied to your HDF image or
-synced to your Next.
+A fourth tab, **[🌍 Unite!](Unite-tab)**, searches all three at once and merges
+the results, and **[🌍 ♥ Favorites](Favorites-tab)** collects anything you heart
+from any source.
+
+An optional **[itch.io](itch-io-tab)** tab also appears when `itch-dl` is
+installed and you have entered your itch.io API key — it browses your
+collections/owned games and installs selected items. Anything you download can
+then be copied to your HDF image or synced to your Next.
 
 ## Keyboard shortcuts
 
@@ -219,6 +258,8 @@ python zx-next-unite.py
 troubleshooting — are on the [Installation](Installation) page.**
 
 ## Settings
+
+📖 **Every option, grouped and explained: [Settings tab](Settings-tab).**
 
 All options are stored in a single **`hdfg.cfg`** file, created automatically in
 the same directory as the tool. The format is compatible with em00k's original
