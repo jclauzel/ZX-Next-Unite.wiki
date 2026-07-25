@@ -6,6 +6,11 @@ The last tab, labelled simply **?**, is a scrolling text page covering the same
 ground as this wiki in condensed form. It is worth knowing about because it
 works offline and is always in sync with the version you are actually running.
 
+![The Help tab](images/help-tab.png)
+
+*The help text in 🎮 Retro mode — green console type over a drifting starfield,
+with Sir Clive wandering past.*
+
 ## What's in it
 
 - **Introduction** — where the project came from: em00k's HDFM-GOOEY, Jari

@@ -7,6 +7,10 @@ rest.
 > **Not installed yet?** Start with the **[Installation](Installation)** page,
 > then come back here.
 
+![The SD Card Utility tab](images/sdcard-tab.png)
+
+*The SD Card Utility tab — one of eleven. Every tab has its own page below.*
+
 ## Which tab do I want?
 
 The two **TOOL:** tabs are the reason the app exists. The **🌍** tabs are for
@@ -63,6 +67,11 @@ windows, a chunky arcade-style presentation for the galleries. It is pure
 decoration and changes nothing functional. The button is greyed out with an
 install hint if the optional `pygame-ce` package is missing. Click **🖼 Switch
 to 'Classic' view mode** to go back. Your choice is remembered per pane.
+
+> **About the screenshots in this manual:** most were taken with Retro mode
+> switched on, because it is the more interesting view. Every control sits in
+> exactly the same place in Classic mode — only the results area and the log
+> windows are drawn differently.
 
 ### Table view vs Gallery view
 

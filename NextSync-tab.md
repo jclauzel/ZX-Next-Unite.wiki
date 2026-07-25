@@ -43,6 +43,13 @@ inbound connections on TCP port 2048**.
 
 ## Classic sync
 
+![The NextSync tab in Classic sync mode](images/nextsync-tab-classic.png)
+
+*After **Prepare**: the log lists the IP addresses to type on your Next, warns
+that no `syncignore.txt` / `syncpoint.dat` exist yet, and reports how much is
+about to be sent. Sync mode and Slow transfer sit below it. (Hostname and IP
+addresses redacted; yours appear here.)*
+
 ### Quick start
 
 1. Browse the file explorer to the folder you want to sync from.
@@ -91,6 +98,11 @@ and **the Next's actual SD card on the right**:
 ```
 [ your PC's files ]   ->:   :<-   [ your Next's files ]
 ```
+
+![The NextSync tab in Remote Explorer mode](images/nextsync-tab-remote-explorer.png)
+
+*Before the Next connects: the right-hand pane reads "waiting for .sync5
+-listen". Run that command on the Next and it fills with the card's contents.*
 
 ### Quick start
 

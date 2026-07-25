@@ -11,6 +11,11 @@ database project lives at [github.com/zxdb/ZXDB](https://github.com/zxdb/ZXDB).
 
 For software written *for the Spectrum Next*, use [GetIt](GetIt-tab) instead.
 
+![The ZXDB tab](images/zxdb-tab.png)
+
+*A search for "knight" — 117 results across 6 pages, shown as original loading
+screens in 🎮 Retro Gallery mode.*
+
 > **First visit:** a legal disclaimer appears — ZX-Next-Unite hosts nothing and
 > only queries public APIs. Tick *"I agree and understand"* to stop it
 > reappearing.

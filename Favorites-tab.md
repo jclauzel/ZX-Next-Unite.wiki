@@ -7,6 +7,11 @@ Browsing four catalogues means constantly finding things you want to come back
 to. Click the heart on any item and it lands here. The tab title shows how many
 you have saved: `🌍 ♥ Favorites (12)`.
 
+![The Favorites tab](images/favorites-tab.png)
+
+*Eight saved items in 🎮 Retro Gallery mode. The hearts are filled (♥) because
+everything here is, by definition, already a favourite — click one to remove it.*
+
 ## Saving something
 
 Anywhere you see an item — a gallery tile in [GetIt](GetIt-tab),

@@ -11,6 +11,12 @@ command-line tools to get files into one. Here you drag them across.
 If you own **real hardware** and want to send files over Wi-Fi instead, you want
 the [NextSync tab](NextSync-tab).
 
+![The SD Card Utility tab](images/sdcard-tab.png)
+
+*Your PC on the left, the inside of the SD card image on the right, the log
+window below, and the emulator launchers at the bottom. The log is shown in
+🎮 Retro mode.*
+
 ## Before you start
 
 This tab needs **hdfmonkey**, a small external tool that does the actual reading

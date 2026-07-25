@@ -12,6 +12,11 @@ The **Open config file** button at the bottom opens it in your text editor.
 
 This page walks the settings in the order they appear.
 
+![The Settings tab](images/settings-tab.png)
+
+*The top of the page. It scrolls a long way further — emulator options, the
+NextSync HTTP bridge, the Retro toggles and the diagnostics are all below.*
+
 ## Updates
 
 **Check for ZX Next Unite updates at startup on Github** *(on by default)* —

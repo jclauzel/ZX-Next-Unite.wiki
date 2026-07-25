@@ -10,6 +10,11 @@ this is the fastest way to look.
 
 The tab title carries a running count, like `🌍 Unite! (37)`.
 
+![The Unite! tab](images/unite-tab.png)
+
+*One merged grid in 🎮 Retro mode. Look at the bottom-right corner of each tile:
+`zxArt` and `GetIt` tags sit side by side, which is the whole point of the tab.*
+
 ## Quick start
 
 1. Type what you're looking for and press **Search**.

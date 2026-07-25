@@ -11,6 +11,11 @@ The other online tabs cover different ground: [ZXDB](ZXDB-tab) is the historical
 ZX Spectrum archive, [zxArt](zxArt-tab) is the demoscene and artwork collection,
 and [Unite!](Unite-tab) searches all three at once.
 
+![The GetIt tab](images/getit-tab.png)
+
+*The Gallery view in 🎮 Retro mode. Every tile carries a source tag and a ♡ to
+save it to your Favorites.*
+
 > **First visit:** a legal disclaimer appears. ZX-Next-Unite hosts nothing — it
 > queries each service's public API and downloads from the URLs those APIs
 > return. Making sure your use of a file is legal where you live is up to you.

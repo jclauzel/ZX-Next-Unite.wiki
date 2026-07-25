@@ -8,6 +8,11 @@ promenading in his C5, flying saucers, morphing pigs and a squadron of green
 aliens. It has nothing to do with Spectrum Next file transfer and is entirely
 optional, but it is the most fun part of the app.
 
+![The Alien Floyd's tab](images/alien-floyds-tab.png)
+
+*The attract screen, with the controls spelled out along the bottom. Press Space
+to start.*
+
 ## Turning it on
 
 Both switches are in [Settings](Settings-tab), both off by default, and both

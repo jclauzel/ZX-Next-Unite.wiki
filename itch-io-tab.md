@@ -18,6 +18,11 @@ other catalogues, and installs them with one click.
 > If you don't see the tab, that's why. You can also hide it deliberately with
 > **"Show the itch.io tab"** in [Settings](Settings-tab).
 
+![The itch.io tab](images/itchio-tab.png)
+
+*How the tab looks before you connect: the API key row across the top, and an
+empty library below. Paste a key and press **Connect** to fill it.*
+
 ## Connecting
 
 The tab needs a personal **API key** — a token that lets it read *your* library.
