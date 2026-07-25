@@ -10,6 +10,12 @@ ZX Spectrum Next tools in a single utility — **Hdfm-Gooey** and **NextSync** �
 adds a built-in browser for discovering ZX Spectrum / Spectrum Next software across
 several online archives (GetIt, ZXDB/ZXInfo, zxArt and itch.io).
 
+![A tour of the ZX-Next-Unite tabs](images/zx-next-unite-tour.gif)
+
+*The main tabs, in Retro mode: SD Card Utility · NextSync (classic sync, then
+the Remote Explorer) · GetIt · ZXArt.ee · ZXDB/ZXInfo.dk · Unite! · Alien
+Floyd's. Each one is documented in the **[User Manual](User-Manual)**.*
+
 - The **SD Card** tab targets **CSpect** and **MAME** users: mount an HDF image,
   copy content in and out with a simple file explorer, then launch the emulator —
   no command-line options to memorise.
