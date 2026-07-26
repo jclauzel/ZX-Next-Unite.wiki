@@ -3,7 +3,7 @@
 **ZX-Next-Unite** by Julien Clauzel, based on:
 
 - **HDFM-GOOEY** by em00k, and
-- **NextSync** by Jari Komppa (with the Sync4 extensions by Julien Clauzel).
+- **NextSync** by Jari Komppa (with the Sync5 extensions by Julien Clauzel).
 
 A cross-platform (Windows, Linux, macOS) graphical front-end that unites two great
 ZX Spectrum Next tools in a single utility — **Hdfm-Gooey** and **NextSync** — and
