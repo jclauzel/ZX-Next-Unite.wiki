@@ -25,6 +25,31 @@ suggests `git pull` if you run from source). The result is written to the SD
 Card tab's log window. There are matching update-check toggles for **CSpect**
 and **MAME** further down.
 
+## Language
+
+**Application language** — the language of the app's buttons, labels,
+checkboxes and tooltips. Seven choices, each shown in its own language:
+**English**, **Español**, **Português**, **Polski**, **Русский**, **Čeština**
+and **Français**. Changing it re-translates the interface **immediately** — no
+restart — and the choice is saved to `hdfg.cfg` (`ui_language`).
+
+**On the very first start** the app looks at your operating system's language:
+if it is one of the seven, the interface starts in it right away (otherwise
+English) and a 15-second note in the bottom-left corner — written in that
+language — tells you it did so and points you here. This happens **once**;
+whatever you pick afterwards always wins.
+
+A few things intentionally stay in English:
+
+- **Tab titles** and **dropdown option values** — they double as identifiers
+  inside the app.
+- Text generated while the app runs — log messages, dialogs and most toasts.
+
+Found a translation that reads oddly? The catalogues are plain
+English-to-translation tables in
+[`zxnu_i18n.py`](https://github.com/jclauzel/ZX-Next-Unite/blob/main/zxnu_i18n.py) —
+corrections are one-line changes and pull requests are very welcome.
+
 ## Appearance
 
 | Setting | What it does |

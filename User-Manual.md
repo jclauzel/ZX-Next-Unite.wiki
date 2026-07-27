@@ -50,7 +50,17 @@ working elsewhere while it finishes.
 
 ## Things that work the same everywhere
 
-Learning these four once saves you re-reading them on every page.
+Learning these five once saves you re-reading them on every page.
+
+### The interface language
+
+The app speaks **English, Español, Português, Polski, Русский, Čeština and
+Français**. On the very first start it matches your operating system's language
+when it can (a short note in the bottom-left corner says so); switch it any
+time in **[Settings → Application language](Settings-tab#language)** — the
+change applies instantly. Tab titles, dropdown values and log messages stay in
+English on purpose — this manual refers to controls by those English names, and
+they read the same in every language.
 
 ### The log window
 

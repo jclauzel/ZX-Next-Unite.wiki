@@ -267,6 +267,14 @@ troubleshooting — are on the [Installation](Installation) page.**
 
 📖 **Every option, grouped and explained: [Settings tab](Settings-tab).**
 
+The interface speaks **seven languages** — English, Español, Português, Polski,
+Русский, Čeština and Français. On first start it matches your operating
+system's language automatically (falling back to English) and tells you so with
+a short note; change it any time via **Settings → Application language** — the
+switch applies instantly, no restart. Tab titles, dropdown values and log
+messages intentionally stay in English. Details:
+[Settings → Language](Settings-tab#language).
+
 All options are stored in a single **`hdfg.cfg`** file, created automatically in
 the same directory as the tool. The format is compatible with em00k's original
 tool but adds more options (including NextSync support). To reset everything, back
