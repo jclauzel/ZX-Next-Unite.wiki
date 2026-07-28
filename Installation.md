@@ -15,6 +15,7 @@ running, plus the optional emulators and tools it works with.
 - [Choosing an install method](#choosing-an-install-method)
 - [Option A — Pre-built packages](#option-a--pre-built-packages-easiest)
 - [Option B — Install from source (Windows, Linux, macOS)](#option-b--install-from-source-windows-linux-macos)
+- [Option C — pipx (from PyPI)](#option-c--pipx-from-pypi)
 - [Dependencies explained](#dependencies-explained)
 - [Optional components](#optional-components)
   - [CSpect emulator](#cspect-emulator)
@@ -43,7 +44,8 @@ running, plus the optional emulators and tools it works with.
 | **Windows**, just want to run it | [Option A — download the package](#option-a--pre-built-packages-easiest) |
 | **Linux (x86_64)** or **macOS (Apple Silicon)**, just want to run it | [Option A — download the package](#option-a--pre-built-packages-easiest) (since v9.1.9) |
 | Any platform, want the latest/dev version or to tinker | [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
-| **Linux / macOS on another architecture** (e.g. Intel Mac, ARM Linux) | [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
+| Any platform with Python 3.10+, prefer a package manager | [Option C — pipx](#option-c--pipx-from-pypi) |
+| **Linux / macOS on another architecture** (e.g. Intel Mac, ARM Linux) | [Option C — pipx](#option-c--pipx-from-pypi) or [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
 
 ---
 
@@ -148,6 +150,28 @@ On Linux/macOS use `python3 zx-next-unite.py`.
 CSpect is a .NET application, so to launch it you also need **Mono** — see
 [Mono](#mono-net-runtime--linuxmacos-only) below. You do not need Mono if you
 only use MAME or don't use an emulator at all.
+
+---
+
+## Option C — pipx (from PyPI)
+
+Since **v9.1.9** the app is on [PyPI](https://pypi.org/project/zx-next-unite/),
+so with Python 3.10+ and [pipx](https://pipx.pypa.io/) installed it is one
+line on any platform:
+
+```bash
+pipx install "zx-next-unite[full]"
+```
+
+This installs the **`zx-next-unite`** command (and **`nextsync5`**, the
+standalone command-line NextSync server) into an isolated environment that
+`pipx upgrade zx-next-unite` keeps up to date. Drop `[full]` for a minimal
+install without the optional extras (retro pygame views, the itch.io tab,
+Recycle-Bin deletes, the NextSync HTTP bridge).
+
+Compared to Option B this needs no git checkout and cannot conflict with
+other Python software on your system. The optional emulators/tools work the
+same way — see [Optional components](#optional-components).
 
 ---
 

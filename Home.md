@@ -248,6 +248,13 @@ The easiest route is to download the package for your platform from the
 Windows `.exe`, the Linux x86_64 `.tar.gz` or the macOS (Apple Silicon) `.zip`
 (plus the `sync5` dot command if you want NextSync) — no Python required.
 
+With Python 3.10+ and [pipx](https://pipx.pypa.io/), it is also one line on
+any platform — no repo checkout:
+
+```bash
+pipx install "zx-next-unite[full]"
+```
+
 On **any platform** you can also run from source: install Python 3.10 or
 newer, clone the repo, install the dependencies, and run:
 
