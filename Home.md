@@ -243,12 +243,13 @@ GetIt, ZXDB, zxArt or itch.io tabs:
 
 ## Installation
 
-On **Windows**, the easiest route is to download the latest `ZX-Next-Unite-v9.x`
-executable from the [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases)
-(plus the `.sync5` dot command if you want NextSync) — no Python required.
+The easiest route is to download the package for your platform from the
+[Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases) — the
+Windows `.exe`, the Linux x86_64 `.tar.gz` or the macOS (Apple Silicon) `.zip`
+(plus the `sync5` dot command if you want NextSync) — no Python required.
 
-On **any platform** you can run from source: install a recent Python (3.13
-recommended), clone the repo, install the dependencies, and run:
+On **any platform** you can also run from source: install Python 3.10 or
+newer, clone the repo, install the dependencies, and run:
 
 ```bash
 git clone https://github.com/jclauzel/ZX-Next-Unite

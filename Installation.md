@@ -4,15 +4,16 @@ ZX-Next-Unite is a cross-platform (Windows, Linux, macOS) desktop app written in
 Python on top of Qt 6 (PySide6). This page covers everything you need to get it
 running, plus the optional emulators and tools it works with.
 
-> **In a hurry?** On **Windows**, download the latest
-> `ZX-Next-Unite-v9.x` executable from the
-> [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases) and run it —
-> no Python needed. Everything below is for running from source or on Linux/macOS.
+> **In a hurry?** Download the package for your platform from the
+> [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases) — the
+> Windows `.exe`, the Linux x86_64 `.tar.gz` or the macOS (Apple Silicon)
+> `.zip` — and run it, no Python needed. Everything below is for running from
+> source or for the optional emulators and tools.
 
 ## Contents
 
 - [Choosing an install method](#choosing-an-install-method)
-- [Option A — Windows executable](#option-a--windows-executable-easiest)
+- [Option A — Pre-built packages](#option-a--pre-built-packages-easiest)
 - [Option B — Install from source (Windows, Linux, macOS)](#option-b--install-from-source-windows-linux-macos)
 - [Dependencies explained](#dependencies-explained)
 - [Optional components](#optional-components)
@@ -39,19 +40,32 @@ running, plus the optional emulators and tools it works with.
 
 | You are on… | Recommended method |
 |---|---|
-| **Windows**, just want to run it | [Option A — download the executable](#option-a--windows-executable-easiest) |
-| **Windows** and want the latest/dev version, or to tinker | [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
-| **Linux / macOS** | [Option B — from source](#option-b--install-from-source-windows-linux-macos) (there is no pre-built binary) |
+| **Windows**, just want to run it | [Option A — download the package](#option-a--pre-built-packages-easiest) |
+| **Linux (x86_64)** or **macOS (Apple Silicon)**, just want to run it | [Option A — download the package](#option-a--pre-built-packages-easiest) (since v9.1.9) |
+| Any platform, want the latest/dev version or to tinker | [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
+| **Linux / macOS on another architecture** (e.g. Intel Mac, ARM Linux) | [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
 
 ---
 
-## Option A — Windows executable (easiest)
+## Option A — Pre-built packages (easiest)
+
+Since **v9.1.9** every release carries a package per platform, built by CI from
+the tagged source:
 
 1. Go to the [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases).
-2. Download the latest `ZX-Next-Unite-v9.x` executable.
-3. (Optional) Also download the **`.sync5`** dot command if you want to use
+2. Download and run the package for your platform:
+   - **Windows** — `zx-next-unite-v9.x.x.exe`: just run it.
+   - **Linux (x86_64)** — `zx-next-unite-v9.x.x-linux-x86_64.tar.gz`: extract
+     with `tar xzf` and run the binary inside (the executable bit is
+     preserved by the tarball).
+   - **macOS (Apple Silicon)** — `zx-next-unite-v9.x.x-macos-arm64.zip`:
+     extract and start the app. It is not code-signed, so the **first** launch
+     needs right-click → **Open** in Finder (or `xattr -cr` on the `.app`) to
+     get past Gatekeeper.
+3. (Optional) Also download the **`sync5`** dot command if you want to use
    [NextSync](#nextsync--the-sync5-dot-command) with a real Spectrum Next.
-4. Run the executable. No Python or extra libraries required.
+4. No Python or extra libraries required — and the app's built-in update check
+   offers you each new release with the right package for your platform.
 
 You can still add the optional emulators/tools described in
 [Optional components](#optional-components) later.
@@ -62,10 +76,11 @@ You can still add the optional emulators/tools described in
 
 ### 1. Prerequisites
 
-- **Python 3.9 or newer** — Python **3.13 is recommended** (it is what the app is
-  developed and tested against). Download from
-  [python.org/downloads](https://www.python.org/downloads/). On Windows, tick
-  **"Add python.exe to PATH"** in the installer.
+- **Python 3.10 or newer** — the floor the CI test suite runs on (it also
+  tests 3.13, which is what the release binaries bundle). The stock Python of
+  Ubuntu 22.04 / Debian 12 and later works out of the box. Otherwise download
+  from [python.org/downloads](https://www.python.org/downloads/). On Windows,
+  tick **"Add python.exe to PATH"** in the installer.
 - **git** (or download the source as a ZIP from GitHub).
 
 ### 2. Get the code
@@ -183,14 +198,14 @@ On **Linux/macOS** you additionally need [Mono](#mono-net-runtime--linuxmacos-on
 operations. **You only need to install it separately if you did *not* install
 CSpect via itch.io** (that package already bundles it).
 
-- **Windows:** if `hdfmonkey` is missing, the app shows an error in the log and a
-  **Download and install** button (bottom-right). Clicking it fetches and unzips
-  [hdfmonkey_windows.zip](https://www.specnext.com/forum/download/file.php?id=1159&sid=aaf15c1beefc737176099c97720d9e77)
-  into the app's folder automatically. If that download is blocked (firewall /
-  no internet), download it on another machine and copy `hdfmonkey.exe` next to
-  the app.
-- **Linux / macOS:** install it manually following the instructions at
-  [github.com/gasman/hdfmonkey](https://github.com/gasman/hdfmonkey).
+- If `hdfmonkey` is missing, the app shows an error in the log and a
+  **Download and install HDF Monkey** button (bottom-right). Clicking it
+  fetches the pre-compiled build from the specnext.com forum and unpacks the
+  binary for your platform — **Windows, Linux and macOS** (Intel and Apple
+  Silicon) — into the app's `downloads/hdfmonkey/` folder automatically.
+- If that download is blocked (firewall / no internet), download it on another
+  machine and copy the binary next to the app, or build it from source
+  following [github.com/gasman/hdfmonkey](https://github.com/gasman/hdfmonkey).
 
 ### MAME emulator
 
@@ -426,9 +441,12 @@ available and supports `-send` and Ctrl-C.
 
 ## Building the standalone executable
 
-The pre-built Windows binary offered in **Option A** is produced with
-[PyInstaller](https://pyinstaller.org) — you only need this if you want to build
-the `.exe` yourself; running from source (**Option B**) never requires it.
+The pre-built packages offered in **Option A** are produced with
+[PyInstaller](https://pyinstaller.org) by the release workflow
+([`.github/workflows/release.yml`](https://github.com/jclauzel/ZX-Next-Unite/blob/main/.github/workflows/release.yml)),
+which builds all three platforms from the tagged source on every release. You
+only need PyInstaller if you want to build a package yourself; running from
+source (**Option B**) never requires it.
 
 Install PyInstaller into the same environment as the app:
 
@@ -436,24 +454,24 @@ Install PyInstaller into the same environment as the app:
 python -m pip install pyinstaller
 ```
 
-The executable is additionally compressed with **UPX**
-(<https://upx.github.io/>) to keep the download small. UPX is optional: download
-it from <https://upx.github.io/>, unzip it somewhere (e.g. `C:\upx`), and point
-PyInstaller at that folder with `--upx-dir`. Then build:
+Then build (this is the same command CI runs):
 
 ```
-pyinstaller --onefile --windowed --upx-dir C:\upx --collect-all itch_dl --collect-all bs4 zx-next-unite.py
+pyinstaller --clean --onefile --windowed --noupx --collect-all itch_dl --collect-all bs4 zx-next-unite.py
 ```
 
-- `--onefile` — a single self-contained `.exe`.
+- `--onefile` — a single self-contained executable.
 - `--windowed` — no console window (GUI app).
-- `--upx-dir C:\upx` — compress with UPX from that folder. Drop this flag to
-  build without UPX (a larger `.exe`).
+- `--noupx` — skip UPX compression (a smaller download is not worth the
+  antivirus false positives UPX-packed executables tend to trigger; drop the
+  flag and add `--upx-dir <folder>` with [UPX](https://upx.github.io/) if you
+  prefer a smaller personal build).
 - `--collect-all itch_dl --collect-all bs4` — fully bundle `itch-dl` and its
   dependency Beautiful Soup so the optional itch.io feature works in the frozen
   build (a bare `import itch_dl` does not pull in its submodules).
 
-The result is `dist/zx-next-unite.exe`.
+The result is `dist/zx-next-unite.exe` (Windows), `dist/zx-next-unite` (Linux)
+or `dist/zx-next-unite.app` (macOS).
 
 > **Tip — always add `--clean` when rebuilding after updating the code.**
 > PyInstaller's incremental build cache can otherwise mix a freshly analysed
@@ -461,13 +479,13 @@ The result is `dist/zx-next-unite.exe`.
 > `ImportError: cannot import name … from …` at startup even though the source
 > is correct. `pyinstaller --clean …` wipes the cache first and avoids it.
 
-- **`hdfmonkey` missing on Windows and auto-download fails.** This is almost
-  always a firewall blocking outbound calls from `python.exe` (or the app exe).
-  Either allow it temporarily in Windows Defender Firewall, or download
-  [hdfmonkey_windows.zip](https://uto.speccy.org/downloads/hdfmonkey_windows.zip)
-  on another machine and copy `hdfmonkey.exe` next to the app (the safer option).
-- **`hdfmonkey` on Linux/macOS.** There is no auto-download; install it manually
-  from [github.com/gasman/hdfmonkey](https://github.com/gasman/hdfmonkey).
+- **`hdfmonkey` missing and the auto-download fails.** This is almost always a
+  firewall blocking outbound calls from `python.exe` (or the app executable).
+  Either allow it temporarily (e.g. in Windows Defender Firewall), or fetch
+  `hdfmonkey` on another machine and copy the binary next to the app — on
+  Windows [hdfmonkey_windows.zip](https://uto.speccy.org/downloads/hdfmonkey_windows.zip),
+  on Linux/macOS build it from
+  [github.com/gasman/hdfmonkey](https://github.com/gasman/hdfmonkey).
 - **App won't start / import errors.** Confirm PySide6 installed into the *same*
   Python you're launching with (activate your venv first). A recent Python 3 is
   required — see [Prerequisites](#1-prerequisites).
@@ -501,12 +519,9 @@ supporting them:
 - **Flask** by the Pallets team — [flask.palletsprojects.com](https://flask.palletsprojects.com/) · [github.com/pallets/flask](https://github.com/pallets/flask)
 - **Send2Trash** by Andrew Senetar and contributors (originally Virgil Dupras) — [github.com/arsenetar/send2trash](https://github.com/arsenetar/send2trash)
 
-The pre-built Windows binary is produced with these build-time tools (needed
-only to package the standalone `.exe`, not to run ZX-Next-Unite from source):
+The pre-built packages are produced with this build-time tool (needed only to
+package the standalone executables, not to run ZX-Next-Unite from source):
 
 - **PyInstaller** by the PyInstaller Development Team — bundles the app and all
   of its dependencies into a single standalone executable —
   [pyinstaller.org](https://pyinstaller.org) · [github.com/pyinstaller/pyinstaller](https://github.com/pyinstaller/pyinstaller)
-- **UPX** (the Ultimate Packer for eXecutables) by Markus Oberhumer, László
-  Molnár and John Reiser — compresses that executable —
-  [upx.github.io](https://upx.github.io) · [github.com/upx/upx](https://github.com/upx/upx)
