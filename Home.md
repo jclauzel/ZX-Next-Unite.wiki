@@ -343,15 +343,20 @@ fully hands-off remote setup.
 
 ## Known issues
 
-- **hdfmonkey is required.** On startup the app checks your PATH for it. On Windows
-  it can auto-download it; on macOS/Linux you install it manually. If the Windows
-  auto-download fails while your internet works, it is almost always a firewall
-  blocking outbound calls from `python.exe` (or the app exe) — see
+- **hdfmonkey is required.** On startup the app looks for it (your PATH, the
+  app folder, and earlier installs under `downloads/`). If it is missing, the
+  **Download and install HDF Monkey** button fetches a pre-compiled build
+  automatically on **Windows, Linux and macOS** (Intel and Apple Silicon) —
+  and installing CSpect from the itch.io tab bundles it too, so no manual
+  install is normally needed. If the auto-download fails while your internet
+  works, it is almost always a firewall blocking outbound calls from
+  `python.exe` (or the app exe) — see
   [Installation → Troubleshooting](Installation#troubleshooting).
 - **PySide6 and a recent Python are required** — install these first (see
   [Installation](Installation)).
-- **Non-Windows platforms** require you to install/compile hdfmonkey manually and
-  install **Mono** (to run CSpect, which is .NET-based).
+- **Linux/macOS** additionally need **Mono** to run CSpect (which is
+  .NET-based) — install it on the host as usual, including when the app runs
+  as a Flatpak (the launch is delegated to the host). MAME needs no Mono.
 - **Special characters** (e.g. single quotes) in filenames on the Next image may
   not download correctly.
 - **ESP / Wi-Fi errors** can occur on an unstable connection; reduce the rate with
