@@ -460,7 +460,7 @@ it over TCP port **2048**.
   ```
   .sync5 -send <file|directory>        # push from Next → PC
   .sync5 -send myFile.nex -fast        # with a speed hint
-  .sync5 -listen                       # remote file server (short alias: -l)
+  .sync5 -listen                       # remote file server (short: -l or -L)
   ```
 
   Speed hints: `-slow`, `-default`, `-fast` (no separate `syncfast` / `syncslow`
@@ -512,7 +512,7 @@ The SDCC build is kept as the known-good fallback. See
 for the memory model and build details.
 
 The **`.sync5 -listen` remote file explorer** (Home → *Remote file explorer*; the
-short alias **`.sync5 -l`** does exactly the same thing) is provided by this z88dk
+short aliases **`.sync5 -l`** and **`.sync5 -L`** do exactly the same thing) is provided by this z88dk
 dotN build — it needs the extra room the dotN gives, so it is not available in the
 classic SDCC build. Press **BREAK** (Caps Shift + Space) on the Next to end a
 `-listen` session cleanly; it always waits for any in-progress transfer to finish

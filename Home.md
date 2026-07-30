@@ -133,7 +133,7 @@ it (by default over **TCP port 2048**).
   bidirectional sync (`.sync5 -send <file|dir>` pushes files back from the Next to
   the PC). Speed hints `-slow`, `-default`, `-fast` replace the old
   `syncfast`/`syncslow` commands.
-- **Remote file explorer: `.sync5 -listen`** (short alias: **`.sync5 -l`**) — turns
+- **Remote file explorer: `.sync5 -listen`** (short alias: **`.sync5 -l`** or **`-L`**) — turns
   the Next into a small remote file server so you can browse and transfer its
   filesystem from the app (see [Remote file explorer](#remote-file-explorer) below).
   Press **BREAK** (Caps Shift + Space) on the Next to stop it — the Next-side
@@ -170,7 +170,7 @@ filesystem** (reached over Wi-Fi) instead of a disk image:
    **▶ Start NextSync server** button.
 2. Click **Start NextSync server**. A toast reminds you to *run `.sync5 -listen`
    on your Next*; a pulsing green indicator shows the server is live.
-3. On the Next, run **`.sync5 -listen`** (or the short alias **`.sync5 -l`**). It
+3. On the Next, run **`.sync5 -listen`** (or the short alias **`.sync5 -l`** / **`-L`**). It
    connects and the right pane fills with the current Next directory.
 
 Then you can:

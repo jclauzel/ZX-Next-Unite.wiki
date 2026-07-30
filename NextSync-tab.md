@@ -109,7 +109,7 @@ and **the Next's actual SD card on the right**:
 1. Click the **🗂 Remote Explorer** sub-tab.
 2. Click **▶ Start Remote Explorer NextSync server**. A pulsing green indicator
    confirms it is live.
-3. On the Next, type **`.sync5 -listen`** (short form: **`.sync5 -l`**).
+3. On the Next, type **`.sync5 -listen`** (short form: **`.sync5 -l`** or **`-L`**).
 
 The right pane fills with the Next's current directory and stays connected until
 you stop it.
