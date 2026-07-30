@@ -6,9 +6,9 @@ running, plus the optional emulators and tools it works with.
 
 > **In a hurry?** Download the package for your platform from the
 > [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases) — the
-> Windows `.exe`, the Linux x86_64 `.tar.gz` or the macOS (Apple Silicon)
-> `.zip` — and run it, no Python needed. Everything below is for running from
-> source or for the optional emulators and tools.
+> Windows `.exe`, the Linux x86_64 `.tar.gz` or `.flatpak`, or the macOS
+> (Apple Silicon) `.zip` — and run it, no Python needed. Everything below is
+> for running from source or for the optional emulators and tools.
 
 ## Contents
 
@@ -16,6 +16,7 @@ running, plus the optional emulators and tools it works with.
 - [Option A — Pre-built packages](#option-a--pre-built-packages-easiest)
 - [Option B — Install from source (Windows, Linux, macOS)](#option-b--install-from-source-windows-linux-macos)
 - [Option C — pipx (from PyPI)](#option-c--pipx-from-pypi)
+- [Option D — Flatpak (Linux)](#option-d--flatpak-linux)
 - [Dependencies explained](#dependencies-explained)
 - [Optional components](#optional-components)
   - [CSpect emulator](#cspect-emulator)
@@ -43,6 +44,7 @@ running, plus the optional emulators and tools it works with.
 |---|---|
 | **Windows**, just want to run it | [Option A — download the package](#option-a--pre-built-packages-easiest) |
 | **Linux (x86_64)** or **macOS (Apple Silicon)**, just want to run it | [Option A — download the package](#option-a--pre-built-packages-easiest) (since v9.1.9) |
+| **Linux (x86_64)**, prefer a sandboxed desktop install with menu integration | [Option D — Flatpak](#option-d--flatpak-linux) (since v9.4.5) |
 | Any platform, want the latest/dev version or to tinker | [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
 | Any platform with Python 3.10+, prefer a package manager | [Option C — pipx](#option-c--pipx-from-pypi) |
 | **Linux / macOS on another architecture** (e.g. Intel Mac, ARM Linux) | [Option C — pipx](#option-c--pipx-from-pypi) or [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
@@ -172,6 +174,61 @@ Recycle-Bin deletes, the NextSync HTTP bridge).
 Compared to Option B this needs no git checkout and cannot conflict with
 other Python software on your system. The optional emulators/tools work the
 same way — see [Optional components](#optional-components).
+
+---
+
+## Option D — Flatpak (Linux)
+
+Since **v9.4.5** every release also carries a self-contained **Flatpak
+bundle**, `zx-next-unite-v9.x.x-linux-x86_64.flatpak`, built by CI from the
+tagged source. Unlike the tarball it needs no extraction, integrates with
+your desktop's application menu, and ships **all four optional extras**
+(pygame-ce retro modes and Alien Floyd's, the itch.io tab, the NextSync HTTP
+bridge, Recycle-Bin deletes) — nothing is greyed out.
+
+1. Download `zx-next-unite-v9.x.x-linux-x86_64.flatpak` from the
+   [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases).
+2. **Install** it. The flathub remote is only needed the first time, so the
+   KDE runtime dependency can be fetched:
+
+   ```bash
+   flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+   flatpak install --user zx-next-unite-v9.x.x-linux-x86_64.flatpak
+   ```
+
+3. **Run** it — from your desktop's application menu (**ZX Next Unite**), or:
+
+   ```bash
+   flatpak run io.github.jclauzel.ZXNextUnite
+   ```
+
+**Updating:** the in-app update check deliberately stands down inside a
+Flatpak, so download the newer release's bundle and install it over the old
+one — your settings, downloads and installed tools are kept:
+
+```bash
+flatpak install --user --reinstall zx-next-unite-v9.x.x-linux-x86_64.flatpak
+```
+
+**Uninstalling:**
+
+```bash
+flatpak uninstall --user io.github.jclauzel.ZXNextUnite
+```
+
+Add `--delete-data` to also remove the app's settings, logs and downloads
+(they live under `~/.var/app/io.github.jclauzel.ZXNextUnite/`).
+
+Good to know inside the sandbox:
+
+- `hdfg.cfg`, the logs and the `downloads/` tree live under
+  `~/.var/app/io.github.jclauzel.ZXNextUnite/data/zx-next-unite/` instead of
+  next to the app.
+- **CSpect** (e.g. installed from the itch.io tab) is launched through the
+  **host's** Mono — install Mono on your system as usual, see
+  [Mono](#mono-net-runtime--linuxmacos-only).
+- **[Launching MAME via Flatpak](#launching-mame-via-flatpak-linux)** works
+  from inside the sandbox too — the launch is delegated to the host.
 
 ---
 
@@ -342,7 +399,10 @@ that sandboxed build directly.
    flatpak run org.mamedev.MAME <system> <your parameters + options> -rompath <your rom path> -hard1 <your image>
    ```
 
-   No locally installed MAME binary is needed in this mode.
+   No locally installed MAME binary is needed in this mode. It also works when
+   ZX-Next-Unite itself is installed as a Flatpak
+   ([Option D](#option-d--flatpak-linux)) — the launch is delegated to the
+   host's `flatpak` through the Flatpak portal.
 
 > **Flatpak sandboxing.** The Flatpak MAME runs sandboxed, so it can only read
 > files in the directories it has been granted. Your **rom path** and the
@@ -374,6 +434,11 @@ CSpect is written for .NET, so on Linux/macOS you need Mono to run it:
 - **macOS:** install the Mono package from
   [mono-project.com](https://www.mono-project.com/download/stable/) (or
   `brew install mono`).
+
+> **Flatpak note:** when ZX-Next-Unite runs as a Flatpak
+> ([Option D](#option-d--flatpak-linux)), install Mono on the **host** exactly
+> as above — the app launches CSpect on the host through the Flatpak portal,
+> so no Mono is needed (or possible) inside the sandbox.
 
 See also the Spectrum Next Linux setup guide:
 [wiki.specnext.dev/Development_Tools:Linux_setup](https://wiki.specnext.dev/Development_Tools:Linux_setup).

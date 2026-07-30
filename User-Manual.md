@@ -133,6 +133,11 @@ In the full-screen item viewer:
 | Diagnostic log | `zx-next-unite.log`, next to the app (or `%TEMP%`) |
 | NextSync bookkeeping | `syncpoint.dat` and `syncignore.txt` in your sync root |
 
+> **Flatpak installs:** the same `hdfg.cfg`, `downloads/` and log files live
+> under `~/.var/app/io.github.jclauzel.ZXNextUnite/data/zx-next-unite/`
+> instead of next to the app (`/app` is read-only in the sandbox). pipx
+> installs use your platform's app-data folder the same way.
+
 ---
 
 **Next:** pick a tab from the table above, or start with the

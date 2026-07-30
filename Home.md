@@ -245,8 +245,11 @@ GetIt, ZXDB, zxArt or itch.io tabs:
 
 The easiest route is to download the package for your platform from the
 [Releases page](https://github.com/jclauzel/ZX-Next-Unite/releases) — the
-Windows `.exe`, the Linux x86_64 `.tar.gz` or the macOS (Apple Silicon) `.zip`
-(plus the `sync5` dot command if you want NextSync) — no Python required.
+Windows `.exe`, the Linux x86_64 `.tar.gz` or **Flatpak bundle** (installed
+with `flatpak install --user zx-next-unite-v9.x.x-linux-x86_64.flatpak`, run
+as `flatpak run io.github.jclauzel.ZXNextUnite`), or the macOS (Apple
+Silicon) `.zip` (plus the `sync5` dot command if you want NextSync) — no
+Python required.
 
 With Python 3.10+ and [pipx](https://pipx.pypa.io/), it is also one line on
 any platform — no repo checkout:
