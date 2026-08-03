@@ -153,6 +153,39 @@ This affects that run only; your saved settings are untouched.
 
 ---
 
+## Add `.sync5` to the NextZXOS main menu
+
+The Next-side twin of the trick above: NextZXOS's boot menu is
+user-extendable, so the two everyday `.sync5` invocations can live one
+keypress away instead of being typed. Add these two lines to
+**`/NEXTZXOS/enMenus.cfg`** on the Next's SD card:
+
+```
+R_emote Explorer:b .sync5 -l
+.S_ync5 -fast:b .sync5 -fast
+```
+
+![The two lines to add to /NEXTZXOS/enMenus.cfg](images/sync5-menu-cfg.png)
+
+The part before the `:` is the menu label, with `_` marking the letter that
+becomes the highlighted shortcut key; `b ` runs what follows as a command.
+
+- **Remote Explorer** starts `.sync5 -l` directly — the Next connects
+  straight into the app's [Remote Explorer](#remote-explorer) listen server.
+- **.Sync5 -fast** starts a classic PC → Next sync directly, with the
+  `-fast` faster-transfer switch. (`-fast` works in **both** modes — you can
+  add it to the Remote Explorer line too.)
+
+And this is what you get:
+
+![The NextZXOS menu with the two .sync5 entries](images/sync5-menu-result.png)
+
+On recent NextZXOS versions you don't even have to hand-edit the cfg: the
+**`/APP/MenuEdit`** application edits these menus with a friendly UI-based
+approach.
+
+---
+
 ## Sending files *from* the Next
 
 The Sync4 protocol added the reverse direction. On the Next:
