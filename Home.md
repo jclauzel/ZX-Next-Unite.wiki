@@ -176,15 +176,18 @@ filesystem** (reached over Wi-Fi) instead of a disk image:
 Then you can:
 
 - **Transfer** — select item(s) and use **`->:`** (upload PC → Next) or **`:<-`**
-  (download Next → PC), or just **drag & drop** between the panes (and from your
-  OS file manager onto the Next pane).
+  (download Next → PC), or just **drag & drop** between the panes — in from your
+  OS file manager onto either pane, and (9.5.29) back **out** of them onto your
+  desktop or a folder window. A drag out of the Next pane fetches over the wire,
+  so the drop can pause while it downloads.
 - **Navigate** — double-click folders, or use **Up** / **Refresh** on either pane.
 - **Manage** — **New Folder** and **Delete** (right-click menu or the buttons)
   create and remove folders/files on the Next.
 
-End the session any of three ways: click **⏹ Stop NextSync server**, toggle
-**🗂 Return to classic sync** off, or press **BREAK** (Caps Shift + Space) *on the
-Next itself* — the Next-side equivalent of Ctrl-C. BREAK always lets any
+End the session any of four ways: click **⏹ Stop NextSync server**, toggle
+**🗂 Return to classic sync** off, click **Disconnect** to send that one Next
+away while the server keeps listening, or press **BREAK** (Caps Shift + Space)
+*on the Next itself* — the Next-side equivalent of Ctrl-C. BREAK always lets any
 in-progress transfer finish first, so no file or directory is left half-written.
 This uses the same `.sync5` command and Wi-Fi connection as a normal sync —
 nothing else to install.

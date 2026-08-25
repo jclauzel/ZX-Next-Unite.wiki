@@ -118,7 +118,15 @@ you stop it.
 
 - **Transfer** — select items and use **`->:`** (PC → Next) or **`:<-`** (Next →
   PC), or drag and drop between the panes. You can drag straight in from your
-  operating system's file manager too.
+  operating system's file manager — and, since 9.5.29, straight **out** to it:
+  drag files or folders from either pane onto your desktop, a folder window or
+  any application that accepts files, and they land there.
+
+  Dragging *out of the Next pane* has to fetch the files over the wire first, so
+  the drop may pause while that finishes — on a slow link that pause is the
+  transfer happening, not a freeze. Let go and let it work. If a drop ever does
+  give up waiting, the download carries on in the background: drag the same
+  selection again and it completes instantly from what was already fetched.
 - **Navigate** — double-click folders; **Up** and **Refresh** on either pane.
 - **Manage** — **New Folder**, **Rename** and **Delete** work on the Next's card
   as well as your PC.
@@ -129,15 +137,24 @@ you stop it.
 
 ### Ending the session
 
-Any of three ways:
+Any of four ways:
 
 - Click **⏹ Stop NextSync server** in the app.
 - Switch back to the **🔄 Classic sync** sub-tab.
 - Press **BREAK** (Caps Shift + Space) **on the Next** — its equivalent of
   Ctrl-C.
+- Click **Disconnect** above the Next pane to send *that* Next away while the
+  server keeps listening. It leaves listen mode and closes down: ZX Next Remote
+  ends its application, a `.sync5` dot returns to BASIC. The same machine — or
+  a different one — can connect again straight away.
 
 BREAK always lets an in-progress transfer finish first, so you never end up with
 a half-written file or folder.
+
+**Disconnect is immediate.** Before 9.5.29 the Next could sit on `Closing..`
+for twenty seconds or so before coming back. That is fixed on the app side as
+well as in the bundled dot, so a Next still running an older `.sync5` closes at
+once too — no need to update the dot for this.
 
 ### Starting it automatically
 
