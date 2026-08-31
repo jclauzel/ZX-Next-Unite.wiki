@@ -31,6 +31,10 @@ Your Next needs a **dot command** in its `/dot` folder. The current one is
 **`.sync5`**, which speaks the faster, bidirectional Sync4 protocol. The older
 `.sync` still works for PC → Next only.
 
+The good news: this is the last piece of software you should ever have to copy
+to the card by hand. A `.sync5` of v5.9 or newer can [update itself over the
+wire](#keeping-sync5-and-zx-next-remote-up-to-date).
+
 The first time you run it, the Next asks for the IP address of the machine
 running the server — the app prints the addresses to pick from in its log
 window. Because the Next connects *in* to your PC, your **firewall must allow
@@ -203,6 +207,158 @@ approach.
 
 ---
 
+## Keeping .sync5 and ZX Next Remote up to date
+
+Since v9.7.0, the software *on* the Next can be updated over the same wire it
+talks through. A connected **`.sync5`** dot (v5.9 or newer) or **ZX Next
+Remote** (1.0.3 or newer — the companion `.nex` application from itch.io) can
+be swapped for a newer build over its live `-listen` session: no card pulling,
+no typing on the Next, and the old build always stays on the card as the way
+back.
+
+### When the offer appears
+
+The bar above the Next pane shows what connected — for example **`sync
+5.8.0`**. When that build is older than the one the app carries, a green
+**Update to x.y.z** link appears right beside it:
+
+```
+Next: 1.2 GB free   sync 5.8.0   Update to 5.9.0
+```
+
+The link acts on the Next currently shown in the pane. With **several
+machines** on the line, right-click a **session tab** instead — its menu
+carries the same offer for exactly the machine you clicked (**Update .sync5 on
+this Next (5.8.0 → 5.9.0)…**).
+
+For **ZX Next Remote** the offer works the same way, except the new build
+comes from your PC rather than from inside the app: the **Check for
+ZXNextRemote update on itch.io on startup** toggle in
+[Settings](Settings-tab#updates) fetches new builds into `downloads/itchio/`,
+and the newest one there is what the link offers to send. No installed build —
+no link, and the right-click menu tells you where to fetch one.
+
+### What a click does
+
+1. The new build is **staged** on the Next's SD card under a temporary name.
+2. The staged copy is **pulled back and byte-compared** against what was sent
+   — the swap only goes ahead if every byte survived the trip.
+3. The running build is renamed to end in **`.bak`** and the new one takes
+   its name.
+4. The session ends. A `.sync5` dot simply returns to BASIC — run **`.sync5
+   -listen`** again and you are on the new version. **ZX Next Remote**
+   instead saves its settings and soft-resets the Next into NextZXOS —
+   relaunch the `.nex` from there.
+
+You confirm before anything is sent, and the dialog asks where the running
+build lives on the card (`c:/dot` is the dot's convention; for ZX Next Remote
+it wants the full path of the `.nex`, which it remembers for next time).
+
+### The safety story
+
+- **The previous build is always kept** — as `sync5.bak` next to the dot, or
+  `<name>.nex.bak` next to the `.nex`. Renaming it back is the whole revert.
+- **A refusal before the swap changes nothing.** The running build is
+  untouched and the message says why.
+- **A failure mid-swap names its recovery** — at worst it is the one rename
+  (`sync5.bak` back to `sync5`) in the NextZXOS Browser.
+- **ZX Next Remote's OS protection** (on by default over `apps/`, `dot/`,
+  `sys/` and friends) refuses swaps inside those protected folders, naming
+  the folder. Keep the `.nex` outside them, or toggle protection off in its
+  Settings on the Next.
+- The update path is **deliberately not exposed over the
+  [HTTP bridge](#the-http-bridge)** — only the app and the `nextsync5.py`
+  console can drive it.
+
+### The honest gates
+
+The offer only appears when the far side can actually do it, and the
+right-click menu spells out which case you are in:
+
+- A **`.sync5` older than v5.9** or a **ZX Next Remote older than 1.0.3**
+  predates the self-update handshake. Those need **one hand copy** of a new
+  build — card reader, or a wire push plus a rename in the NextZXOS Browser —
+  after which they self-update forever. The menu entry says exactly that.
+- A far side that reports **no version at all** (a pre-5.8 dot, or an old ZX
+  Next Remote — the two cannot be told apart) gets a **Push new .sync5 to
+  this Next…** entry instead: the file is pushed and staged, but the swap
+  itself only completes if the far side turns out to be a v5.9+ dot.
+- A machine whose version simply **isn't known yet** shows a *"switch to this
+  Next first"* entry — switching to it asks.
+- A build that is **already current** gets no offer: there is nothing to do.
+
+### From the console
+
+The same feature is in the standalone `nextsync5.py` server, for people who
+prefer a terminal. Start it with `python nextsync5.py -listen`, run `.sync5
+-listen` on the Next, then:
+
+**Update a `.sync5` dot:**
+
+```
+listen> version
+listen> update nextsync/sync/server/dot/syncdev
+... update COMPLETE: sync 5.9.0 is on the card ...
+```
+
+`version` first is required — the `update` verb is gated on the cached ident.
+The default target directory is `c:/dot`; add `force` to push a same-or-older
+build.
+
+**Revert a `.sync5` dot** (the previous build is `c:/dot/sync5.bak`; run this
+from a live session of the *current* dot):
+
+```
+listen> rm c:/dot/sync5.old
+listen> release
+listen> ren c:/dot/sync5 c:/dot/sync5.old
+listen> ren c:/dot/sync5.bak c:/dot/sync5
+listen> quit
+```
+
+The `rm` clears the parking name — a `FAILED` there just means it did not
+exist. `release` frees the running dot's own file; after it only `ren`, `rm`
+and `quit` are legal. Then re-run `.sync5 -listen` on the Next. If the older
+binary is still on your PC, `update <old-file> c:/dot force` does the whole
+revert in one line instead.
+
+**Update a ZX Next Remote `.nex`** (the Next in File server mode):
+
+```
+listen> version
+listen> update zxnextremote-n2n.nex c:/mydir
+```
+
+The directory is **required** for ZX Next Remote — it names where the running
+`.nex` lives (`c:/dot` is the dot's default only). The staged build's version
+is read from a containing `zxnextremote-X.Y.Z` folder name — without one,
+plain `update` refuses and `force` pushes anyway. The update ends with the
+soft reset into NextZXOS; relaunch the `.nex` there.
+
+**Revert a ZX Next Remote `.nex`:**
+
+```
+listen> update <older .nex> c:/mydir force
+```
+
+or manually, from a live File-server session:
+
+```
+listen> rm c:/mydir/zxnextremote-n2n.nex.old
+listen> release
+listen> ren c:/mydir/zxnextremote-n2n.nex c:/mydir/zxnextremote-n2n.nex.old
+listen> ren c:/mydir/zxnextremote-n2n.nex.bak c:/mydir/zxnextremote-n2n.nex
+listen> forceexit
+```
+
+`release` is an immediate OK on ZX Next Remote — nothing is held; `forceexit`
+is the marked quit: settings saved, soft reset into NextZXOS. The
+OS-protection note applies here too: if the `.nex` lives under a protected
+root (`apps/`, `dot/`, `sys/`), the renames are refused by name — move it, or
+toggle Settings → OS protection on the Next.
+
+---
+
 ## Sending files *from* the Next
 
 The Sync4 protocol added the reverse direction. On the Next:
@@ -248,6 +404,12 @@ does not change it. Use **Set current folder as new sync root folder**.
 
 **Everything resends every time.** You are in *Always sync* mode, or
 `syncpoint.dat` was deleted.
+
+**No Update link, but I know my dot is old.** The link only appears for
+builds that can self-update — see [the honest
+gates](#the-honest-gates). A pre-5.9 dot (or pre-1.0.3 ZX Next Remote) needs
+one last hand copy; for ZX Next Remote there must also be a newer build in
+`downloads/itchio/` to offer.
 
 **Still stuck?** Try Jari Komppa's original command-line `nextsync.py` from the
 [nextsync v1.2

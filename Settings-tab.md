@@ -25,6 +25,14 @@ suggests `git pull` if you run from source). The result is written to the SD
 Card tab's log window. There are matching update-check toggles for **CSpect**
 and **MAME** further down.
 
+**Check for ZXNextRemote update on itch.io on startup** *(on by default)* —
+with an itch.io API key configured and **ZX Next Remote** installed from
+itch.io, checks its itch.io page for a newer build and offers to download it.
+Every fetched version keeps its own folder under `downloads/itchio/`, and the
+newest one there is also what the [NextSync
+tab](NextSync-tab#keeping-sync5-and-zx-next-remote-up-to-date) offers to send
+to your Next over the wire.
+
 ## Language
 
 **Application language** — the language of the app's buttons, labels,

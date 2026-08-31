@@ -20,6 +20,7 @@ finding software to put on your Next. The rest are support.
 |---|---|
 | Put files on an SD card image and launch an emulator | **[SD Card Utility tab](SD-Card-Utility-tab)** |
 | Send files to a real Spectrum Next over Wi-Fi | **[NextSync tab](NextSync-tab)** |
+| Update `.sync5` / ZX Next Remote on my Next, no card pulling | **[NextSync tab → Keeping .sync5 up to date](NextSync-tab#keeping-sync5-and-zx-next-remote-up-to-date)** |
 | Search several archives at once | **[Unite! tab](Unite-tab)** |
 | Browse software made for the Spectrum Next | **[GetIt tab](GetIt-tab)** |
 | Browse ZX Spectrum demos, music and artwork | **[zxArt tab](zxArt-tab)** |
