@@ -518,8 +518,10 @@ classic SDCC build. Press **BREAK** (Caps Shift + Space) on the Next to end a
 `-listen` session cleanly; it always waits for any in-progress transfer to finish
 first, so no file or directory is corrupted.
 
-A command-line server (`nextsync5.py`, under `nextsync/sync/server`) is also
-available and supports `-send` and Ctrl-C.
+A command-line server (`nextsync5.py`, at the repository root) is also
+available and supports `-send`, a full `-listen` console (including the
+remote self-update — see the [NextSync tab](NextSync-tab#keeping-sync5-and-zx-next-remote-up-to-date)
+page) and Ctrl-C.
 
 - Original NextSync source: <https://github.com/jarikomppa/specnext/tree/master/sync>
 - Original `.sync` v1.2 release: <https://github.com/Threetwosevensixseven/specnext/releases/tag/nextsync_v1.2>
