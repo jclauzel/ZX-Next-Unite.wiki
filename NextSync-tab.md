@@ -152,8 +152,33 @@ Any of four ways:
   ends its application, a `.sync5` dot returns to BASIC. The same machine — or
   a different one — can connect again straight away.
 
-BREAK always lets an in-progress transfer finish first, so you never end up with
-a half-written file or folder.
+**What BREAK interrupts changed in `.sync5` v5.9.3.** Between files it behaves
+as it always did: the current transfer finishes, *then* the session ends, so a
+batch never leaves a half-written file behind.
+
+*During* a single file being sent **to** the Next — PC → Next, so `->:`, a drag
+into the Next pane, or a Classic sync — v5.9.3 and newer also answer BREAK, and
+there it does stop the transfer, leaving that one file short on the card. That
+is deliberate, and it is the point: on older dots BREAK was only sampled
+*between* commands, so a Next stuck inside one long transfer ignored the key
+completely and had to be power-cycled. The abort is reported back to the PC like
+any other failed put, so the app stops waiting instead of hanging on a transfer
+that will never finish.
+
+Whether the *session* also ends depends on how long you hold the keys. The dot
+re-checks BREAK the moment the transfer gives up — a few tens of milliseconds
+later — so a press held long enough to be noticed mid-file usually ends the
+session too: the Next prints `Break - stopping`, `Listen ended`, `Closing..`,
+and a `.sync5` dot returns to BASIC. That is not a failure; the app's server is
+still listening, so re-run `.sync5 -listen` and it reconnects straight away.
+
+Files coming **from** the Next (`:<-`, or dragging out of the Next pane) are
+unchanged: the Next is the sender there and does not sample the key mid-item, so
+BREAK is only seen once that file or folder finishes.
+
+So: BREAK between files is always safe; BREAK during a file being sent *to* the
+Next costs you that file, and usually the session with it; BREAK during a file
+coming *from* the Next waits for that file to finish.
 
 **Disconnect is immediate.** Before 9.5.29 the Next could sit on `Closing..`
 for twenty seconds or so before coming back. That is fixed on the app side as
@@ -458,6 +483,68 @@ Next. The PC end only listens.
 the Next).
 
 **`Timer` messages in the console.** Harmless; ignore them.
+
+**The Next froze mid-transfer — frozen animation, BREAK ignored, and only a
+reboot got it back.** Fixed in `.sync5` **v5.9.3** (shipped with 9.7.13); if you
+are on an older dot, [update it](#keeping-sync5-and-zx-next-remote-up-to-date)
+or copy the new one across by hand.
+
+The dot had one wait that could never end: when it drained its serial port it
+restarted the countdown on *every* byte that arrived, so as long as the ESP kept
+talking it never came back out. Nothing was broken on the card — the machine was
+busy, not crashed — but it stopped polling, stopped animating and could not see
+BREAK. It now still drains until the line is quiet, but gives up after a fixed
+ceiling.
+
+Two changes make the same situation visible rather than mysterious if it ever
+recurs. The **animation ticks on every round**, including failed ones, so a
+frozen sprite means genuinely stopped rather than "quietly retrying". And
+**BREAK works inside a transfer sent to the Next** (see [Ending the
+session](#ending-the-session)), so you can stop a struggling upload without a
+power cycle; downloads *from* the Next still only answer BREAK between items.
+
+**A Remote Explorer transfer stalled and Cancel would not take.** Also 9.7.13.
+Cancel waits for the file in flight on purpose — a half-written file on the card
+is worse than a slow cancel — but it used to wait on a Next that had stopped
+answering, which meant forever.
+
+It now stops waiting after about a minute with nothing finishing, and says so.
+Read that message carefully: it means the app stopped *waiting*, not that the
+transfer was killed. The limit counts **files, not bytes**, so a single large
+file that takes longer than a minute will reach it while transferring perfectly
+— and nothing is aborted either way. If the Next is still answering, the file
+carries on in the background and normally lands whole; refresh the Next pane to
+check. A Next that really has died is caught separately, by the server noticing
+45 seconds of silence.
+
+*Classic sync is unchanged*: its **Stop** button only takes effect when the Next
+asks for the next file, so a Next that stops answering mid-file still leaves it
+waiting. Stop the server and restart the sync instead.
+
+**The console mentions retries or restarts.** These lines are new in 9.7.13 and
+appear only when a transfer is not going cleanly:
+
+```
+Next asked to retry packet 12 (2 so far)
+Next restarted the transfer at packet 41 (3 of the 6 it allows before giving up)
+put finished with 3 retry/retries and 3 restart(s) over 96 packet(s) - the link is corrupting data, not losing it
+```
+
+A **retry** means a packet failed its checksum; a **restart** means the two ends
+disagreed about the packet *number*. A healthy transfer prints none of these, so
+seeing any at all is worth noting.
+
+The counts are per file and cumulative — they are the app's tally, not the dot's.
+The dot gives up after six failures **in a row**, and any packet that arrives
+cleanly resets its count to zero, so a file that restarted six times with good
+packets in between is nowhere near giving up. Read the numbers as "how rough was
+this transfer", not as a countdown. (Retries are also throttled in the console
+after the third, then every tenth, so a very noisy link does not bury everything
+else; the summary line still reports the true total.)
+
+The usual cause is the link itself: try **Slow transfer** (or `-slow` on the
+Next), especially over an ESP at a raised baud rate. The lines also go to the
+app's rotating log, so they survive the reboot a wedged Next needs.
 
 **It syncs the wrong folder.** Check the sync root box — browsing the explorer
 does not change it. Use **Set current folder as new sync root folder**.
