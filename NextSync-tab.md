@@ -238,11 +238,49 @@ ZXNextRemote update on itch.io on startup** toggle in
 and the newest one there is what the link offers to send. No installed build —
 no link, and the right-click menu tells you where to fetch one.
 
+Since 9.7.11 there is a **second door** into exactly the same update: the
+**🔁 Send via NextSync** button on the ZX Next Remote item in the
+[itch.io tab](itch-io-tab#sending-zx-next-remote-to-your-next). Press it while a
+Next running ZX Next Remote is on the line and you get this update, not a file
+copy.
+
+### Choosing which build to send
+
+*ZX Next Remote only, since 9.7.11.*
+
+Both doors — the session tab's **Update ZX Next Remote on this Next…** and the
+itch.io tab's send — now open the same **build picker** listing every version
+installed on your PC, newest selected:
+
+```
+zxnextremote-1.1.4   (httpbridge + n2n)     <- selected
+zxnextremote-1.1.2   (httpbridge + n2n)
+zxnextremote-0.9.59  (httpbridge + n2n)
+```
+
+That makes a **downgrade** a first-class move: if a new build misbehaves, roll
+it back over the wire the same way you pushed it. Picking a version older than —
+or the same as — the one running asks for confirmation first, so neither
+happens by accident. With a single build installed nothing is asked.
+
+Only packages holding **both** transports are offered, because both `.nex` on
+the card are kept on the same version (see below). The `.sync5` dot has no
+picker: the app carries exactly one dot build.
+
 ### What a click does
 
+0. **ZX Next Remote only:** the package's **other transport `.nex` goes
+   first**, into the same folder — both builds on the card are kept on the
+   same version — followed by every file and folder its `deploypak.txt` lists
+   (menu screens, sprite banks, the manual). Each is checked against a CRC-32
+   the Next computes over what actually arrived, and re-sent up to three times
+   if it doesn't match. All of this lands **before** anything is staged,
+   because the swap in step 4 ends the session and nothing could follow it.
 1. The new build is **staged** on the Next's SD card under a temporary name.
-2. The staged copy is **pulled back and byte-compared** against what was sent
-   — the swap only goes ahead if every byte survived the trip.
+2. The staged copy is **verified** — the Next is asked for the CRC-32 of what
+   it wrote and it is compared with what was sent (on builds predating that
+   op the file is pulled back and byte-compared instead). The swap only goes
+   ahead if the copy is intact.
 3. The running build is renamed to end in **`.bak`** and the new one takes
    its name.
 4. The session ends. A `.sync5` dot simply returns to BASIC — run **`.sync5
@@ -257,9 +295,22 @@ it wants the full path of the `.nex`, which it remembers for next time).
 ### The safety story
 
 - **The previous build is always kept** — as `sync5.bak` next to the dot, or
-  `<name>.nex.bak` next to the `.nex`. Renaming it back is the whole revert.
-- **A refusal before the swap changes nothing.** The running build is
-  untouched and the message says why.
+  `<name>.nex.bak` next to the `.nex`. For a **`.sync5` dot**, renaming it back
+  is the whole revert.
+
+  For **ZX Next Remote** the `.bak` covers **only the `.nex` that was
+  swapped**. The sibling transport's `.nex` and every `deploypak.txt` file are
+  written **in place, with no backup** (the confirmation dialog says so before
+  anything moves), so a bare rename would leave the older build running against
+  newer menus and sprite banks. To go back properly, **send the older build
+  again** — the picker offers it, and it brings that package's own companions
+  with it.
+- **A refusal before the swap leaves the running build untouched**, and the
+  message says why. For **ZX Next Remote** that is not quite "nothing changed":
+  the companions above land *before* the build is staged, so a refusal that
+  comes after some of them have gone leaves the previous build running against
+  new data files. The verdict names how many were replaced — re-running the
+  update sends them all again and puts the card back in step.
 - **A failure mid-swap names its recovery** — at worst it is the one rename
   (`sync5.bak` back to `sync5`) in the NextZXOS Browser.
 - **ZX Next Remote's OS protection** (on by default over `apps/`, `dot/`,
@@ -285,7 +336,16 @@ right-click menu spells out which case you are in:
   itself only completes if the far side turns out to be a v5.9+ dot.
 - A machine whose version simply **isn't known yet** shows a *"switch to this
   Next first"* entry — switching to it asks.
-- A build that is **already current** gets no offer: there is nothing to do.
+- For the **`.sync5` dot**, a build that is already current gets no offer:
+  the app carries one dot and there is nothing to choose.
+- For **ZX Next Remote** the entry now appears whenever the connected version
+  can be read and a build is installed here — *including* when it is the same
+  or newer than yours. That is deliberate: with a picker there is something to
+  choose, and re-flashing the running version to repair a bad copy, or dropping
+  back to an older one, are both things you might genuinely want. The green
+  **Update to x.y.z** link in the top bar is unaffected — it still appears only
+  for a genuinely newer build, so it can never advertise a downgrade as an
+  upgrade.
 
 ### From the console
 
