@@ -471,6 +471,17 @@ needs the optional `flask` package.
 > internet. The **Require bearer token** option in Settings adds a basic gate
 > against casual access on a shared LAN.
 
+## The MCP server
+
+Since 9.7.57 an **AI agent** (Claude Code, Claude Desktop, any MCP client) can
+run this tab for you through the app's [MCP server](MCP-server): start the
+listener, list the seated Nexts, browse, upload and download, and —
+`next_deploy` — push a build, have the Next verify it by CRC-32 and run it
+through the `autoexec.bas` loop, the whole
+[push-to-hardware](https://github.com/jclauzel/ZX-Next-Unite/blob/main/extra/README.md#push-to-hardware-from-vs-code-send-tonextps1--autoexec)
+cycle in one call. The agent's traffic rides the same silent commands the HTTP
+bridge uses, so the Remote Explorer pane never flickers while it works.
+
 ## Troubleshooting
 
 **Nothing happens after I start the server.** Expected — run `.sync5` on the

@@ -121,6 +121,17 @@ Unite!.
 > untrusted link, tunnel it through a VPN or SSH port-forward. Details:
 > [HTTP bridge → Security](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/server/HTTP_BRIDGE.md#security--treat-it-as-a-lan-only-file-server).
 
+### MCP server (AI agents) — 9.7.57
+
+| Setting | What it does |
+|---|---|
+| **Enable MCP server** | Starts a [Model Context Protocol](https://modelcontextprotocol.io) server on **this PC only** (127.0.0.1) so an AI agent — Claude Code, Claude Desktop, any MCP client — can drive the app: load or download a disk image, put files into it, start MAME or CSpect on it, start the RS232 ESP emulation, start the NextSync listener, list the Nexts seated on it, push a build to one and run it, read the consoles. Off by default; starts with the app while on. Every tool is the same operation a button performs. |
+| **Port** | The server's port — **2050** by default (2048 is NextSync's, 2222 the RS232 ESP emulation's). A running server is restarted on the new port a moment after you stop typing. |
+| **Require bearer token** | Every request must carry `Authorization: Bearer <token>` (or the `ZXNEXTUNITE-MCP-TOKEN` header); others get HTTP 401. Ticking it mints a random 64-character token (editable, **Generate** for a new one). |
+| **Connect Claude Code with: …** | The one-line setup for the current port and token, selectable — and a **Copy to clipboard** button beside it, so nothing is retyped. |
+
+📖 **Setup, every tool and the two deployment workflows: [MCP server](MCP-server).**
+
 ## Emulators
 
 | Setting | What it does |
@@ -131,6 +142,8 @@ Unite!.
 | **Launch Mame with Flatpak** *(Linux)* | Run MAME through Flatpak instead of a native binary |
 | **Flatpak rom path** | Where the Flatpak sandbox should look for ROMs |
 | **CSpect default launch parameters** | Extra command-line options for CSpect |
+| **Start CSpect with its MCP server** *(9.7.57)* | CSpect 4.2.0 and later has an MCP server of its own (`-mcp[=port]` on its command line). Ticked, every CSpect launch adds `-mcp=<port>`, so an AI agent can drive the running emulator through CSpect's server while driving the app through the [MCP server](MCP-server) above — two servers, two ports, at the same time. A `-mcp` typed into the launch parameters is replaced while this is on. |
+| **Port** | The port CSpect's MCP server is asked for — **2051** by default (next to the app's 2050). |
 | **Check for CSpect updates at startup** | As above |
 | **Disable 'No emulators detected' message at startup** | Silences the startup notice if you don't use emulators |
 

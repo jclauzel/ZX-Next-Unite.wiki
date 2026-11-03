@@ -10,6 +10,7 @@
 **Tools**
 - [SD Card Utility](SD-Card-Utility-tab)
 - [NextSync](NextSync-tab)
+- [MCP server (AI agents)](MCP-server)
 
 **Online libraries**
 - [Unite!](Unite-tab)
