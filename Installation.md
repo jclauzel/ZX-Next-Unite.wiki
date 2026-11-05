@@ -271,6 +271,12 @@ normally included in the CSpect download.
 For sound/music playback on Windows you also need
 [OpenAL](#openal-sound-windows).
 
+To give the Next inside CSpect **network access** (`.sync5`, ZX Next Remote)
+without a USB ESP module, tick *RS232 ESP Emulation (CSpect)* in Settings —
+the app installs its **UARTRS232** plugin for you, and offers it right after an
+itch.io CSpect install. See
+[the UARTRS232 plugin](CSpect-UARTRS232-plugin) *(9.7.58)*.
+
 On **Linux/macOS** you additionally need [Mono](#mono-net-runtime--linuxmacos-only).
 
 ### hdfmonkey

@@ -4,8 +4,9 @@
 > [Model Context Protocol](https://modelcontextprotocol.io) server on this PC.
 > An AI agent — **Claude Code**, **Claude Desktop**, Cursor, any MCP client —
 > then gets **tools** for what the app does and can chain them into a workflow:
-> *build the game, put it on the card, boot MAME on it*, or *push the build to
-> the Next on the desk, verify it, run it*.
+> *build the game, put it on the card, boot MAME on it*, *push the build to
+> the Next on the desk, verify it, run it*, or — **since 9.7.58** — *find the
+> latest Spectrum Next games and put them on the card or on the Next*.
 
 Every tool is the same operation a button performs, through the same code, so
 an agent can do what you can and nothing more. The server is **off by
@@ -17,7 +18,7 @@ can require a bearer token. Nothing extra to install: it is part of the app.
 - [Enabling it](#enabling-it)
 - [Connecting a client](#connecting-a-client)
 - [Getting started: your first session](#getting-started-your-first-session)
-- [Two workflows](#two-workflows)
+- [Workflows](#two-workflows) — deploy to a Next, deploy to an emulator, find software
 - [Every tool](#every-tool)
 - [CSpect's own MCP server](#cspects-own-mcp-server)
 - [Options and files](#options-and-files)
@@ -123,7 +124,7 @@ the port in the command differs from the one in Settings — re-copy the command
 ### 3. Open a fresh Claude Code session in this folder
 
 Claude Code discovers a server's tools when a session **starts** (in a session
-that is already open, `/mcp` reconnects). The 46 tools appear as
+that is already open, `/mcp` reconnects). The 54 tools appear as
 `mcp__zx-next-unite__<name>`, and Claude picks them from plain requests — you
 never type a tool name unless you want to.
 
@@ -138,6 +139,10 @@ never type a tool name unless you want to.
 | *Start the NextSync listener with sync root C:\temp\sync and tell me when a Next connects* | `nextsync_listener_start`, then `next_sessions` |
 | *Deploy C:\projects\mygame\mygame.nex to the Next and run it* | `next_deploy` — upload, CRC-32 verify on the Next, leave listen mode; with `autoexec.bas` on the card the Next runs it |
 | *Show the last 20 lines of the NextSync console* | `app_log_tail console=nextsync lines=20` |
+| *What are the latest ZX Spectrum Next games?* | `catalog_latest source=getit category=game` |
+| *Search every catalogue for "knight"* | `catalog_search query=knight` — the Unite! global search |
+| *Put the three newest Next games on the card, in /games* | `catalog_latest`, then `catalog_send_to_image` for each |
+| *Send the newest Next game to the Next that is connected* | `catalog_latest`, then `catalog_send_to_next` (CRC-verified) |
 | *Stop the emulator you started* | `emulator_processes`, `emulator_stop` |
 
 To name a tool directly: *call the app_status tool of zx-next-unite*.
@@ -184,9 +189,30 @@ put into the image, MAME boots the card and NextZXOS is typed the `.nexload`
 command. For CSpect: `emulator_start emulator=CSpect file=build/game.nex`.
 `emulator_processes` / `emulator_stop` end the run afterwards.
 
+**An emulated Next can be a seated Next too.** With **RS232 ESP Emulation**
+ticked in Settings — the *(Mame)* box, or since 9.7.58 the *(CSpect)* box, which
+installs the [UARTRS232 plugin](CSpect-UARTRS232-plugin) — the Next inside the
+emulator has network: run `.sync5 -L` in it and it dials
+`nextsync_listener_start`'s listener like a real one, so every `next_*` tool and
+`catalog_send_to_next` work against the emulator. `esp_emulation_status` shows
+the emulation, how many emulators share it and both Settings toggles.
+
+### Find software and put it on a Next *(9.7.58)*
+
+1. `catalog_latest source=getit category=game limit=10` — the newest games
+   written for the Next (or `catalog_search query=…` for the Unite! global
+   search across GetIt, ZXDB, zxArt and your itch.io library);
+2. `catalog_send_to_image source=getit id=… image_dir=/games` — download,
+   unpack, put the game's folder on the loaded card; **or**
+   `catalog_send_to_next source=getit id=…` — the same to the Next seated on
+   the listener, verified by the Next's own CRC-32.
+
+In plain words: *"put the three newest Next games on the card"*, or *"send
+the newest Next game to the Next that is connected"*.
+
 ## Every tool
 
-46 tools, six families. A `?` marks an optional argument; every `next_*` tool
+54 tools, seven families. A `?` marks an optional argument; every `next_*` tool
 also takes `session` (a sid from `next_sessions`) to target one seated Next —
 without it, the active one answers. A refused operation (no image loaded, no
 Next seated, hdfmonkey said no, the bytes on the Next differ) comes back as an
@@ -225,13 +251,39 @@ something else.
 | `emulator_processes` | — | The emulators started from ZX Next Unite that are still running (pid, emulator, the image they hold). |
 | `emulator_stop` | `pid` | Stop an emulator started from ZX Next Unite (its whole process tree), by pid from emulator_processes. |
 
-### RS232 ESP emulation (MAME)
+### RS232 ESP emulation (MAME and CSpect)
 
 | Tool | Arguments | What it does |
 |---|---|---|
-| `esp_emulation_status` | — | The RS232 ESP emulation for MAME (the Wi-Fi module an emulated Next talks to): running, port, sessions, the address it reports, how many MAMEs share it, and the Settings toggle. |
-| `esp_emulation_start` | `port`?, `verbose`? | Start the RS232 ESP emulation (and turn its Settings toggle on so MAME launches wire to it), optionally on another port. A worker already held by a running MAME keeps its port; the answer says which port is live. |
+| `esp_emulation_status` | — | The RS232 ESP emulation for MAME (the Wi-Fi module an emulated Next talks to): running, port, sessions, the address it reports, how many emulators share it (`mame_users`: MAMEs and, since 9.7.58, CSpects through the [UARTRS232 plugin](CSpect-UARTRS232-plugin)), and the two Settings toggles (`enabled_in_settings` for MAME, `cspect_enabled_in_settings` for CSpect). |
+| `esp_emulation_start` | `port`?, `verbose`? | Start the RS232 ESP emulation (and turn its *(Mame)* Settings toggle on so MAME launches wire to it), optionally on another port. A CSpect launched with **RS232 ESP Emulation (CSpect)** ticked starts or joins the same emulation by itself. A worker already held by a running MAME keeps its port; the answer says which port is live. |
 | `esp_emulation_stop` | `force`? (default `False`) | Stop the RS232 ESP emulation. Refused while a MAME started from the app still uses it, unless force=true (that MAME loses its Wi-Fi). |
+
+### Online catalogues *(9.7.58)*
+
+The app's catalogue tabs as tools. A search here **is** the tab's own Search /
+Latest / Random button, so the agent gets the list you would see — and you see
+its search arrive in the tabs. `source` is `unite` (the default: the Unite!
+global search, every catalogue at once), `getit` (software written for the
+Next), `zxdb`, `zxart` or `itchio` (your own itch.io library). Every entry
+carries the `source` and `id` the other tools take.
+
+| Tool | Arguments | What it does |
+|---|---|---|
+| `catalog_sources` | — | Which catalogues can be reached right now and what each allows: search, latest, random, download. |
+| `catalog_search` | `query`, `source`?, `limit`? (default 20), `category`? | Search by title (3 characters or more), as the tab's Search does. itch.io searches *your library*, not the whole site. |
+| `catalog_latest` | `source`?, `limit`?, `category`? | The tab's Latest. ZXDB and zxArt are newest-first by their servers; GetIt returns its own listing order and its entries carry no date (`catalog_detail` has it). itch.io has no Latest. |
+| `catalog_random` | `source`?, `limit`?, `category`? | The tab's Random. itch.io has none. |
+| `catalog_detail` | `source`, `id` | Description, author, date, version, size and the file(s) the entry offers; for itch.io, the uploads your account can download. |
+| `catalog_download` | `source`, `id`, `dest_dir`?, `unzip`? (default `True`) | Download the entry's file(s) to this PC, into a folder named after it (by default under the app's downloads folder). GetIt always downloads; itch.io entries you own download through the itch.io API; **ZXDB and zxArt are refused** — the app does not offer their downloads. |
+| `catalog_send_to_image` | `source`, `id`, `image_dir`? (default `/games`), `unzip`? | `catalog_download` then `image_put`: the entry's folder lands on the loaded card. Refused while an emulator started from the app holds the image. |
+| `catalog_send_to_next` | `source`, `id`, `remote_dir`? (default `/games`), `verify`? (default `True`), `unzip`?, `session`? | `catalog_download` then `next_put`: the entry's folder is uploaded to a seated Next, every file verified by the CRC-32 the Next computes. Checks that a Next is seated before downloading. |
+
+`category` keeps entries whose category, genre or kind contains the text
+(`game`, `demo`, `platform`…). `unzip` unpacks a downloaded `.zip` into the
+entry's folder — GetIt serves most games zipped and a Next cannot run a zip;
+`unzip=false` keeps the archive, as the tab's own Send does. Only download
+what you have the right to use.
 
 ### NextSync servers
 
@@ -290,7 +342,8 @@ is on; with it off, a typed one is yours and stays.
 
 | Where | What |
 |---|---|
-| `hdfg.cfg` | `mcp_server` (true/false), `mcp_port`, `mcp_token_enabled`, `mcp_token`; `cspect_mcp`, `cspect_mcp_port`. |
+| `hdfg.cfg` | `mcp_server` (true/false), `mcp_port`, `mcp_token_enabled`, `mcp_token`; `cspect_mcp`, `cspect_mcp_port`. Read by the tools: `mame_rs232_esp`, `cspect_rs232_esp` *(9.7.58)*, `mame_rs232_esp_port`, the itch.io API key. |
+| Downloads | `catalog_download` puts GetIt entries under `downloads/<title>/` in the app's data folder (or under `dest_dir`), itch.io entries under `downloads/itchio/` — the folders the app's own buttons use. |
 | Shim | `zx-next-unite-mcp [--url …] [--port N] [--token T] [--timeout S]`, or `ZX_NEXT_UNITE_MCP_URL` / `ZX_NEXT_UNITE_MCP_PORT` / `ZX_NEXT_UNITE_MCP_TOKEN`; `zx-next-unite --mcp-stdio` is the same shim from the app's launcher. |
 | Help tab | The **MCP server (AI agents)** section of the built-in Help repeats the setup in the UI's language. |
 | Source | `zxnu_mcp.py` (dispatcher, transport, shim, tools — stdlib only), `zxnu_mcp_ops.py` (the app side), [docs/MCP_SERVER.md](https://github.com/jclauzel/ZX-Next-Unite/blob/main/docs/MCP_SERVER.md), `tests/test_mcp_server.py`. |
@@ -318,4 +371,9 @@ is on; with it off, a typed one is yours and stays.
 | `next_*` tools say *no Next is seated* | The listener is up but no Next has dialed in: run `.sync5 -L` (or ZX Next Remote's Listener) on the Next, pointed at this PC. |
 | `image_*` tools say *no disk image is loaded* | `image_load` (or `image_download_nextzxos`) first. |
 | `image_put` is refused | An emulator started from the app holds the image — `emulator_stop` it, or wait for it to exit. |
+| `catalog_*` says *itchio: not connected* | Enter your itch.io API key in the [itch.io tab](itch-io-tab) (the tab needs the optional `itch-dl` package). `catalog_sources` says what each catalogue allows right now. |
+| `catalog_download` says *the app does not offer downloads from ZXDB / zxArt* | Those catalogues can be searched, not downloaded — as in the app. `catalog_detail` gives the entry's page. GetIt and the itch.io items you own do download. |
+| A `catalog_search` says it *did not finish* | The catalogue did not answer in time, or a search started in the app at the same moment replaced the agent's. Retry. A source missing from the result's `by_source` simply did not answer. |
+| The game landed on the card as a `.zip` | `unzip=false` was passed, or the archive could not be unpacked (the result's `notes` say why). By default a downloaded zip is unpacked into the entry's folder. |
+| `catalog_send_to_next` says *no Next is seated* | Same as for `next_*`: start the listener and run `.sync5 -L` on the Next (real or emulated) first. Nothing is downloaded until a Next is there. |
 | A tool waits and then says *the app's window did not answer* | A modal dialog is open in the app (a confirm, a file picker); close it and retry. |

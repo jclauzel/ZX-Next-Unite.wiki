@@ -92,6 +92,7 @@ is for, a quick start, then a reference for every control.
 | **TOOL: SD Card Utility** | [SD Card Utility tab](SD-Card-Utility-tab) — mount an image, move files, launch an emulator |
 | **TOOL: NextSync** | [NextSync tab](NextSync-tab) — sync to real hardware, and the Remote Explorer |
 | **MCP server** *(Settings)* | [MCP server](MCP-server) — let an AI agent such as Claude Code drive the app: images, emulators, the listener, the Nexts |
+| **Network in CSpect** *(Settings)* | [The UARTRS232 plugin](CSpect-UARTRS232-plugin) — a working ESP (Wi-Fi module) for the Next inside CSpect, with no hardware: install, configure, troubleshoot |
 | **🌍 Unite!** | [Unite! tab](Unite-tab) — one search across all the archives |
 | **🌍 GetIt** | [GetIt tab](GetIt-tab) — software written for the Spectrum Next |
 | **🌍 ZXArt.ee** | [zxArt tab](zxArt-tab) — demos, music and pixel art |
@@ -116,6 +117,12 @@ and upload/download content using a built-in file explorer. Once your content is
 on the image, launch **CSpect** or **MAME** directly from the app. Key settings
 such as screen size are adjustable in the UI, so you never need to remember
 emulator command-line options.
+
+The emulated Next can be **on your network** too: tick *RS232 ESP Emulation* in
+Settings — one box for MAME, one for CSpect — and `.sync5`, ZX Next Remote and the
+NextZXOS WiFi tools work inside the emulator with no ESP module. For CSpect the
+app installs its own small plugin for you: see
+[the UARTRS232 plugin](CSpect-UARTRS232-plugin) *(9.7.58)*.
 
 📖 **Full walkthrough of every control: [SD Card Utility
 tab](SD-Card-Utility-tab).**

@@ -154,6 +154,13 @@ CSpect is .NET-based, so Linux and macOS also need **Mono** — see
 [Installation → Mono](Installation#mono-net-runtime--linuxmacos-only). On
 Windows, sound needs **OpenAL**.
 
+**Network for the emulated Next** *(9.7.58)* — tick **RS232 ESP Emulation
+(CSpect)** in [Settings](Settings-tab#emulators) and every CSpect launched from
+here has a working ESP (Wi-Fi module): `.sync5` and ZX Next Remote reach your
+network with no hardware, at any speed. The app installs the small plugin that
+does it; the log window says what each launch got. See
+[the UARTRS232 plugin](CSpect-UARTRS232-plugin).
+
 ### MAME
 
 The MAME group shows **⬇ Install MAME** instead of a launch button when MAME

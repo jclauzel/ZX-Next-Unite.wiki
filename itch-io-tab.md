@@ -64,6 +64,14 @@ much it found: *"Connected as <name> — 4 collection(s), 27 purchased."*
 **Send to SD card and Send via NextSync need a local copy first.** If you click
 one before installing, the status line tells you so — install, then send.
 
+**After installing CSpect** *(9.7.58)* — once a CSpect install or update has
+finished, the app asks whether to install its **UARTRS232** plugin into that
+CSpect and, if the option is still off, whether to tick **RS232 ESP Emulation
+(CSpect)** in Settings. Together they give the emulated Next network access
+with no hardware. *Not now* installs nothing, and you can change your mind in
+Settings at any time. See
+[the UARTRS232 plugin](CSpect-UARTRS232-plugin#when-you-install-or-update-cspect-from-the-itchio-tab).
+
 ## Sending ZX Next Remote to your Next
 
 *Since 9.7.11.*
