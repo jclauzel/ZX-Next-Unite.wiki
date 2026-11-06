@@ -91,7 +91,7 @@ is for, a quick start, then a reference for every control.
 |---|---|
 | **TOOL: SD Card Utility** | [SD Card Utility tab](SD-Card-Utility-tab) — mount an image, move files, launch an emulator |
 | **TOOL: NextSync** | [NextSync tab](NextSync-tab) — sync to real hardware, and the Remote Explorer |
-| **MCP server** *(Settings)* | [MCP server](MCP-server) — let an AI agent such as Claude Code drive the app: images, emulators, the listener, the Nexts |
+| **MCP server** *(Settings)* | [MCP server](MCP-server) — let an AI agent such as Claude Code drive the app: images, emulators, the listener, the Nexts, the online catalogues |
 | **Network in CSpect** *(Settings)* | [The UARTRS232 plugin](CSpect-UARTRS232-plugin) — a working ESP (Wi-Fi module) for the Next inside CSpect, with no hardware: install, configure, troubleshoot |
 | **🌍 Unite!** | [Unite! tab](Unite-tab) — one search across all the archives |
 | **🌍 GetIt** | [GetIt tab](GetIt-tab) — software written for the Spectrum Next |
@@ -217,14 +217,18 @@ Since 9.7.57, **Settings → Enable MCP server** starts a
 image, put files into it, start MAME or CSpect on it, start the RS232 ESP
 emulation, start the NextSync listener, list the Nexts seated on it, push a
 build to one and **run it** (`next_deploy`: upload, CRC-32 verify on the Next,
-then the `autoexec.bas` loop runs it), read the consoles. Every tool is the same
+then the `autoexec.bas` loop runs it), read the consoles. Since 9.7.58 it can
+also search the online catalogues the tabs show — GetIt, ZXDB, zxArt, your
+itch.io library, or all of them at once as Unite! does — and put a GetIt or
+itch.io entry on the loaded card or on a seated Next (`catalog_send_to_image`,
+`catalog_send_to_next`). Every tool is the same
 operation a button performs, so an agent can do what you can and nothing more.
 One command connects Claude Code (shown under the toggle, with a *Copy to
 clipboard* button); stdio-only clients run `zx-next-unite --mcp-stdio`.
 CSpect 4.2.0+ has an MCP server of its own: **Start CSpect with its MCP server**
 launches it with `-mcp=<port>`, so an agent drives both at once.
 
-📖 **Setup, all 46 tools and the two deployment workflows: [MCP server](MCP-server).**
+📖 **Setup, all 54 tools and the workflows (deploy to a Next, deploy to an emulator, find software and send it): [MCP server](MCP-server).**
 
 ## Online libraries: GetIt, ZXDB, zxArt
 

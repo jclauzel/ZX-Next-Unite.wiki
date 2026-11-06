@@ -136,6 +136,12 @@ you stop it.
   as well as your PC.
 - **Right-click** for more: **Get size**, **Remote Zip** / **Remote Unzip file**,
   and the usual Copy / Cut / Paste / Rename / Delete / Refresh.
+- **Copy between two Nexts** *(9.7.61)* — with several Nexts connected, **Copy**
+  on one, switch the pane to the other (its session tab, or the machine list)
+  and **Paste**: the files are fetched from the first machine to your PC and
+  uploaded into the folder shown on the second, since no Next can read
+  another's card. Both machines must stay connected until it ends. A **Cut**
+  is pasted while its own machine is the one shown.
 - **+ Drive** — the Next cannot reliably report which drives exist, so if you
   have storage the app hasn't found, add its drive letter here by hand.
 
