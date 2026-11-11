@@ -33,8 +33,10 @@ hdfmonkey](Installation#hdfmonkey).
 
 1. **Get an image.** Click **Download NextZXOS Image** to fetch a ready-to-use
    NextZXOS card from zxnext.uk — it downloads, saves, and loads itself
-   automatically. If you already have one, click **Select Disk Image** and
-   browse to it instead.
+   automatically — or **Create NextZXOS Image** to build a fresh 2, 4 or 8 GB
+   card from the latest System/Next distribution (9.7.65; needs hdfmonkey).
+   If you already have one, click **Select Disk Image** and browse to it
+   instead.
 2. **Wait for the right pane to fill.** That is the inside of your image. The
    gauge underneath shows how full it is.
 3. **Find your files** in the left pane, which is your PC.
@@ -75,6 +77,7 @@ to give either side more room.
 | **SD card image path** | Type a path directly, or click the arrow for a dropdown of images you've loaded before. Press Enter to load. |
 | **Select Disk Image** | Opens a file browser to pick an `.img` / `.hdf` file. |
 | **Download NextZXOS Image** | Downloads a ready-made NextZXOS card image from zxnext.uk, saves it, and loads it. The easiest way to get started. |
+| **Create NextZXOS Image** *(9.7.65)* | Builds a new SD card image — you pick 2, 4 or 8 GB and where to save it — holding the latest System/Next distribution from specnext.com, then loads it. The image is FAT32 whatever the size, so both CSpect and MAME boot it. Shown when hdfmonkey is available. The distribution zip (about 75 MB) is downloaded once, checked against the checksum the distribution page prints, and kept under `downloads/nextzxos/`, so a second image of another size downloads nothing. |
 
 ## The two explorers
 
@@ -116,6 +119,7 @@ on whatever is selected. Right-clicking gives you more:
 | **Rename… / Delete** | Act on the selection (multi-select works — the menu says "Delete 3 items") |
 | **Remote Unzip file** | Unpack a `.zip` that is already inside the image |
 | **Remote Zip** | Archive the selected items into a `.zip` inside the image |
+| **Make this image MAME-bootable…** *(9.7.65)* | Copies every file of the loaded image into a fresh FAT32 image of 2, 4 or 8 GB that MAME boots, and offers to load it. The fix for an image MAME cannot boot — see [Troubleshooting](#troubleshooting). An image whose layout is already fine just says so. |
 
 The local pane's right-click menu adds **Copy text to clipboard**, **Copy path
 to clipboard**, **Zip** and **Unzip file** to the same basics.
@@ -172,7 +176,9 @@ Once installed, the launch button appears alongside dropdowns for **aspect
 ratio**, **sound backend**, **mouse** (Kempston), **joystick** and the **ESC
 key** (which defaults to requiring a quit confirmation). MAME also needs the
 Spectrum Next boot ROM — see [Installation →
-MAME](Installation#mame-emulator).
+MAME](Installation#mame-emulator) — and a card its firmware can read: a
+FAT32 image with at least 65,525 clusters, which every image **Create
+NextZXOS Image** makes is (see Troubleshooting for the one that is not).
 
 ## The log window
 
@@ -193,6 +199,18 @@ the image first.
 **The launch button for my emulator isn't there.** It only appears when the app
 finds the emulator. See [Installation → Optional
 components](Installation#optional-components).
+
+**MAME stops at `Error opening 'menu.ini/.def'` on an image CSpect boots
+fine.** The image is FAT32 with fewer than the 65,525 clusters FAT32
+requires — the official 26.11a "image for emulators" (1 GB with 32 KB
+clusters) is one — and the Next firmware's card driver reads such a volume
+as FAT16 under MAME; CSpect never runs that firmware, which is why it does
+not notice. Since 9.7.65 the app says so when you load one, in a yellow toast
+with a **Rebuild for MAME** button; the same action is **Make this image
+MAME-bootable…** in the image pane's right-click menu, and **Create NextZXOS
+Image** makes a card from scratch that both emulators boot. The full
+measurement is in the repository's
+[MAME ROM how-to](https://github.com/jclauzel/ZX-Next-Unite/blob/main/extra/MAME_ROM_HOWTO_CREATE.md).
 
 ---
 

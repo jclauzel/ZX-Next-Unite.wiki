@@ -124,7 +124,7 @@ the port in the command differs from the one in Settings — re-copy the command
 ### 3. Open a fresh Claude Code session in this folder
 
 Claude Code discovers a server's tools when a session **starts** (in a session
-that is already open, `/mcp` reconnects). The 54 tools appear as
+that is already open, `/mcp` reconnects). The 57 tools appear as
 `mcp__zx-next-unite__<name>`, and Claude picks them from plain requests — you
 never type a tool name unless you want to.
 
@@ -183,7 +183,9 @@ loop of `extra/Send-ToNext.ps1`, in one tool call. Install
 
 ### Deploy to an emulator
 
-`image_load` (or `image_download_nextzxos`), then
+`image_load` (or `image_download_nextzxos`, or since 9.7.65
+`image_create_nextzxos` for a fresh FAT32 card holding the latest System/Next
+distribution), then
 `emulator_start emulator=MAME file=build/game.nex image_dir=/home`: the file is
 put into the image, MAME boots the card and NextZXOS is typed the `.nexload`
 command. For CSpect: `emulator_start emulator=CSpect file=build/game.nex`.
@@ -212,7 +214,7 @@ the newest Next game to the Next that is connected"*.
 
 ## Every tool
 
-54 tools, seven families. A `?` marks an optional argument; every `next_*` tool
+57 tools, seven families. A `?` marks an optional argument; every `next_*` tool
 also takes `session` (a sid from `next_sessions`) to target one seated Next —
 without it, the active one answers. A refused operation (no image loaded, no
 Next seated, hdfmonkey said no, the bytes on the Next differ) comes back as an
@@ -241,6 +243,9 @@ something else.
 | `image_mkdir` | `path` | Create a folder inside the loaded disk image. |
 | `image_rm` | `path`, `recursive`? (default `False`) | Delete a file - or, with recursive=true, a whole folder - inside the loaded disk image. No confirmation, no Recycle Bin. |
 | `image_rename` | `old_path`, `new_path` | Rename or move a file or folder inside the loaded disk image. hdfmonkey has no rename: the entry is copied out, written back under the new name, checked, and only then is the original deleted (a folder recursively). |
+| `image_create_nextzxos` *(9.7.65)* | `path`, `size`? (`2 GB` / `4 GB` / `8 GB`, default `2 GB`), `load`? (default `True`), `overwrite`? (default `False`) | Create a fresh SD-card image holding the latest System/Next distribution from specnext.com (the 'Create NextZXOS Image' button): reads the latest-distribution page, downloads the distribution zip it names (checked against the SHA-1 the page prints, cached under `downloads/nextzxos`), creates the image with hdfmonkey as FAT32 — whatever the size, so MAME boots it as well as CSpect — copies the distribution in and, by default, loads it. Minutes: a ~75 MB download plus a 2–8 GB image. Needs hdfmonkey. An existing file at `path` is never replaced unless `overwrite` is true. |
+| `image_mame_check` *(9.7.65)* | `path`? (default: the loaded image) | Whether MAME can boot an SD-card image: its FAT type and cluster count. A FAT32 image under 65,525 clusters (the official 26.11a "image for emulators": 1 GB with 32 KB clusters) is read as FAT16 by the Next firmware's card driver under MAME and never gets past `Error opening menu.ini/.def`; CSpect, which never runs that firmware, boots it. Verdict `ok`, `fat32-small` (rebuild it with `image_make_mame_bootable`) or `unknown`. |
+| `image_make_mame_bootable` *(9.7.65)* | `target`, `source`? (default: the loaded image), `size`? (`2 GB` / `4 GB` / `8 GB`, default `2 GB`), `load`? (default `False`), `overwrite`? (default `False`) | Rebuild an SD-card image as a fresh FAT32 image MAME boots (the 'Make this image MAME-bootable' action): lists the source with hdfmonkey, copies every file out, creates `target` at the chosen size and copies them in. Run `image_mame_check` first — an image whose verdict is `ok` needs no rebuild. `target` is never replaced unless `overwrite` is true. Minutes for a full card. |
 
 ### Emulators
 
