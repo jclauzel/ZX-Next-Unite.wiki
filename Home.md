@@ -35,6 +35,7 @@ Floyd's. Each one is documented in the **[User Manual](User-Manual)**.*
 - [The SD Card / emulator tab](#the-sd-card--emulator-tab)
 - [The NextSync tab](#the-nextsync-tab)
 - [The MCP server (AI agents)](#the-mcp-server-ai-agents)
+- [The NextSync .NET library (developers)](#the-nextsync-net-library-developers)
 - [Online libraries: GetIt, ZXDB, zxArt](#online-libraries-getit-zxdb-zxart)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Installation](#installation)
@@ -93,6 +94,7 @@ is for, a quick start, then a reference for every control.
 | **TOOL: NextSync** | [NextSync tab](NextSync-tab) — sync to real hardware, and the Remote Explorer |
 | **MCP server** *(Settings)* | [MCP server](MCP-server) — let an AI agent such as Claude Code drive the app: images, emulators, the listener, the Nexts, the online catalogues |
 | **Network in CSpect** *(Settings)* | [The UARTRS232 plugin](CSpect-UARTRS232-plugin) — a working ESP (Wi-Fi module) for the Next inside CSpect, with no hardware: install, configure, troubleshoot |
+| **.NET library** *(developers)* | [NextSync .NET library](NextSync-.NET-library) — drive a Next from your own C# program: the `.sync5 -listen` listener as a class library for .NET Framework 4.5 and .NET 8 |
 | **🌍 Unite!** | [Unite! tab](Unite-tab) — one search across all the archives |
 | **🌍 GetIt** | [GetIt tab](GetIt-tab) — software written for the Spectrum Next |
 | **🌍 ZXArt.ee** | [zxArt tab](zxArt-tab) — demos, music and pixel art |
@@ -229,6 +231,21 @@ CSpect 4.2.0+ has an MCP server of its own: **Start CSpect with its MCP server**
 launches it with `-mcp=<port>`, so an agent drives both at once.
 
 📖 **Setup, all 54 tools and the workflows (deploy to a Next, deploy to an emulator, find software and send it): [MCP server](MCP-server).**
+
+## The NextSync .NET library (developers)
+
+The listener behind the Remote Explorer — the PC half of `.sync5 -listen` —
+is also a **C# class library**, `NextSyncListener`, so a custom Remote
+Explorer or a deployment tool can be written in .NET: your program listens
+on port 2048, the Next dials in, and from then on you list folders, get and
+put files (the dot's framing, checksums and retries), mkdir / rmdir / rm /
+rename, read the drives and free space, ask who is listening, have the Next
+compute a CRC-32, release and quit. It targets **.NET Framework 4.5** and
+**.NET Standard 2.0** (so .NET 8 too), ships on every release as
+`NextSyncListener-<tag>.zip` and on NuGet as `NextSyncListener`, and is
+proven against an in-process fake Next — not yet on real hardware.
+
+📖 **Installation, quick starts for both frameworks, the full API reference: [NextSync .NET library](NextSync-.NET-library).**
 
 ## Online libraries: GetIt, ZXDB, zxArt
 
@@ -428,6 +445,9 @@ The rest is split into focused modules:
 | `zxnu_gallery.py` | Reusable gallery widgets (cells, grid view, animated background) |
 | `zxnu_itchio.py` | Optional itch.io integration (detection, API access, install via `itch-dl`) |
 | `rc_backgrounds.py` | Auto-generated Qt resource module (do not edit by hand) |
+
+The NextSync listener also exists as a C# class library under
+`extra/NextSyncListener/` (see [NextSync .NET library](NextSync-.NET-library)).
 
 The `.sync5` dot-command source lives under `nextsync/sync`. It can be built two
 ways: the classic **SDCC 4.5.0** build (`build.ps1`, limited to the 8 KB dot

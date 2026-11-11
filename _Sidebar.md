@@ -12,6 +12,7 @@
 - [NextSync](NextSync-tab)
 - [MCP server (AI agents)](MCP-server)
 - [Network in CSpect (UARTRS232)](CSpect-UARTRS232-plugin)
+- [NextSync .NET library](NextSync-.NET-library)
 
 **Online libraries**
 - [Unite!](Unite-tab)
