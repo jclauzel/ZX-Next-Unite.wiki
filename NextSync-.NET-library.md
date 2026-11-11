@@ -446,6 +446,19 @@ and the `.nupkg` to the draft GitHub release the app's release workflow
 creates. The package is pushed to **NuGet** only when that release is
 *published* — so the NuGet version always equals an app release's tag.
 
+**Publishing to NuGet** uses nuget.org's *Trusted Publishing* (OIDC), the
+same mechanism the app's PyPI publish uses: no API key is stored anywhere
+(nuget.org now marks stored keys "not recommended"). The workflow's
+`NuGet/login` step exchanges the job's short-lived GitHub token for a
+one-hour NuGet key against a *trust policy* on nuget.org, which is the
+one-time setup: sign in, open the account menu → **Trusted Publishing** →
+add a policy with Repository Owner `jclauzel`, Repository `ZX-Next-Unite`,
+Workflow File `dotnet-nextsync.yml` (the file name only, no path) and
+Environment left empty. A new policy is temporarily active for 7 days; the
+first successful login binds it to the repository and makes it permanent,
+and the window can be restarted from the same page if it lapses. The
+package id `NextSyncListener` is claimed by the first push.
+
 ## Troubleshooting
 
 | Symptom | Cause / fix |
