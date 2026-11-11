@@ -26,9 +26,12 @@
 > fake Next* that replays the dot's half of the protocol exactly as the mocks
 > in the app's own test suite do (the executable spec the Python worker is
 > held to): 27 tests, every op, a put through a forced retry and restart, OS
-> protection, a Next that hangs up. It has **not yet been run against real
-> hardware**. The wire is byte-identical to the app's by construction; treat
-> the first real-hardware run as yours to do.
+> protection, a Next that hangs up. On **real hardware** — a ZX Spectrum Next
+> running `.sync5` 5.9.14, 2026-11-11 — the sample app's run was clean: the
+> handshake, the version ident, drives, a 50-entry listing, free space and
+> the quit. **Put, get and CRC-32 have not been run against a real Next
+> yet**: their retry framing rests on the fake Next alone. The wire is
+> byte-identical to the app's by construction; treat that run as yours to do.
 
 ## Contents
 

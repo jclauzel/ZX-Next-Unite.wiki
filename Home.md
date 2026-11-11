@@ -243,7 +243,8 @@ rename, read the drives and free space, ask who is listening, have the Next
 compute a CRC-32, release and quit. It targets **.NET Framework 4.5** and
 **.NET Standard 2.0** (so .NET 8 too), ships on every release as
 `NextSyncListener-<tag>.zip` and on NuGet as `NextSyncListener`, and is
-proven against an in-process fake Next — not yet on real hardware.
+proven against an in-process fake Next and, for the handshake, listing and
+status ops, on a real Next (put, get and CRC are not hardware-tested yet).
 
 📖 **Installation, quick starts for both frameworks, the full API reference: [NextSync .NET library](NextSync-.NET-library).**
 
