@@ -351,10 +351,33 @@ there — it only detects one you provide. Install MAME with:
 
 #### The Spectrum Next boot ROM (required)
 
-MAME needs the Spectrum Next **boot ROM** to start the machine — without it MAME
-aborts with a "required files are missing" error. Download **`tbblue.zip`** from
-the [NexCreator bootroms folder](https://github.com/Threetwosevensixseven/NexCreator/raw/master/bootroms/tbblue.zip)
-and place it in MAME's **`roms`** folder:
+MAME needs the Spectrum Next **boot ROM** package to start the machine — without
+it MAME aborts with a "required files are missing" error. It is a small zip
+named **`tbblue.zip`** holding the IPL boot ROMs that live inside the FPGA core
+on real hardware: build artefacts of the published, GPLv3 FPGA sources, not
+Spectrum machine ROMs. Two ways to get it:
+
+- **Build it yourself (recommended).** The repository's
+  [MAME ROM how-to](https://github.com/jclauzel/ZX-Next-Unite/blob/main/extra/MAME_ROM_HOWTO_CREATE.md)
+  explains which six `boot-*.bin` files go in it and why, and carries scripts
+  for Windows, Linux and macOS that fetch them from the official FPGA
+  repository, verify every hash and package them. Since November 2026 the
+  package has **six** ROMs, not four: the v3.02.04 boot ROM MAME has shipped
+  since 0.267 turned out to be a release candidate, and the Next driver's
+  upstream (the holub fork, July 2026) now wants the **final** 3.02.04 pair
+  under the old names with the RC pair renamed `boot-30204rc*.bin`. The
+  six-file archive works with the official MAME releases **and** with that
+  newer driver, because MAME finds a zip member by its CRC.
+- **The ready-made package on the SpecNext forum:**
+  [forum/download/file.php?id=1164](https://www.specnext.com/forum/download/file.php?id=1164),
+  the download the SpecNext wiki's MAME page points at (it sits behind an
+  anti-robot check, so open it in a browser). Be aware that its v3.02.04 boot
+  ROM is the **old release candidate**: it is what MAME 0.267 to 0.289 expect,
+  so it works with those releases, but a MAME built from the holub fork since
+  July 2026 refuses it with `boot-30204rc.bin NOT FOUND`. The how-to's
+  six-file package covers both.
+
+Place `tbblue.zip` in MAME's **`roms`** folder:
 
 - an app-installed Windows build: `downloads/mame/roms/`
 - a Flatpak launch: the **Flatpak rom path** you set (see below)
@@ -422,10 +445,32 @@ that sandboxed build directly.
 
 ### Spectrum Next system images (HDF)
 
-You need a Spectrum Next system image (an `.hdf` file — think of it as an ISO that
-contains everything the machine needs to boot). Download one from
-[zxnext.uk/hosted](https://zxnext.uk/hosted/), for example
-[cspect-next-2gb.zip](https://zxnext.uk/hosted/index_files/hdfimages/cspect-next-2gb.zip).
+You need a Spectrum Next system image (an `.img` or `.hdf` file — think of it as
+an ISO that contains everything the machine needs to boot). Three ways to get
+one, the first two on the **SD Card Utility** tab:
+
+- **Create NextZXOS Image** *(9.7.65)* builds a fresh card from scratch: you
+  pick 2, 4 or 8 GB and where to save it, and the app reads the latest
+  System/Next distribution page on specnext.com, downloads the distribution zip
+  it names (once; it is checked against the checksum the page prints and kept
+  under `downloads/nextzxos/`), creates the image with hdfmonkey as **FAT32
+  whatever the size**, copies the distribution in and loads it. Both CSpect and
+  MAME boot the result. The button shows when hdfmonkey is available.
+- **Download NextZXOS Image** fetches a ready-made image from
+  [zxnext.uk/hosted](https://zxnext.uk/hosted/), for example
+  [cspect-next-2gb.zip](https://zxnext.uk/hosted/index_files/hdfimages/cspect-next-2gb.zip),
+  and loads it.
+- Or load any image you already have with **Select NextZXOS disk Image**.
+
+> **The official 26.11a "image for emulators"**
+> ([sn-emulator-26.11a.zip](https://www.specnext.com/latestdistro/)) boots in
+> CSpect but **not in MAME**: it is FAT32 with fewer than the 65,525 clusters
+> FAT32 requires, and the Next firmware's card driver reads such a volume as
+> FAT16 under MAME, stopping at `Error opening 'menu.ini/.def'` (CSpect never
+> runs that firmware, which is why it does not notice). Load it and the app
+> says so and offers **Rebuild for MAME**; the same action is **Make this image
+> MAME-bootable…** in the image pane's right-click menu — see the
+> [SD Card Utility tab](SD-Card-Utility-tab#troubleshooting).
 
 ### OpenAL (sound, Windows)
 
