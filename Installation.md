@@ -359,23 +359,32 @@ Spectrum machine ROMs. Two ways to get it:
 
 - **Build it yourself (recommended).** The repository's
   [MAME ROM how-to](https://github.com/jclauzel/ZX-Next-Unite/blob/main/extra/MAME_ROM_HOWTO_CREATE.md)
-  explains which six `boot-*.bin` files go in it and why, and carries scripts
+  explains which four `boot-*.bin` files go in it and why, and carries scripts
   for Windows, Linux and macOS that fetch them from the official FPGA
-  repository, verify every hash and package them. Since November 2026 the
-  package has **six** ROMs, not four: the v3.02.04 boot ROM MAME has shipped
-  since 0.267 turned out to be a release candidate, and the Next driver's
-  upstream (the holub fork, July 2026) now wants the **final** 3.02.04 pair
-  under the old names with the RC pair renamed `boot-30204rc*.bin`. The
-  six-file archive works with the official MAME releases **and** with that
-  newer driver, because MAME finds a zip member by its CRC.
+  repository, verify every hash and package them. Its v3.02.04 pair is the
+  **final** build: the pair MAME has shipped since 0.267 turned out to be a
+  release candidate (RC). Two consequences, both expected:
+  - **Official MAME (up to 0.289)** still hashes the RC, so `-verifyroms`
+    reports the two 30204 files as `INCORRECT CHECKSUM` and every windowed
+    start shows a red "ROMs/disk images for this system are incorrect" box.
+    Press any key and the machine boots, on the final boot ROM.
+  - **A MAME built from the holub fork** (the Next driver's upstream since
+    July 2026) boots the final pair with no warning, but its two RC BIOS
+    options, `rc30204` and `rc30204ab`, need files the package does not have.
+
+  The RC is left out on purpose (since 2026-11-12): MAME finds a zip member by
+  its CRC before its name, so an archive that also held the RC made official
+  MAME boot the RC, never the final pair. The how-to has the measurements and
+  how to tell which boot ROM MAME loaded.
 - **The ready-made package on the SpecNext forum:**
   [forum/download/file.php?id=1164](https://www.specnext.com/forum/download/file.php?id=1164),
   the download the SpecNext wiki's MAME page points at (it sits behind an
   anti-robot check, so open it in a browser). Be aware that its v3.02.04 boot
-  ROM is the **old release candidate**: it is what MAME 0.267 to 0.289 expect,
-  so it works with those releases, but a MAME built from the holub fork since
-  July 2026 refuses it with `boot-30204rc.bin NOT FOUND`. The how-to's
-  six-file package covers both.
+  ROM is the **old release candidate**, under the names the final pair now
+  uses: MAME 0.267 to 0.289 accept it with no warning and boot the RC, while
+  a MAME built from the holub fork reports its two 30204 files as
+  `INCORRECT CHECKSUM` and boots the RC with that warning. Build the how-to's
+  package to run the final 3.02.04 boot ROM.
 
 Place `tbblue.zip` in MAME's **`roms`** folder:
 
