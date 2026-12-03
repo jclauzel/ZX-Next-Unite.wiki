@@ -31,6 +31,13 @@ Your Next needs a **dot command** in its `/dot` folder. The current one is
 **`.sync5`**, which speaks the faster, bidirectional Sync4 protocol. The older
 `.sync` still works for PC → Next only.
 
+Since `.sync5` 5.9.19 a plain **`.sync5`** starts the [Remote
+Explorer](#remote-file-explorer)'s listener (`-listen`, `-l` and `-L` still
+work). With the **Classic sync** server running it does the one-way sync as
+before, by itself; **`.sync5 -legacy`** asks for that sync outright. `.sync5
+<PC address>` saves the address the Next dials, the first time and whenever the
+PC changes, and then connects straight away; `.sync5 -h` lists every option.
+
 The good news: this is the last piece of software you should ever have to copy
 to the card by hand. A `.sync5` of v5.9 or newer can [update itself over the
 wire](#keeping-sync5-and-zx-next-remote-up-to-date).
@@ -113,7 +120,8 @@ and **the Next's actual SD card on the right**:
 1. Click the **🗂 Remote Explorer** sub-tab.
 2. Click **▶ Start Remote Explorer NextSync server**. A pulsing green indicator
    confirms it is live.
-3. On the Next, type **`.sync5 -listen`** (short form: **`.sync5 -l`** or **`-L`**).
+3. On the Next, type **`.sync5 -listen`** (short form: **`.sync5 -l`** or **`-L`**;
+   with `.sync5` 5.9.19 or later a plain **`.sync5`** does it).
 
 The right pane fills with the Next's current directory and stays connected until
 you stop it.

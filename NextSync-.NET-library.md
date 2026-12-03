@@ -417,7 +417,7 @@ this build is known to answer `K`, per `CrcFloors`).
 ## What is not in the library
 
 On purpose, because the library is the *listener* and nothing else: the
-classic Sync3/Sync4 sync server (the `.sync5` folder sync), the HTTP bridge,
+classic Sync3/Sync4 sync server (the `.sync5 -legacy` folder sync), the HTTP bridge,
 the app's multi-seat roster and baton, the "Sessions Off" eviction and
 link-loss retries, the remote self-update macro (`.sync5` / ZX Next Remote
 over the wire) and the QL / Next stale-seat rules. Three small, documented

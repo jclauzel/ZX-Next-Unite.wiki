@@ -115,7 +115,7 @@ Nothing changes on the Next side: run what you would run on real hardware.
 | On the Next | What to expect |
 |---|---|
 | `.sync5 -L` *(or `-listen`)* | Connects to the [Remote Explorer](NextSync-tab) at any speed (`-s`, `-default`, `-f`) |
-| `.sync5` *(classic sync)*, `.sync5 -send …` | Work as on hardware |
+| `.sync5 -legacy` *(classic sync; plain `.sync5` before 5.9.19)*, `.sync5 -send …` | Work as on hardware |
 | **ZX Next Remote** | Works at UART speed Slow, Medium or Fast |
 | NextZXOS WiFi tools | See a module that is joined to an access point |
 

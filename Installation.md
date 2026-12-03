@@ -518,10 +518,18 @@ it over TCP port **2048**.
   the Next to the PC:
 
   ```
+  .sync5 <PC address>                  # first run / new PC: save it, then listen
+  .sync5                               # 5.9.19+: remote file server (listener)
+  .sync5 -listen                       # the same (short: -l or -L)
+  .sync5 -legacy                       # one-way folder sync from the PC
   .sync5 -send <file|directory>        # push from Next → PC
   .sync5 -send myFile.nex -fast        # with a speed hint
-  .sync5 -listen                       # remote file server (short: -l or -L)
+  .sync5 -h                            # every option
   ```
+
+  A plain `.sync5` against the **classic** server (5.9.19+) does the one-way
+  sync, as it always has: the server turns the listener's greeting down and the
+  dot syncs on the same connection. Only `-listen` / `-l` / `-L` never fall back.
 
   Speed hints: `-slow`, `-default`, `-fast` (no separate `syncfast` / `syncslow`
   commands needed).
@@ -539,8 +547,10 @@ it over TCP port **2048**.
 3. In ZX-Next-Unite, open the **NextSync** tab, select the root folder you want to
    sync, and click **Start NextSync server**. Tip: for the first run, enable
    **Sync once** so the server stops after a single sync while you verify things.
-4. The log window shows this machine's IP address(es). The first time you run the
-   command on the Next it will ask which IP to connect to — enter that address.
+4. The log window shows this machine's IP address(es). The first time, run
+   `.sync5 <that address>` on the Next: it saves the address and connects
+   straight away (a `.sync5` with no address saved answers
+   `No server set - .sync5 <ip>`).
    (On Linux/macOS run `ifconfig` / `ip addr` if you need to list all IPs.) The
    Next stores this in `C:/sys/config/nextsync.cfg`; change it later by editing
    that file or running `.sync5 <new-ip>`.

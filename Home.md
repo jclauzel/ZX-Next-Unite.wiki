@@ -144,7 +144,13 @@ it (by default over **TCP port 2048**).
   bidirectional sync (`.sync5 -send <file|dir>` pushes files back from the Next to
   the PC). Speed hints `-slow`, `-default`, `-fast` replace the old
   `syncfast`/`syncslow` commands.
-- **Remote file explorer: `.sync5 -listen`** (short alias: **`.sync5 -l`** or **`-L`**) — turns
+- **Listener by default (`.sync5` 5.9.19+):** a plain **`.sync5`** is the remote
+  file explorer below; `-listen`, `-l` and `-L` still say the same. The one-way
+  folder sync is **`.sync5 -legacy`**, and a plain `.sync5` falls back to it by
+  itself when the PC runs the classic server. The first time (or for a new PC),
+  **`.sync5 <PC address>`** saves the address and starts listening straight away.
+  `.sync5 -h` lists every option.
+- **Remote file explorer: `.sync5 -listen`** (short alias: **`.sync5 -l`** or **`-L`**; plain `.sync5` since 5.9.19) — turns
   the Next into a small remote file server so you can browse and transfer its
   filesystem from the app (see [Remote file explorer](#remote-file-explorer) below).
   Press **BREAK** (Caps Shift + Space) on the Next to stop it — the Next-side
@@ -153,7 +159,8 @@ it (by default over **TCP port 2048**).
 
 **Typical usage:** open the **NextSync** tab, select the folder to sync, and click
 **Start NextSync server**. The first run, enable **Sync once** so the server stops
-after a single sync while you verify things. Then run `.sync5` on the Next. Once
+after a single sync while you verify things. Then run `.sync5` on the Next
+(`.sync5 -legacy` from 5.9.19 asks for the sync outright). Once
 the first full sync completes, a **SyncPoint** file records what has been sent so
 subsequent runs only transfer what changed. `syncignore.txt` lets you exclude
 file types from syncing (see Jari's documentation).
