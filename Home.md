@@ -183,7 +183,7 @@ filesystem** (reached over Wi-Fi) instead of a disk image:
 
 **How to use it:**
 
-1. Click **🗂 Remote Explorer** in the NextSync tab. The log window flips into the
+1. Click **🗂 Remote Explorer (NextSync)** in the NextSync tab. The log window flips into the
    two-pane view, and the normal sync controls are replaced by a single
    **▶ Start NextSync server** button.
 2. Click **Start NextSync server**. A toast reminds you to *run `.sync5 -listen`

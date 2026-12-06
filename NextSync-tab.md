@@ -23,7 +23,7 @@ using the same connection, and the app reopens in whichever you used last.
 | Mode | What it is | Use it when |
 |---|---|---|
 | **🔄 Classic sync** | One-way folder sync, PC → Next. You pick a folder; everything in it is pushed to the Next, and later runs only send what changed. | You keep a "Next stuff" folder on your PC and want the Next to mirror it. |
-| **🗂 Remote Explorer** | A two-pane file manager where the right pane is the Next's real SD card. | You want to poke around the Next's card, grab a file *off* it, or tidy up its folders. |
+| **🗂 Remote Explorer (NextSync)** | A two-pane file manager where the right pane is the Next's real SD card. The sub-tab is labelled "Remote Explorer (NextSync)" since 9.7.84; this page calls it Remote Explorer. | You want to poke around the Next's card, grab a file *off* it, or tidy up its folders. |
 
 ## Before you start: the dot command
 
@@ -117,7 +117,7 @@ and **the Next's actual SD card on the right**:
 
 ### Quick start
 
-1. Click the **🗂 Remote Explorer** sub-tab.
+1. Click the **🗂 Remote Explorer (NextSync)** sub-tab.
 2. Click **▶ Start Remote Explorer NextSync server**. A pulsing green indicator
    confirms it is live.
 3. On the Next, type **`.sync5 -listen`** (short form: **`.sync5 -l`** or **`-L`**;
@@ -539,6 +539,12 @@ Next. The PC end only listens.
 the Next).
 
 **`Timer` messages in the console.** Harmless; ignore them.
+
+**The local pane stayed empty for some twenty seconds at start, and again
+after each Refresh.** Fixed in 9.7.84. It happened on Windows PCs with a card
+reader whose slots are empty: the pane's file list was rooted at the drive
+level, where Windows takes about five seconds to answer for each empty slot,
+and nothing else was listed meanwhile. The panes no longer touch that level.
 
 **The Next froze mid-transfer — frozen animation, BREAK ignored, and only a
 reboot got it back.** Fixed in `.sync5` **v5.9.3** (shipped with 9.7.13); if you
