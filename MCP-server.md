@@ -124,7 +124,7 @@ the port in the command differs from the one in Settings — re-copy the command
 ### 3. Open a fresh Claude Code session in this folder
 
 Claude Code discovers a server's tools when a session **starts** (in a session
-that is already open, `/mcp` reconnects). The 57 tools appear as
+that is already open, `/mcp` reconnects). The 59 tools appear as
 `mcp__zx-next-unite__<name>`, and Claude picks them from plain requests — you
 never type a tool name unless you want to.
 
@@ -214,7 +214,7 @@ the newest Next game to the Next that is connected"*.
 
 ## Every tool
 
-57 tools, seven families. A `?` marks an optional argument; every `next_*` tool
+59 tools, seven families. A `?` marks an optional argument; every `next_*` tool
 also takes `session` (a sid from `next_sessions`) to target one seated Next —
 without it, the active one answers. A refused operation (no image loaded, no
 Next seated, hdfmonkey said no, the bytes on the Next differ) comes back as an
@@ -294,7 +294,7 @@ what you have the right to use.
 
 | Tool | Arguments | What it does |
 |---|---|---|
-| `nextsync_status` | — | The NextSync side: the Remote Explorer listener (running, port, sync root, the Nexts seated), the classic Sync3/Sync4 server, and the HTTP bridge. |
+| `nextsync_status` | — | The NextSync side: the Remote Explorer listener (running, port, sync root, the Nexts seated), the classic Sync3/Sync4 server, and the HTTP bridge. Since 9.7.83 the bridge's part also says whether it asks for its bearer token (`token_required`), whether one is stored, whether the catalogue routes of the Next's Unite! browser answer (`catalogue_routes`), and under `token_ask` which machine is asking for the token right now and which were answered lately — never the token. |
 | `nextsync_listener_start` | `sync_root`? | Start the Remote Explorer's NextSync listener (TCP 2048): a Next running `.sync5 -L` or ZX Next Remote's Listener then dials this PC and is seated for the next_* tools. Optionally sets the sync root first (the local folder the Remote Explorer's left pane shows). The classic server must not be running. |
 | `nextsync_listener_stop` | — | Stop the Remote Explorer's NextSync listener: every seated Next is told to leave listen mode (the .sync5 dot returns to BASIC). |
 | `nextsync_set_sync_root` | `path` | Set the NextSync sync root: the local folder the classic server sends and the Remote Explorer's left pane shows. Persisted. |
@@ -302,6 +302,15 @@ what you have the right to use.
 | `nextsync_classic_stop` | — | Stop the classic NextSync server. |
 | `nextsync_http_bridge_start` | `port`? | Start the NextSync HTTP bridge (Flask; the web routes the Next's .http command, curl and the PowerShell module use), optionally on another port. Not persisted: the Settings toggle is left alone. |
 | `nextsync_http_bridge_stop` | — | Stop the NextSync HTTP bridge. |
+| `nextsync_browser_info` *(9.7.83)* | — | The Unite! browser that runs ON a Next (ZX Next Remote and ZX Next Transfer 1.19.0 or later, key **U**): whether this PC is ready to answer it (the bridge on, its catalogue routes up), what the Next's Settings must hold (this PC's address, the bridge's port), the routes it asks, and how the Next gets the bridge's bearer token. Read-only. |
+| `nextsync_browser_list` *(9.7.83)* | `mode`? (`latest` / `random` / `search`, default `latest`), `query`?, `source`? (`unite` / `getit` / `zxdb` / `zxart` / `itchio`), `page`? (default `1`), `t`? | The page of twelve entries a Next's Unite! browser is shown for a question: the answer of the bridge's own `GET /u/list` (as with `&json=1`), from the same catalogue service — titles, authors, sources, which entries have a picture or offer a download, the number of pages and the result token `t`. A result whose sources have not all answered is `state: pending`: ask again with its `t`. Needs the bridge to have been started once. Nothing shows in the app's tabs and nothing is downloaded. |
+
+**The bridge's bearer token is the person's to give** *(9.7.83)*. A Next asks
+for it from its own Settings → Token → **a** (ZX Next Remote / ZX Next
+Transfer 1.20.0) and the app asks whoever sits at the PC, on screen, whether
+to send it to that machine. No tool answers that question and no tool returns
+the token; `nextsync_status` and `nextsync_browser_info` only show which
+machine is asking. See [NextSync → The HTTP bridge](NextSync-tab#the-http-bridge).
 
 ### The Nexts seated on the listener
 

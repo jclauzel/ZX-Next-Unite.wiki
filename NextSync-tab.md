@@ -478,6 +478,37 @@ Remote Explorer session as plain HTTP routes, so a browser, `curl`, or **another
 Next running the `.http` dot command** can drive the connected Next's SD card. It
 needs the optional `flask` package.
 
+**The Unite! browser on a Next** *(9.7.81)*. The same bridge answers
+[ZX Next Remote and ZX Next Transfer](https://jclauzel.itch.io/zxnextremote)
+(1.19.0 or later), whose **U** key opens a browser on the Next's own screen:
+it lists what the [Unite! tab](Unite-tab) lists — GetIt, ZXDB, zxArt and, in a
+search, your itch.io library while the app is connected to itch.io — with
+pictures made for its screen, and downloads an entry straight to the Next's SD
+card. No Next has to be connected to NextSync for it: the bridge only has to
+be on, and the Next has to know this PC's address and the bridge's port. Since
+9.7.82 its **U** key also walks the sources one at a time.
+
+**A Next asks for the bearer token** *(9.7.83)*. With **Require bearer token**
+on, every machine needs the token. Rather than typing 64 characters on a Next,
+open its **Settings → Token → a** (ZX Next Remote and ZX Next Transfer 1.20.0):
+the Next asks the app, and **the app asks you**, in a corner of its window:
+
+1. if the protection is off, whether to turn it on now. The token already in
+   the Settings field is kept; a new random one is made only when the field is
+   empty. Every machine that uses the bridge then needs the token — each can
+   ask for it the same way;
+2. *"Machine IP address 192.168.1.37 is asking for the bearer token, would you
+   like to send it over the network UNENCRYPTED?"*
+
+**Yes** sends the token to that address, where the Next stores it and saves
+its settings. **No** — or no answer within a minute — sends nothing, and that
+machine is then refused for a minute without a new question. One question is
+shown at a time. This is the only request the bridge answers without the
+token (`GET /asktoken`), and it never hands the token over by itself: nothing
+leaves without your Yes. When a machine is refused for a missing or wrong
+token, the NextSync console names its address and says which of the two it
+was.
+
 > ⚠️ **This is a LAN-only file server.** Both the `-listen` protocol and the
 > HTTP bridge on top of it are unencrypted, and unauthenticated by default —
 > anyone who can reach the port can list, download, upload and delete files on

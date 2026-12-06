@@ -361,6 +361,13 @@ concurrent access — extra requests wait their turn rather than being
 rejected). Full route reference and call samples:
 [HTTP bridge documentation](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/server/HTTP_BRIDGE.md).
 
+The same bridge answers the **Unite! browser that runs on a Next** (ZX Next
+Remote and ZX Next Transfer, key **U**): the catalogues on the Next's own
+screen, downloads to its own SD card, no Next connected to NextSync. And since
+9.7.83 a Next can **ask for the bridge's bearer token** instead of having it
+typed in: the app asks you, Yes or No, before anything is sent. Both are
+described under [NextSync → The HTTP bridge](NextSync-tab#the-http-bridge).
+
 > ⚠️ **Security — this is a LAN-only file server.** Both NextSync's `-listen`
 > protocol and the HTTP bridge on top of it are **plain, unencrypted, and
 > unauthenticated by default**. The Next's `.http` dot command has **no TLS**,

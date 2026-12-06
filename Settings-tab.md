@@ -106,7 +106,7 @@ Unite!.
 | **NextSync HTTP bridge** | Republishes a running [Remote Explorer](NextSync-tab#remote-explorer) session as HTTP routes, so a browser, `curl`, or another Next running `.http` can drive the connected Next's SD card. Needs the optional `flask` package. |
 | **Port** | The bridge's port — **80** by default. |
 | **Max connections** | Concurrent requests allowed, **1** by default (recommended: extra requests wait their turn rather than being refused). |
-| **Require bearer token** | Adds a shared-secret gate. |
+| **Require bearer token** | Adds a shared-secret gate. Since 9.7.83 a Next can **ask for the token** (ZX Next Remote / ZX Next Transfer 1.20.0, Settings → Token → **a**): the app asks you, Yes or No, whether to send it to that machine's address, after first offering to tick this box if it is not. See [NextSync → The HTTP bridge](NextSync-tab#the-http-bridge). |
 
 > ⚠️ **The bridge is a LAN-only file server.** It is unencrypted, and
 > unauthenticated unless you enable the token — anyone who can reach the port
@@ -116,7 +116,9 @@ Unite!.
 > Ticking **Require bearer token** mints a random 64-character token (editable,
 > with a **Generate** button, saved to `hdfg.cfg`). The bridge then answers only
 > requests carrying it in the `ZXNEXTUNITE-BRIDGE-TOKEN` header and returns HTTP
-> 401 to everything else. It is a gate against casual access, **not
+> 401 to everything else. A token already in the field is kept when the box is
+> unticked and ticked again; one is made only when the field is empty. It is a
+> gate against casual access, **not
 > encryption** — the token travels in clear text too. For real protection over an
 > untrusted link, tunnel it through a VPN or SSH port-forward. Details:
 > [HTTP bridge → Security](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/server/HTTP_BRIDGE.md#security--treat-it-as-a-lan-only-file-server).
