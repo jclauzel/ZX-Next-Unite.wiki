@@ -554,6 +554,21 @@ be on, and the Next has to know this PC's address and the bridge's port. Since
   `src=zxart` and `k=1` or `k=2`). By letter lists the titles that start with
   the text searched, and one letter is enough there.
 
+**Reviews and comments** *(9.7.86, with ZX Next Remote and ZX Next Transfer
+1.22.0)*. When a GetIt entry has reviews, or a zxArt one comments, the Next's
+detail view shows **Feedback** beside its green Download; **F** opens them on
+a screen of their own, the newest first. The bridge sends them as lines ready
+to print (`GET /u/feedback`), and `GET /u/item` with `p=1` says whether an
+entry has any.
+
+- **GetIt:** who wrote each review, its stars and score out of ten, its date
+  and its text. They come from the entry's public details page on zxnext.uk,
+  read once per entry, which also gives the rating line of the detail view.
+- **zxArt:** each comment with its author and date, replies among them, in
+  English (or Spanish when the ZXArt.ee tab is set to Spanish).
+- A catalogue that does not answer within four seconds is an entry with no
+  feedback: the entry itself is shown all the same.
+
 **A Next asks for the bearer token** *(9.7.83)*. With **Require bearer token**
 on, every machine needs the token. Rather than typing 64 characters on a Next,
 open its **Settings → Token → a** (ZX Next Remote and ZX Next Transfer 1.20.0):

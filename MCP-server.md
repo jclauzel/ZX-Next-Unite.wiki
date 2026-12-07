@@ -124,7 +124,7 @@ the port in the command differs from the one in Settings — re-copy the command
 ### 3. Open a fresh Claude Code session in this folder
 
 Claude Code discovers a server's tools when a session **starts** (in a session
-that is already open, `/mcp` reconnects). The 59 tools appear as
+that is already open, `/mcp` reconnects). The 60 tools appear as
 `mcp__zx-next-unite__<name>`, and Claude picks them from plain requests — you
 never type a tool name unless you want to.
 
@@ -214,7 +214,7 @@ the newest Next game to the Next that is connected"*.
 
 ## Every tool
 
-59 tools, seven families. A `?` marks an optional argument; every `next_*` tool
+60 tools, seven families. A `?` marks an optional argument; every `next_*` tool
 also takes `session` (a sid from `next_sessions`) to target one seated Next —
 without it, the active one answers. A refused operation (no image loaded, no
 Next seated, hdfmonkey said no, the bytes on the Next differ) comes back as an
@@ -304,6 +304,7 @@ what you have the right to use.
 | `nextsync_http_bridge_stop` | — | Stop the NextSync HTTP bridge. |
 | `nextsync_browser_info` *(9.7.83)* | — | The Unite! browser that runs ON a Next (ZX Next Remote and ZX Next Transfer 1.19.0 or later, key **U**): whether this PC is ready to answer it (the bridge on, its catalogue routes up), what the Next's Settings must hold (this PC's address, the bridge's port), the routes it asks, and how the Next gets the bridge's bearer token. Since 9.7.85 the route list also names what ZX Next Remote 1.21.0 asks: an entry's facts as labelled lines (`/u/item` with `p=1`), a newer build of itself (`/u/update`) and zxArt's By letter and Pictures lists (`/u/list` with `k=`). None of these is a tool: the Next asks them, and "update now?" is asked on the Next. Read-only. |
 | `nextsync_browser_list` *(9.7.83)* | `mode`? (`latest` / `random` / `search`, default `latest`), `query`?, `source`? (`unite` / `getit` / `zxdb` / `zxart` / `itchio`), `kind`? (`productions` / `letter` / `pictures`, default `productions`; 9.7.85), `page`? (default `1`), `t`? | The page of twelve entries a Next's Unite! browser is shown for a question: the answer of the bridge's own `GET /u/list` (as with `&json=1`), from the same catalogue service — titles, authors, sources, which entries have a picture or offer a download, the number of pages and the result token `t`. A result whose sources have not all answered is `state: pending`: ask again with its `t`. Needs the bridge to have been started once. Nothing shows in the app's tabs and nothing is downloaded. `kind` *(9.7.85)* is for `source: zxart` alone and is ignored with any other: `productions` is the list as before, `letter` is zxArt's By letter list (a `search` whose `query` is one character or more lists the titles that start with it, `#` those that start with a digit; `latest` is the letter a, `random` a letter drawn at random), `pictures` is zxArt's pictures (latest, random, or a search of their titles). The answer's own `kind` says the word back. |
+| `nextsync_browser_feedback` *(9.7.86)* | `t`, `i` (an entry of a `nextsync_browser_list` result) | What the Next's Feedback screen shows of that entry: the answer of the bridge's `GET /u/feedback` (as with `&json=1`) — `count`, and `feedback`, GetIt's reviews (author, score out of ten, stars out of five, date, text) or zxArt's comments (author, date, text; replies included), the newest first — plus `text`, the lines the Next prints, 44 columns wide. `count` 0 means nobody wrote about the entry (ZXDB and itch.io entries have no feedback); `state: pending` means its source is still being asked: call again. |
 
 **The bridge's bearer token is the person's to give** *(9.7.83)*. A Next asks
 for it from its own Settings → Token → **a** (ZX Next Remote / ZX Next
