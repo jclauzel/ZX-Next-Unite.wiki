@@ -520,7 +520,7 @@ it over TCP port **2048**.
   ```
   .sync5 <PC address>                  # first run / new PC: save it, then listen
   .sync5                               # 5.9.19+: remote file server (listener)
-  .sync5 -listen                       # the same (short: -l or -L)
+  .sync5 -listen                       # the same, its older name (short: -l or -L)
   .sync5 -legacy                       # one-way folder sync from the PC
   .sync5 -send <file|directory>        # push from Next → PC
   .sync5 -send myFile.nex -fast        # with a speed hint
@@ -581,11 +581,11 @@ The SDCC build is kept as the known-good fallback. See
 [`nextsync/sync/z88dk/README.md`](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/z88dk/README.md)
 for the memory model and build details.
 
-The **`.sync5 -listen` remote file explorer** (Home → *Remote file explorer*; the
-short aliases **`.sync5 -l`** and **`.sync5 -L`** do exactly the same thing) is provided by this z88dk
+The **`.sync5` remote file explorer** (Home → *Remote file explorer*; a plain
+**`.sync5`** since 5.9.19, and **`.sync5 -listen`**, **`.sync5 -l`** and **`.sync5 -L`** still do exactly the same thing) is provided by this z88dk
 dotN build — it needs the extra room the dotN gives, so it is not available in the
 classic SDCC build. Press **BREAK** (Caps Shift + Space) on the Next to end a
-`-listen` session cleanly; it always waits for any in-progress transfer to finish
+listener session cleanly; it always waits for any in-progress transfer to finish
 first, so no file or directory is corrupted.
 
 A command-line server (`nextsync5.py`, at the repository root) is also

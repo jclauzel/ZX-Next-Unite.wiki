@@ -127,7 +127,7 @@ the session, so nothing can follow it.
 | Situation | What happens |
 |---|---|
 | No Remote Explorer server running | Refused, with the steps to start one — the destination folder cannot be chosen without a live session |
-| Server up, no Next connected yet | Refused; run `.sync5 -listen` (or start ZX Next Remote) and press the button again |
+| Server up, no Next connected yet | Refused; run `.sync5` (or start ZX Next Remote) and press the button again |
 | The Next runs ZX Next Remote **older than 1.0.3** | Refused. That build cannot swap its own `.nex`, and a plain copy would overwrite the file it is running. Copy a build across by hand once — after that it updates itself forever |
 | The package is missing the other transport's `.nex` | Refused before anything is sent: a card whose two `.nex` disagree on version is a support call |
 

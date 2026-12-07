@@ -31,7 +31,10 @@ itch.io, checks its itch.io page for a newer build and offers to download it.
 Every fetched version keeps its own folder under `downloads/itchio/`, and the
 newest one there is also what the [NextSync
 tab](NextSync-tab#keeping-sync5-and-zx-next-remote-up-to-date) offers to send
-to your Next over the wire.
+to your Next over the wire. Since 9.7.85 this box also governs the answer a
+Next gets when its own Unite! browser asks for a newer ZX Next Remote (ZX Next
+Remote and ZX Next Transfer 1.21.0, through the [HTTP
+bridge](NextSync-tab#the-http-bridge)): unticked, nothing is offered.
 
 ## Language
 

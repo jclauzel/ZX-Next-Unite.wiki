@@ -87,6 +87,13 @@ actually changed.
 | **Create / Delete SyncIgnore File** | Manages `syncignore.txt` in the sync root — a list of file patterns to skip. |
 | **Delete SyncPoint File** | Deletes `syncpoint.dat`, the record of what has already been sent. Delete it to force a full resend. |
 
+This explorer, its sync root box and its button belong to the Classic sync
+sub-tab alone. The Remote Explorer has no such button since 9.7.85: there the
+sync root follows the left pane (see [The sync root](#the-sync-root)). The two
+sub-tabs keep the sync root in one saved setting, and this one reads it when
+the app starts. If you browsed elsewhere in the Remote Explorer, check the sync
+root box here before the next Classic sync.
+
 ### Sync mode
 
 | Mode | Behaviour |
@@ -112,19 +119,50 @@ and **the Next's actual SD card on the right**:
 
 ![The NextSync tab in Remote Explorer mode](images/nextsync-tab-remote-explorer.png)
 
-*Before the Next connects: the right-hand pane reads "waiting for .sync5
--listen". Run that command on the Next and it fills with the card's contents.*
+*Before the Next connects: the right-hand pane says it is waiting for
+`.sync5`. Run that command on the Next and it fills with the card's contents.*
 
 ### Quick start
 
 1. Click the **🗂 Remote Explorer (NextSync)** sub-tab.
 2. Click **▶ Start Remote Explorer NextSync server**. A pulsing green indicator
    confirms it is live.
-3. On the Next, type **`.sync5 -listen`** (short form: **`.sync5 -l`** or **`-L`**;
-   with `.sync5` 5.9.19 or later a plain **`.sync5`** does it).
+3. On the Next, type **`.sync5`** (a dot older than 5.9.19 needs
+   **`.sync5 -listen`**, or its short form **`.sync5 -l`** or **`-L`**; these
+   still work).
 
 The right pane fills with the Next's current directory and stays connected until
 you stop it.
+
+### The sync root
+
+The folder the left pane shows **is** the sync root. Browse to another folder
+(a double-click, **Up**, the drive box, a path typed or picked in the path box)
+and the sync root follows. There is nothing to press and no question is asked.
+The button **Set current folder as new sync root folder** left this sub-tab in
+9.7.85. The Classic sync sub-tab keeps its own explorer, its sync root box and
+that button (the app labels that sub-tab **Legacy NextSync**, and shows it only
+while **Enable legacy NextSync tab** is ticked in Settings).
+
+Some folders never become the sync root because you walked there:
+
+- the root of a drive;
+- your home folder, or a folder above it;
+- a system folder (Windows, Program Files).
+
+A Classic sync sends everything under its root, and these hold too much. You
+can still browse and transfer there: files go to and come from the folder
+shown. The saved sync root stays the last folder that may be one. Nothing is
+said. Hover the path box: its tooltip names the folder the sync root stays on.
+
+A first start asks nothing, and neither does a saved sync root that no longer
+exists: the app picks a folder by itself and **Start** works straight away. In
+the rare case where no folder can be the sync root yet, the Start button reads
+*Browse to a folder on the left: it becomes the sync root*.
+
+The path box remembers the folders you type or pick in it, and its right-click
+menu has **Remember this folder** for the one you are in. Folders you only walk
+through are not remembered.
 
 ### What you can do
 
@@ -184,7 +222,7 @@ re-checks BREAK the moment the transfer gives up — a few tens of milliseconds
 later — so a press held long enough to be noticed mid-file usually ends the
 session too: the Next prints `Break - stopping`, `Listen ended`, `Closing..`,
 and a `.sync5` dot returns to BASIC. That is not a failure; the app's server is
-still listening, so re-run `.sync5 -listen` and it reconnects straight away.
+still listening, so re-run `.sync5` and it reconnects straight away.
 
 Files coming **from** the Next (`:<-`, or dragging out of the Next pane) are
 unchanged: the Next is the sender there and does not sample the key mid-item, so
@@ -202,8 +240,8 @@ once too — no need to update the dot for this.
 ### Starting it automatically
 
 Launch the app like this and the Remote Explorer opens with its server already
-running, using your saved sync root — so the Next only has to run `.sync5
--listen`:
+running, on your saved sync root (none has to be set first: see [The sync
+root](#the-sync-root)) — so the Next only has to run `.sync5`:
 
 ```bash
 python zx-next-unite.py -start-remote-explorer-listener
@@ -232,9 +270,14 @@ becomes the highlighted shortcut key; `b ` runs what follows as a command.
 
 - **Remote Explorer** starts `.sync5 -l` directly — the Next connects
   straight into the app's [Remote Explorer](#remote-explorer) listen server.
-- **.Sync5 -fast** starts a classic PC → Next sync directly, with the
-  `-fast` faster-transfer switch. (`-fast` works in **both** modes — you can
-  add it to the Remote Explorer line too.)
+  With `.sync5` 5.9.19 or later a plain `.sync5` does the same, so the line
+  can end in `b .sync5`; `-l` is an older name and still works.
+- **.Sync5 -fast** starts `.sync5` with the `-fast` faster-transfer switch.
+  Before 5.9.19 that was a classic PC → Next sync. Since 5.9.19 it is the
+  listener, which still does the classic sync by itself when the PC runs the
+  Classic sync server; end the line in `b .sync5 -legacy -fast` to ask for
+  the classic sync outright. (`-fast` works in **both** modes — you can add
+  it to the Remote Explorer line too.)
 
 And this is what you get:
 
@@ -322,8 +365,8 @@ picker: the app carries exactly one dot build.
    ahead if the copy is intact.
 3. The running build is renamed to end in **`.bak`** and the new one takes
    its name.
-4. The session ends. A `.sync5` dot simply returns to BASIC — run **`.sync5
-   -listen`** again and you are on the new version. **ZX Next Remote**
+4. The session ends. A `.sync5` dot simply returns to BASIC — run
+   **`.sync5`** again and you are on the new version. **ZX Next Remote**
    instead saves its settings and soft-resets the Next into NextZXOS —
    relaunch the `.nex` from there.
 
@@ -389,8 +432,8 @@ right-click menu spells out which case you are in:
 ### From the console
 
 The same feature is in the standalone `nextsync5.py` server, for people who
-prefer a terminal. Start it with `python nextsync5.py -listen`, run `.sync5
--listen` on the Next, then:
+prefer a terminal. Start it with `python nextsync5.py -listen`, run `.sync5`
+on the Next, then:
 
 **Update a `.sync5` dot:**
 
@@ -417,7 +460,7 @@ listen> quit
 
 The `rm` clears the parking name — a `FAILED` there just means it did not
 exist. `release` frees the running dot's own file; after it only `ren`, `rm`
-and `quit` are legal. Then re-run `.sync5 -listen` on the Next. If the older
+and `quit` are legal. Then re-run `.sync5` on the Next. If the older
 binary is still on your PC, `update <old-file> c:/dot force` does the whole
 revert in one line instead.
 
@@ -487,6 +530,29 @@ pictures made for its screen, and downloads an entry straight to the Next's SD
 card. No Next has to be connected to NextSync for it: the bridge only has to
 be on, and the Next has to know this PC's address and the bridge's port. Since
 9.7.82 its **U** key also walks the sources one at a time.
+
+**More for that browser** *(9.7.85, with ZX Next Remote and ZX Next Transfer
+1.21.0)*:
+
+- **Facts on the detail view.** The bridge sends each entry's facts as
+  labelled lines and the Next prints them beside the picture (`GET /u/item`
+  with `p=1`). For a GetIt entry: the author, the file, its size, the
+  downloads, the GetIt id, the date, the category and the rating, as stars
+  with its score and its votes. The other catalogues show what each knows. A
+  fact a catalogue does not give is a line left out.
+- **A newer ZX Next Remote, asked by the Next.** Once per run, as its browser
+  opens, the Next asks this PC whether a newer build of itself can be had
+  (`GET /u/update`). The app answers from the newest ZX Next Remote package it
+  holds in `downloads/itchio/` and, when your itch.io API key is set, from
+  what itch.io lists. If there is one, the Next asks you Yes or No on its own
+  screen and then downloads it like any entry. Nothing is asked on the PC.
+  **Check for ZXNextRemote update on itch.io on startup** in
+  [Settings](Settings-tab#updates) governs this too: unticked, the Next is
+  told there is nothing newer.
+- **zxArt's three lists.** With zxArt as its one source, the Next's **T** key
+  turns between Productions, By letter and Pictures (`GET /u/list` with
+  `src=zxart` and `k=1` or `k=2`). By letter lists the titles that start with
+  the text searched, and one letter is enough there.
 
 **A Next asks for the bearer token** *(9.7.83)*. With **Require bearer token**
 on, every machine needs the token. Rather than typing 64 characters on a Next,
@@ -608,8 +674,16 @@ The usual cause is the link itself: try **Slow transfer** (or `-slow` on the
 Next), especially over an ESP at a raised baud rate. The lines also go to the
 app's rotating log, so they survive the reboot a wedged Next needs.
 
-**It syncs the wrong folder.** Check the sync root box — browsing the explorer
-does not change it. Use **Set current folder as new sync root folder**.
+**It syncs the wrong folder.** A Classic sync sends the folder in the sync root
+box of the Classic sync sub-tab. Browsing that sub-tab's explorer does not
+change it: use **Set current folder as new sync root folder** there. Since
+9.7.85 the saved sync root also follows the Remote Explorer's left pane, so
+after a restart the box can show a folder you browsed to there. Check it before
+you start.
+
+**The Remote Explorer no longer has the Set current folder as new sync root
+folder button.** Gone in 9.7.85: the folder its left pane shows is the sync
+root. See [The sync root](#the-sync-root).
 
 **Everything resends every time.** You are in *Always sync* mode, or
 `syncpoint.dat` was deleted.

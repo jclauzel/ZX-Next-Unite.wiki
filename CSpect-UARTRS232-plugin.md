@@ -114,7 +114,7 @@ Nothing changes on the Next side: run what you would run on real hardware.
 
 | On the Next | What to expect |
 |---|---|
-| `.sync5 -L` *(or `-listen`)* | Connects to the [Remote Explorer](NextSync-tab) at any speed (`-s`, `-default`, `-f`) |
+| `.sync5` *(the listener; `-listen`, `-l` or `-L` before 5.9.19)* | Connects to the [Remote Explorer](NextSync-tab) at any speed (`-s`, `-default`, `-f`) |
 | `.sync5 -legacy` *(classic sync; plain `.sync5` before 5.9.19)*, `.sync5 -send …` | Work as on hardware |
 | **ZX Next Remote** | Works at UART speed Slow, Medium or Fast |
 | NextZXOS WiFi tools | See a module that is joined to an access point |
@@ -195,7 +195,7 @@ With both DLLs in the CSpect folder, the Settings box chooses:
 2. In the **SD Card log window** look for
    *“RS232 ESP: CSpect uses the RS232 ESP emulation on port … through the
    UARTRS232 plugin”*.
-3. On the Next, run `.sync5 -L` with the [Remote Explorer](NextSync-tab)
+3. On the Next, run `.sync5` with the [Remote Explorer](NextSync-tab)
    listening: the Next appears as a session and you can browse its card.
 
 With **verbose mode** on, the same log shows the Next's AT commands as they

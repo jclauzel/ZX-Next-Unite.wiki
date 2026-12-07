@@ -172,11 +172,11 @@ can simply ask Claude what went wrong.
 The [push-to-hardware](https://github.com/jclauzel/ZX-Next-Unite/blob/main/extra/README.md#push-to-hardware-from-vs-code-send-tonextps1--autoexec)
 loop of `extra/Send-ToNext.ps1`, in one tool call. Install
 `extra/autoexec.bas` in `/nextzxos` on the card once: it boots the Next into
-`.sync5 -L` (or ZX Next Remote's Listener) and runs whatever lands at
+`.sync5` (or ZX Next Remote's Listener) and runs whatever lands at
 `/home/incoming.nex`. Then the agent:
 
-1. `nextsync_listener_start` (optionally `sync_root=…`) — the Next dials in,
-   `next_sessions` lists it;
+1. `nextsync_listener_start` (optionally `sync_root=…`; since 9.7.85 none has
+   to be set first) — the Next dials in, `next_sessions` lists it;
 2. `next_deploy local_path=build/game.nex` — upload, **CRC-32 verify on the
    Next**, then leave listen mode; the loop soft-resets and `.nexload`s it.
    A build that does not verify is never run.
@@ -194,7 +194,7 @@ command. For CSpect: `emulator_start emulator=CSpect file=build/game.nex`.
 **An emulated Next can be a seated Next too.** With **RS232 ESP Emulation**
 ticked in Settings — the *(Mame)* box, or since 9.7.58 the *(CSpect)* box, which
 installs the [UARTRS232 plugin](CSpect-UARTRS232-plugin) — the Next inside the
-emulator has network: run `.sync5 -L` in it and it dials
+emulator has network: run `.sync5` in it and it dials
 `nextsync_listener_start`'s listener like a real one, so every `next_*` tool and
 `catalog_send_to_next` work against the emulator. `esp_emulation_status` shows
 the emulation, how many emulators share it and both Settings toggles.
@@ -295,15 +295,15 @@ what you have the right to use.
 | Tool | Arguments | What it does |
 |---|---|---|
 | `nextsync_status` | — | The NextSync side: the Remote Explorer listener (running, port, sync root, the Nexts seated), the classic Sync3/Sync4 server, and the HTTP bridge. Since 9.7.83 the bridge's part also says whether it asks for its bearer token (`token_required`), whether one is stored, whether the catalogue routes of the Next's Unite! browser answer (`catalogue_routes`), and under `token_ask` which machine is asking for the token right now and which were answered lately — never the token. |
-| `nextsync_listener_start` | `sync_root`? | Start the Remote Explorer's NextSync listener (TCP 2048): a Next running `.sync5 -L` or ZX Next Remote's Listener then dials this PC and is seated for the next_* tools. Optionally sets the sync root first (the local folder the Remote Explorer's left pane shows). The classic server must not be running. |
+| `nextsync_listener_start` | `sync_root`? | Start the Remote Explorer's NextSync listener (TCP 2048): a Next running `.sync5` or ZX Next Remote's Listener then dials this PC and is seated for the next_* tools. Optionally sets the sync root first (the local folder the Remote Explorer's left pane shows), under the rules of `nextsync_set_sync_root`. Since 9.7.85 no sync root has to be set by hand before: with none, the listener adopts the folder the pane shows (the saved root while the pane has not been opened yet, else the app's default folder). The classic server must not be running. |
 | `nextsync_listener_stop` | — | Stop the Remote Explorer's NextSync listener: every seated Next is told to leave listen mode (the .sync5 dot returns to BASIC). |
-| `nextsync_set_sync_root` | `path` | Set the NextSync sync root: the local folder the classic server sends and the Remote Explorer's left pane shows. Persisted. |
+| `nextsync_set_sync_root` | `path` | Set the NextSync sync root: the local folder the classic server sends and the Remote Explorer's left pane shows. Persisted. Since 9.7.85 the pane moves there when the folder is accepted, and the sync root follows that pane: it changes again when the user browses to another folder. A drive root, the home folder (or a folder above it), a system folder or a folder that cannot be written to is refused, with the reason, and nothing moves: a classic sync sends everything under its root. |
 | `nextsync_classic_start` | `mode`? (`once` / `always`) | Start the classic NextSync server (Jari Komppa's protocol, TCP 2048): the Next runs `.sync5` and pulls every changed file under the sync root. 'once' serves one sync and stops; 'always' keeps serving until nextsync_classic_stop. The listener must not be running. Returns at once; the transfer runs in the background. |
 | `nextsync_classic_stop` | — | Stop the classic NextSync server. |
 | `nextsync_http_bridge_start` | `port`? | Start the NextSync HTTP bridge (Flask; the web routes the Next's .http command, curl and the PowerShell module use), optionally on another port. Not persisted: the Settings toggle is left alone. |
 | `nextsync_http_bridge_stop` | — | Stop the NextSync HTTP bridge. |
-| `nextsync_browser_info` *(9.7.83)* | — | The Unite! browser that runs ON a Next (ZX Next Remote and ZX Next Transfer 1.19.0 or later, key **U**): whether this PC is ready to answer it (the bridge on, its catalogue routes up), what the Next's Settings must hold (this PC's address, the bridge's port), the routes it asks, and how the Next gets the bridge's bearer token. Read-only. |
-| `nextsync_browser_list` *(9.7.83)* | `mode`? (`latest` / `random` / `search`, default `latest`), `query`?, `source`? (`unite` / `getit` / `zxdb` / `zxart` / `itchio`), `page`? (default `1`), `t`? | The page of twelve entries a Next's Unite! browser is shown for a question: the answer of the bridge's own `GET /u/list` (as with `&json=1`), from the same catalogue service — titles, authors, sources, which entries have a picture or offer a download, the number of pages and the result token `t`. A result whose sources have not all answered is `state: pending`: ask again with its `t`. Needs the bridge to have been started once. Nothing shows in the app's tabs and nothing is downloaded. |
+| `nextsync_browser_info` *(9.7.83)* | — | The Unite! browser that runs ON a Next (ZX Next Remote and ZX Next Transfer 1.19.0 or later, key **U**): whether this PC is ready to answer it (the bridge on, its catalogue routes up), what the Next's Settings must hold (this PC's address, the bridge's port), the routes it asks, and how the Next gets the bridge's bearer token. Since 9.7.85 the route list also names what ZX Next Remote 1.21.0 asks: an entry's facts as labelled lines (`/u/item` with `p=1`), a newer build of itself (`/u/update`) and zxArt's By letter and Pictures lists (`/u/list` with `k=`). None of these is a tool: the Next asks them, and "update now?" is asked on the Next. Read-only. |
+| `nextsync_browser_list` *(9.7.83)* | `mode`? (`latest` / `random` / `search`, default `latest`), `query`?, `source`? (`unite` / `getit` / `zxdb` / `zxart` / `itchio`), `kind`? (`productions` / `letter` / `pictures`, default `productions`; 9.7.85), `page`? (default `1`), `t`? | The page of twelve entries a Next's Unite! browser is shown for a question: the answer of the bridge's own `GET /u/list` (as with `&json=1`), from the same catalogue service — titles, authors, sources, which entries have a picture or offer a download, the number of pages and the result token `t`. A result whose sources have not all answered is `state: pending`: ask again with its `t`. Needs the bridge to have been started once. Nothing shows in the app's tabs and nothing is downloaded. `kind` *(9.7.85)* is for `source: zxart` alone and is ignored with any other: `productions` is the list as before, `letter` is zxArt's By letter list (a `search` whose `query` is one character or more lists the titles that start with it, `#` those that start with a digit; `latest` is the letter a, `random` a letter drawn at random), `pictures` is zxArt's pictures (latest, random, or a search of their titles). The answer's own `kind` says the word back. |
 
 **The bridge's bearer token is the person's to give** *(9.7.83)*. A Next asks
 for it from its own Settings → Token → **a** (ZX Next Remote / ZX Next
@@ -381,13 +381,14 @@ is on; with it off, a typed one is yours and stays.
 | Claude Code says the server failed to connect | The app is not running, or **Enable MCP server** is off, or the port differs from the one in the command — re-copy the command from Settings. |
 | `MCP server not started: port 2050 is already in use` | Another program holds the port: change **Port** (the server restarts a moment later) and re-copy the command. |
 | Every tool answers HTTP 401 | **Require bearer token** is on and the client's token is stale — re-copy the command, or untick it. |
-| `next_*` tools say *the NextSync listener is not running* | Call `nextsync_listener_start` first (a sync root is needed; pass `sync_root=`). |
-| `next_*` tools say *no Next is seated* | The listener is up but no Next has dialed in: run `.sync5 -L` (or ZX Next Remote's Listener) on the Next, pointed at this PC. |
+| `next_*` tools say *the NextSync listener is not running* | Call `nextsync_listener_start` first. Since 9.7.85 it needs no sync root set beforehand; if it answers *no folder can be used as the sync root*, pass `sync_root=`. |
+| `nextsync_set_sync_root` (or `sync_root=`) says a folder *cannot be the sync root* | Since 9.7.85 a drive root, the home folder or a folder above it, a system folder and a folder that cannot be written to are refused; the answer gives the reason and the root that stays. Name another folder. |
+| `next_*` tools say *no Next is seated* | The listener is up but no Next has dialed in: run `.sync5` (or ZX Next Remote's Listener) on the Next, pointed at this PC. |
 | `image_*` tools say *no disk image is loaded* | `image_load` (or `image_download_nextzxos`) first. |
 | `image_put` is refused | An emulator started from the app holds the image — `emulator_stop` it, or wait for it to exit. |
 | `catalog_*` says *itchio: not connected* | Enter your itch.io API key in the [itch.io tab](itch-io-tab) (the tab needs the optional `itch-dl` package). `catalog_sources` says what each catalogue allows right now. |
 | `catalog_download` says *the app does not offer downloads from ZXDB / zxArt* | Those catalogues can be searched, not downloaded — as in the app. `catalog_detail` gives the entry's page. GetIt and the itch.io items you own do download. |
 | A `catalog_search` says it *did not finish* | The catalogue did not answer in time, or a search started in the app at the same moment replaced the agent's. Retry. A source missing from the result's `by_source` simply did not answer. |
 | The game landed on the card as a `.zip` | `unzip=false` was passed, or the archive could not be unpacked (the result's `notes` say why). By default a downloaded zip is unpacked into the entry's folder. |
-| `catalog_send_to_next` says *no Next is seated* | Same as for `next_*`: start the listener and run `.sync5 -L` on the Next (real or emulated) first. Nothing is downloaded until a Next is there. |
+| `catalog_send_to_next` says *no Next is seated* | Same as for `next_*`: start the listener and run `.sync5` on the Next (real or emulated) first. Nothing is downloaded until a Next is there. |
 | A tool waits and then says *the app's window did not answer* | A modal dialog is open in the app (a confirm, a file picker); close it and retry. |

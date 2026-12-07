@@ -150,7 +150,7 @@ it (by default over **TCP port 2048**).
   itself when the PC runs the classic server. The first time (or for a new PC),
   **`.sync5 <PC address>`** saves the address and starts listening straight away.
   `.sync5 -h` lists every option.
-- **Remote file explorer: `.sync5 -listen`** (short alias: **`.sync5 -l`** or **`-L`**; plain `.sync5` since 5.9.19) — turns
+- **Remote file explorer: `.sync5`** (before 5.9.19: **`.sync5 -listen`**, or its short alias **`.sync5 -l`** or **`-L`**, which still work) — turns
   the Next into a small remote file server so you can browse and transfer its
   filesystem from the app (see [Remote file explorer](#remote-file-explorer) below).
   Press **BREAK** (Caps Shift + Space) on the Next to stop it — the Next-side
@@ -186,10 +186,14 @@ filesystem** (reached over Wi-Fi) instead of a disk image:
 1. Click **🗂 Remote Explorer (NextSync)** in the NextSync tab. The log window flips into the
    two-pane view, and the normal sync controls are replaced by a single
    **▶ Start NextSync server** button.
-2. Click **Start NextSync server**. A toast reminds you to *run `.sync5 -listen`
+2. Click **Start NextSync server**. A toast reminds you to *run `.sync5`
    on your Next*; a pulsing green indicator shows the server is live.
-3. On the Next, run **`.sync5 -listen`** (or the short alias **`.sync5 -l`** / **`-L`**). It
+3. On the Next, run **`.sync5`**. It
    connects and the right pane fills with the current Next directory.
+
+There is no sync root to set: since 9.7.85 it is the folder the left pane
+shows, and it follows when you browse to another one. See
+[NextSync → The sync root](NextSync-tab#the-sync-root).
 
 Then you can:
 
@@ -213,7 +217,7 @@ nothing else to install.
 **Tip:** launch the app with `python zx-next-unite.py
 -start-remote-explorer-listener` to skip steps 1–2 — the Remote Explorer view
 opens and its listen server starts automatically at startup (using the saved
-sync root), so the Next only has to run `.sync5 -listen`.
+sync root), so the Next only has to run `.sync5`.
 
 ---
 
@@ -237,7 +241,7 @@ clipboard* button); stdio-only clients run `zx-next-unite --mcp-stdio`.
 CSpect 4.2.0+ has an MCP server of its own: **Start CSpect with its MCP server**
 launches it with `-mcp=<port>`, so an agent drives both at once.
 
-📖 **Setup, all 54 tools and the workflows (deploy to a Next, deploy to an emulator, find software and send it): [MCP server](MCP-server).**
+📖 **Setup, all 59 tools and the workflows (deploy to a Next, deploy to an emulator, find software and send it): [MCP server](MCP-server).**
 
 ## The NextSync .NET library (developers)
 
@@ -352,7 +356,7 @@ up and delete `hdfg.cfg`.
 
 The Settings tab also hosts the **NextSync HTTP bridge** toggle (requires the
 optional `flask` package): a small web server that republishes the Remote
-Explorer's `.sync5 -listen` session as HTTP routes, so a browser, `curl` or
+Explorer's `.sync5` session as HTTP routes, so a browser, `curl` or
 another Next (via the built-in `.http` dot command) can drive the connected
 Next's SD card. Its port — **80** by default — is set in the input box next to
 the toggle and persisted to `hdfg.cfg`, as is the **maximum number of
@@ -365,7 +369,11 @@ The same bridge answers the **Unite! browser that runs on a Next** (ZX Next
 Remote and ZX Next Transfer, key **U**): the catalogues on the Next's own
 screen, downloads to its own SD card, no Next connected to NextSync. And since
 9.7.83 a Next can **ask for the bridge's bearer token** instead of having it
-typed in: the app asks you, Yes or No, before anything is sent. Both are
+typed in: the app asks you, Yes or No, before anything is sent. Since 9.7.85
+(with ZX Next Remote and ZX Next Transfer 1.21.0) that browser also shows each
+entry's facts as labelled lines, GetIt's rating included, asks this PC once
+per run whether a **newer ZX Next Remote** can be had, and lists zxArt **By
+letter** and its **Pictures**. All are
 described under [NextSync → The HTTP bridge](NextSync-tab#the-http-bridge).
 
 > ⚠️ **Security — this is a LAN-only file server.** Both NextSync's `-listen`
@@ -397,7 +405,7 @@ python zx-next-unite.py --anim <walk|c5|ufo|aliens>
 
 To have the [Remote file explorer](#remote-file-explorer)'s listen server
 running right from startup (using the saved sync root — no clicks needed
-before running `.sync5 -listen` on the Next):
+before running `.sync5` on the Next):
 
 ```bash
 python zx-next-unite.py -start-remote-explorer-listener

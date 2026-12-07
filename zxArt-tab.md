@@ -38,16 +38,22 @@ The dropdown next to the search box picks what you are looking at:
 | Mode | What it shows |
 |---|---|
 | **Productions** | The default — demos, intros, music and other releases. |
-| **By letter** | Alphabetical browsing. A second dropdown appears for `#` and `A`–`Z`. |
-| **Pictures** | The pixel-art gallery on its own. |
+| **By letter** | Alphabetical browsing. A second dropdown appears for `#` and `A`–`Z`. Pick a letter and you get the titles that start with it, in title order, up to 200 on one page. `#` lists the titles that start with a digit. |
+| **Pictures** | The pixel-art gallery on its own. **Latest**, **Random** and the search box all work on the pictures here. |
+
+zxArt no longer filters by title on its side, so for **By letter** and for a
+search in **Pictures** the app walks zxArt's title list until it reaches your
+letter or your text, as a search in **Productions** always has. That is a
+series of small requests: expect several seconds, sometimes about ten, with the
+tab showing that it is busy meanwhile.
 
 ## The search bar
 
 | Control | What it does |
 |---|---|
-| **Search box** | Search productions by title. Leave it empty to browse the latest. |
+| **Search box** | Search by title, three characters or more: you get the titles that start with what you typed. In **Productions** it searches the productions, in **Pictures** the pictures. Leave it empty to browse the latest. |
 | **Latest** | Most recent releases, newest first. |
-| **Random** | A random page of the catalogue. |
+| **Random** | A random page of the catalogue: productions, or pictures while the mode is **Pictures**. |
 | **Page / < Prev / Next >** | Step through result pages. |
 | **View:** | **Table** or **Gallery**. Gallery is the better fit here. |
 | **🎮 Retro** | 8-bit pygame rendering of the results (needs `pygame-ce`). |
@@ -96,6 +102,20 @@ every entry is translated.
 **A download fails.** Turn on **"Perform pre-availability check on Downloads
 (ZXDB & zxArt)"** in [Settings](Settings-tab) so links are tested before they
 are offered.
+
+**Pictures show a "FILE" tile instead of the picture.** An older version of the
+app did this for **Random** in the **Pictures** mode (here, and in the
+[Unite! tab](Unite-tab)'s Random while this tab was on **Pictures**), and never
+loaded a picture whose address contains a space. Update the app: both load now. A picture you
+saved to [Favorites](Favorites-tab) from such a "FILE" tile shows properly
+again after the update, with nothing to do.
+
+**Every letter of By letter lists the same titles, or a search in Pictures
+returns the whole gallery.** Also an older version of the app: it asked zxArt
+to filter by title, which zxArt stopped doing. Update the app.
+
+**By letter, or a search in Pictures, takes several seconds.** Expected: see
+[Browse modes](#browse-modes).
 
 ---
 
