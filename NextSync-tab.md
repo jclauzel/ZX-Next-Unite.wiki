@@ -569,6 +569,19 @@ entry has any.
 - A catalogue that does not answer within four seconds is an entry with no
   feedback: the entry itself is shown all the same.
 
+**Russian on the Next, in Latin letters** *(9.7.88)*. The Next's font has no
+Cyrillic letters, and much of zxArt's catalogue is written in Russian: a
+description, a title or a comment used to reach the Next as a row of question
+marks. The bridge now writes those words in Latin letters before it sends
+them - *Экстренная посадка* is read on the Next as *Ekstrennaya posadka*, and
+a word in capitals stays in capitals (*НАЖМИ* is *NAZHMI*). The letters
+Ukrainian, Belarusian, Serbian and Macedonian add are written the same way,
+and so are a few Latin ones the font lacks (ß is *ss*, æ *ae*, ø *o*, ł *l*).
+A downloaded file whose name was Cyrillic lands on the card under that name
+in Latin letters too (`Igra.tap`, where it used to be `____.tap`). Nothing
+changes on the Next itself: any ZX Next Remote or ZX Next Transfer with the
+Unite! browser shows it as soon as the PC runs 9.7.88.
+
 **A Next asks for the bearer token** *(9.7.83)*. With **Require bearer token**
 on, every machine needs the token. Rather than typing 64 characters on a Next,
 open its **Settings → Token → a** (ZX Next Remote and ZX Next Transfer 1.20.0):
