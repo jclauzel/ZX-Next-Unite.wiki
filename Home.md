@@ -321,6 +321,15 @@ any platform — no repo checkout:
 pipx install "zx-next-unite[full]"
 ```
 
+With **Docker**, one line runs the app's servers with no window — above all
+the NextSync HTTP bridge, as a proxy for your Next on an always-on machine:
+
+```bash
+docker run -d --name zxnu -p 80:80 -p 2048:2048 -v zxnu-data:/data jclauzel/zx-next-unite
+```
+
+See [Installation → Docker](Installation#option-e--docker-the-http-bridge-on-an-always-on-machine).
+
 On **any platform** you can also run from source: install Python 3.10 or
 newer, clone the repo, install the dependencies, and run:
 

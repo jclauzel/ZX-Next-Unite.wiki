@@ -17,6 +17,7 @@ running, plus the optional emulators and tools it works with.
 - [Option B — Install from source (Windows, Linux, macOS)](#option-b--install-from-source-windows-linux-macos)
 - [Option C — pipx (from PyPI)](#option-c--pipx-from-pypi)
 - [Option D — Flatpak (Linux)](#option-d--flatpak-linux)
+- [Option E — Docker](#option-e--docker-the-http-bridge-on-an-always-on-machine)
 - [Dependencies explained](#dependencies-explained)
 - [Optional components](#optional-components)
   - [CSpect emulator](#cspect-emulator)
@@ -45,6 +46,7 @@ running, plus the optional emulators and tools it works with.
 | **Windows**, just want to run it | [Option A — download the package](#option-a--pre-built-packages-easiest) |
 | **Linux (x86_64)** or **macOS (Apple Silicon)**, just want to run it | [Option A — download the package](#option-a--pre-built-packages-easiest) (since v9.1.9) |
 | **Linux (x86_64)**, prefer a sandboxed desktop install with menu integration | [Option D — Flatpak](#option-d--flatpak-linux) (since v9.4.5) |
+| A home server or NAS, for the NextSync HTTP bridge | [Option E — Docker](#option-e--docker-the-http-bridge-on-an-always-on-machine) |
 | Any platform, want the latest/dev version or to tinker | [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
 | Any platform with Python 3.10+, prefer a package manager | [Option C — pipx](#option-c--pipx-from-pypi) |
 | **Linux / macOS on another architecture** (e.g. Intel Mac, ARM Linux) | [Option C — pipx](#option-c--pipx-from-pypi) or [Option B — from source](#option-b--install-from-source-windows-linux-macos) |
@@ -229,6 +231,113 @@ Good to know inside the sandbox:
   [Mono](#mono-net-runtime--linuxmacos-only).
 - **[Launching MAME via Flatpak](#launching-mame-via-flatpak-linux)** works
   from inside the sandbox too — the launch is delegated to the host.
+
+---
+
+## Option E — Docker (the HTTP bridge, on an always-on machine)
+
+The [Docker image](https://github.com/jclauzel/ZX-Next-Unite/blob/main/docker/README.md)
+runs the app's servers with no window, on anything that runs Docker: a home
+server, a NAS, or Docker Desktop on Windows and macOS (64-bit Intel/AMD). Its
+main use is the **[NextSync HTTP bridge](https://github.com/jclauzel/ZX-Next-Unite/blob/main/nextsync/sync/server/HTTP_BRIDGE.md)**,
+as a proxy for your Next:
+
+- **to the internet** — the *Unite!* browser of ZX Next Remote lists GetIt,
+  ZXDB and zxArt, and downloads from them, through the bridge;
+- **to another Next** — a Next (its `.http` command), or anything that speaks
+  HTTP, reads and writes the SD card of a Next that runs `.sync5`.
+
+### 1. Start it
+
+```bash
+docker run -d --name zxnu --restart unless-stopped -p 80:80 -p 2048:2048 -v zxnu-data:/data jclauzel/zx-next-unite
+```
+
+Port 80 is the HTTP bridge and 2048 the NextSync listener; `zxnu-data` keeps
+the settings and downloads. It [updates itself](#updating-automatic).
+
+### 2. Check it
+
+Open `http://localhost/u/hello` on that computer: `OK unite-browser 1 …` says
+the bridge is up. `docker logs -f zxnu` shows what it is doing.
+
+### 3. Point your Next at it
+
+On the Next, give the address **of the computer that runs Docker** (such as
+`192.168.1.20`). The addresses the container shows (`172.17.x.x`) are its own,
+and a Next cannot reach them.
+
+> ⚠️ **Anyone on your network can use the bridge**, which reads, writes and
+> deletes files on a connected Next, unless you set a token (below). Keep it on
+> your home network: never open its port to the internet.
+
+### Choosing what runs
+
+Switches go at the end of the `docker run` line. With none of them, all three
+servers run:
+
+| Switch | Effect |
+|---|---|
+| `-httpserver` | start the HTTP bridge |
+| `-nserver` | start the NextSync listener |
+| `-mcpserver` | start the [MCP server](MCP-server) |
+| `-allservers` | start all three |
+| `-httpserverbearertoken <token>` | the bridge requires this token; without this switch, it requires none |
+| `-itchioapikey <key>` | connect to itch.io, so that your own library is in the searches too |
+| `-noautoupdate` | do not update the app at start ([below](#updating-automatic)) |
+
+For example, the bridge alone, with a token:
+
+```bash
+docker run -d --name zxnu -p 80:80 -v zxnu-data:/data jclauzel/zx-next-unite -httpserver -httpserverbearertoken mysecret
+```
+
+They override the saved settings for that run. All but `-noautoupdate` work
+without Docker too, where `-headless` starts the app with no window:
+`python zx-next-unite.py -headless -httpserver`.
+
+### The app itself, in your browser
+
+```bash
+docker run -d --name zxnu-app -p 127.0.0.1:6080:6080 -v zxnu-data:/data -v "/path/to/your/files:/sync" jclauzel/zx-next-unite app
+docker logs zxnu-app
+```
+
+The log shows the link to open, with its password. Your folder is `/sync` in
+the app. CSpect and MAME are not in the image: run them on your computer.
+
+### Updating (automatic)
+
+Each time the container starts, it looks on GitHub for a newer release of
+ZX-Next-Unite. When there is one, it downloads it first and starts that. So to
+update:
+
+```bash
+docker restart zxnu
+```
+
+- It looks only when it starts: a container left running stays as it is.
+- With no network, or with a release that does not load, it starts the version
+  it already has; `docker logs zxnu` says which.
+- Your settings are not touched.
+- **To opt out**, add `-noautoupdate` at the end of the `docker run` line: the
+  app then runs as it is in the image.
+
+### What happens at start
+
+The image's startup script reads what comes after the image's name:
+
+| After the image's name | What starts |
+|---|---|
+| nothing, or switches | the app with no window, with the servers named, or all three |
+| `app`, then switches | the app with its window, in your browser |
+| anything else | that command: `nextsync5` (the command-line NextSync server), `bash`… |
+
+In the first two cases it updates the app first, unless `-noautoupdate` is
+there. The container stops when the app does.
+
+Every option:
+[docker/README.md](https://github.com/jclauzel/ZX-Next-Unite/blob/main/docker/README.md).
 
 ---
 
