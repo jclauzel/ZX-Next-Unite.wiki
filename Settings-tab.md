@@ -8,14 +8,37 @@ them. Everything lives in a single file, **`hdfg.cfg`**, next to the app. If you
 ever want to start clean, back that file up and delete it; the app recreates it
 with defaults on the next launch.
 
-The **Open config file** button at the bottom opens it in your text editor.
+The **Open config file** button at the bottom (**Advanced** mode) opens it in
+your text editor.
 
-This page walks the settings in the order they appear.
+This page groups the settings by subject and covers both modes.
 
 ![The Settings tab](images/settings-tab.png)
 
 *The page in **Basic** mode, which shows the settings most people need. Flip the
 switch at the top right to **Advanced** for all of them.*
+
+## Basic and Advanced mode
+
+Since 9.7.63 the tab opens in **Basic** mode, with only the settings most people
+need. **If a setting described on this page is missing from yours, flip the
+switch at the top right to Advanced.** The app remembers your choice.
+
+The switch only changes what you *see*. A setting you changed in Advanced mode
+keeps its value, and keeps working, when you go back to Basic.
+
+| Subject | Shown in Basic mode | Advanced adds |
+|---|---|---|
+| **General** | The app's own update check, application language, Wizzy, desktop theme, general and Retro log font sizes | Colours, background image and its opacity, the ZX Next Remote update check |
+| **Files** | Send deleted files to the Recycle Bin | The nearly-full warning, deleting without confirmation |
+| **Online catalogues** | Search sort order, show the itch.io tab | Searching all catalogues together, autocompletion, everything about the gallery layout |
+| **NextSync** | Start the Remote Explorer server on startup, verify the CRC of sent files, the HTTP bridge | What to do when a sent file already exists, the bridge's bearer token, the **Legacy NextSync** tab |
+| **MCP server** | On / off, port, the line that connects Claude Code | Its bearer token |
+| **Emulators** | MAME system, the MAME and CSpect update checks, RS232 ESP emulation with its port and IP address | Launch parameters, extra folders to search for emulators, CSpect's own MCP server, the emulation's verbose mode |
+| **Everything else** | | Retro animations, Alien Floyd's, the crash log, **Open config file** |
+
+The MAME, CSpect and RS232 ESP emulation settings each have their own box, in
+both modes.
 
 ## Updates
 

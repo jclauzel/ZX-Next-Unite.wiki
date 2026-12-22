@@ -20,7 +20,7 @@ tab](SD-Card-Utility-tab) instead.
 Two sub-tabs are two different ways of using the same connection, and the app
 reopens in whichever you used last. **Classic sync** is labelled **🔄 Legacy
 NextSync** in the app since 9.7.80, and is hidden until you tick **Enable legacy
-NextSync tab** in [Settings](Settings-tab) (**Advanced** mode).
+NextSync tab** in [Settings](Settings-tab#basic-and-advanced-mode) (**Advanced** mode).
 
 | Mode | What it is | Use it when |
 |---|---|---|
