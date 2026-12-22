@@ -12,8 +12,8 @@ several online archives (GetIt, ZXDB/ZXInfo, zxArt and itch.io).
 
 ![A tour of the ZX-Next-Unite tabs](https://raw.githubusercontent.com/jclauzel/ZX-Next-Unite/main/docs/zx-next-unite-tour.gif)
 
-*The main tabs, in Retro mode: Transfer tools — SD Card Utility · NextSync (classic sync, then
-the Remote Explorer) · GetIt · ZXArt.ee · ZXDB/ZXInfo.dk · Unite! · Alien
+*The main tabs, in Retro mode: Transfer tools — SD Card Utility · Remote
+Explorer (NextSync) · GetIt · ZXArt.ee · ZXDB/ZXInfo.dk · Unite! · Alien
 Floyd's. Each one is documented in the **[User Manual](User-Manual)**.*
 
 - The **SD Card** tab targets **CSpect** and **MAME** users: mount an HDF image,

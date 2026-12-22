@@ -9,7 +9,8 @@ rest.
 
 ![The SD Card Utility tab](images/sdcard-tab.png)
 
-*The SD Card Utility tab — one of eleven. Every tab has its own page below.*
+*The SD Card Utility, the first sub-tab of **Transfer tools**. Every tab has its
+own page below.*
 
 ## Which tab do I want?
 

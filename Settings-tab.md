@@ -14,8 +14,8 @@ This page walks the settings in the order they appear.
 
 ![The Settings tab](images/settings-tab.png)
 
-*The top of the page. It scrolls a long way further — emulator options, the
-NextSync HTTP bridge, the Retro toggles and the diagnostics are all below.*
+*The page in **Basic** mode, which shows the settings most people need. Flip the
+switch at the top right to **Advanced** for all of them.*
 
 ## Updates
 

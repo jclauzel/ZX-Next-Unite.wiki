@@ -12,8 +12,9 @@ The tab title carries a running count, like `🌍 Unite! (37)`.
 
 ![The Unite! tab](images/unite-tab.png)
 
-*One merged grid in 🎮 Retro mode. Look at the bottom-right corner of each tile:
-`zxArt` and `GetIt` tags sit side by side, which is the whole point of the tab.*
+*One merged grid in 🎮 Retro mode. The tag at the bottom right of each tile says
+where it came from. By default the `GetIt` titles, made for the Next, come first
+and the other catalogues' follow below.*
 
 ## Quick start
 

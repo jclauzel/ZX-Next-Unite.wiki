@@ -8,8 +8,8 @@ works offline and is always in sync with the version you are actually running.
 
 ![The Help tab](images/help-tab.png)
 
-*The help text in 🎮 Retro mode — green console type over a drifting starfield,
-with Sir Clive wandering past.*
+*The help text in 🎮 Retro mode — green console type over a drifting
+starfield.*
 
 ## What's in it
 

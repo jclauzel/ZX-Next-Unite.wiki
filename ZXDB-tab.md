@@ -13,7 +13,7 @@ For software written *for the Spectrum Next*, use [GetIt](GetIt-tab) instead.
 
 ![The ZXDB tab](images/zxdb-tab.png)
 
-*A search for "knight" — 117 results across 6 pages, shown as original loading
+*A search for "knight" — 62 results across 4 pages, shown as original loading
 screens in 🎮 Retro Gallery mode.*
 
 > **First visit:** a legal disclaimer appears — ZX-Next-Unite hosts nothing and

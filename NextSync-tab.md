@@ -17,8 +17,10 @@ tab](SD-Card-Utility-tab) instead.
 
 ## Two modes
 
-A pair of sub-tabs sits at the top of the page. They are two different ways of
-using the same connection, and the app reopens in whichever you used last.
+Two sub-tabs are two different ways of using the same connection, and the app
+reopens in whichever you used last. **Classic sync** is labelled **🔄 Legacy
+NextSync** in the app since 9.7.80, and is hidden until you tick **Enable legacy
+NextSync tab** in [Settings](Settings-tab) (**Advanced** mode).
 
 | Mode | What it is | Use it when |
 |---|---|---|
@@ -54,7 +56,7 @@ inbound connections on TCP port 2048**.
 
 ## Classic sync
 
-![The NextSync tab in Classic sync mode](images/nextsync-tab-classic.png)
+![The Legacy NextSync sub-tab (Classic sync)](images/nextsync-tab-classic.png)
 
 *After **Prepare**: the log lists the IP addresses to type on your Next, warns
 that no `syncignore.txt` / `syncpoint.dat` exist yet, and reports how much is
@@ -117,10 +119,11 @@ and **the Next's actual SD card on the right**:
 [ your PC's files ]   ->:   :<-   [ your Next's files ]
 ```
 
-![The NextSync tab in Remote Explorer mode](images/nextsync-tab-remote-explorer.png)
+![The Remote Explorer (NextSync) sub-tab](images/nextsync-tab-remote-explorer.png)
 
-*Before the Next connects: the right-hand pane says it is waiting for
-`.sync5`. Run that command on the Next and it fills with the card's contents.*
+*Before the Next connects: the right-hand pane lists the PC's addresses and what
+to type on the Next. Run `.sync5` there and the pane fills with the card's
+contents. (Hostname and IP addresses redacted; yours appear here.)*
 
 ### Quick start
 
@@ -193,16 +196,18 @@ through are not remembered.
 
 ### Ending the session
 
-Any of four ways:
+Any of three ways:
 
 - Click **⏹ Stop NextSync server** in the app.
-- Switch back to the **🔄 Classic sync** sub-tab.
 - Press **BREAK** (Caps Shift + Space) **on the Next** — its equivalent of
   Ctrl-C.
 - Click **Disconnect** above the Next pane to send *that* Next away while the
   server keeps listening. It leaves listen mode and closes down: ZX Next Remote
   ends its application, a `.sync5` dot returns to BASIC. The same machine — or
   a different one — can connect again straight away.
+
+Switching to another sub-tab does not end it: the server keeps running in the
+background.
 
 **What BREAK interrupts changed in `.sync5` v5.9.3.** Between files it behaves
 as it always did: the current transfer finishes, *then* the session ends, so a

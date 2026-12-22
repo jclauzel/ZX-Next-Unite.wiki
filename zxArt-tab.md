@@ -13,7 +13,7 @@ For games use [ZXDB](ZXDB-tab); for Next-native software use
 
 ![The ZXArt.ee tab](images/zxart-tab.png)
 
-*58,000 productions across 2,902 pages, in 🎮 Retro Gallery mode. Star ratings
+*Over 58,000 productions across 2,938 pages, in 🎮 Retro Gallery mode. Star ratings
 appear under each tile, and the **Language:** dropdown sets the catalogue
 language.*
 
